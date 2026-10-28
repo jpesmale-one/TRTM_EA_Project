@@ -7702,3 +7702,65 @@ STATE AT SEAL: sequence FLAT, demo GBPJPY.s, balance 2611.21 + 1.79 realised.
 OPEN WORK CARRIED FORWARD (not part of b56): the b54 matrix rows never given their own pass -
   A-2, A-3, A-7, B-1..B-5, C-1, C-3, C-4, D-1, D-3, D-4, D-7 and E-1 (manual SL tighter than
   the BE floor -> ADOPTED, message must name the FLOOR).
+
+## ============================================================================
+## *** E9-R4 RAISED 2026-10-29 (Jeff, LIVE EURUSD.s b56, magic 779340). ***
+## *** A MANUAL TP IS INVISIBLE TO THE CLASSIFIER WHENEVER InpInitialTPPts = 0 ***
+## *** WHILE THE SEQUENCE IS ONE LEVEL DEEP - THEN ADOPTED ON THE LEVEL ADD. ***
+## trtm_logs/log_EURUSDS_779340_20261028.log, 32 lines. QUEUED FOR b57.
+## ============================================================================
+JEFF'S REPORT: "again L2 opened but my Manual TP on L1 got adopted again. the expectation is
+that once new levels opened any Manual TP intervention will get override". *** HIS EXPECTATION
+IS CORRECT - IT IS D16, SEALED IN b52 - AND THE EA FAILED IT. ***
+
+THE OBSERVED SEQUENCE:
+  16:06:50  ADOPTED UNTAGGED L1: ticket 3013156839 SELL 0.02 @ 1.11338 (comment '')
+  16:06:50  Exits applied to ticket 3013156839: TP none SL 1.13766      <- *** TP NONE ***
+            [Jeff sets TP 1.10725 by hand at the broker, some time before 21:45]
+  21:45:00  Recovery L2 OPENED -> Watcher: L2 REGISTERED ticket 3013443966
+  21:45:00  Manual TP 1.10725 ADOPTED (was 1.11278) - RISK: target moved 553 pts farther
+ABSENCE CHECKS, AND THEY ARE THE DIAGNOSIS:
+  "RELEASED"                              = 0
+  "Adoption: the position already carries" = 0   (b52's B-1 line - nothing to classify)
+  "Manual TP" before 21:45                 = 0   (never owned while 1-leg)
+
+*** THIS IS **NOT** C-8. C-8 IS FIXED AND ITS FLAG IS NOT THE CAUSE HERE. ***
+  C-8 (b52) was: release fires, then the SAME pass re-adopts the stale broker value. That needed
+  a release to HAVE fired. HERE NO RELEASE EVER FIRED - ReleaseManualExits returned at its first
+  line, silently, because `hadTP = (g_state.manualTP > 0.0)` was FALSE. Nothing was owned, so
+  nothing could be released. Reading this as C-8 would send the fix to the wrong function.
+
+*** ROOT CAUSE: E9-R2-C's EXACT TWIN, ON THE TP SIDE. InpInitialTPPts = 0 ON THIS INSTANCE. ***
+  PROVEN BY "Exits applied: TP none" at 16:06:50 - with levelCount == 1, ComputeTargets only
+  assigns tp inside `if(InpInitialTPPts > 0)`, so compTP stayed 0.0.
+  THE CHAIN, each link evidenced:
+   1. EA never wrote a TP -> g_lastAppliedTP stayed 0.
+   2. baseTP = (manualTP > 0) ? manualTP : compTP = 0.0, so the TP gate
+      `baseTP > 0.0 && ...` SHORT-CIRCUITED. Jeff's 1.10725 was NEVER CLASSIFIED - no adopt,
+      no refuse - and g_state.manualTP stayed 0 all afternoon. The absence of any "Manual TP"
+      line before 21:45 is the proof.
+   3. L2 opens. ReleaseManualExits fires and NO-OPS: manualTP is 0, there is nothing to release.
+   4. levelCount becomes 2, so ComputeTargets finally yields AvgTP 1.11278 (InpAvgTPPts > 0).
+      NOW baseTP is non-zero, the broker's 1.10725 differs from it, and the classifier adopts it
+      as a FRESH TRADER EDIT - on the very tick that was supposed to override it.
+  *** b53/D17 FIXED THIS SHAPE FOR THE SL (baseSL fell to 0 when InpStopLossPts = 0). THE
+  IDENTICAL HOLE WAS LEFT ON THE TP SIDE and nobody checked, because Jeff's TP input was 600 at
+  the time and the condition could not arise. The R3 matrix never had a row for it. ***
+  AND THE CONSEQUENCE IS WORSE THAN THE SL CASE: there the edit was merely IGNORED. Here it is
+  ignored while 1-leg and then ADOPTED AT THE WORST MOMENT - the structural change meant to
+  retire it. The EA does the opposite of D16 at exactly the instant D16 applies.
+
+CONFIG CONTEXT (read from the log, not assumed): cap $48.76 = 2.00% of 2437.76 EXACT; recovery
+  interval 250 pts on PERIOD_M15; InpAvgTPPts > 0 (AvgTP 1.11278 computed at 2 levels);
+  InpInitialTPPts = 0; untagged adoption (MMT ON). *** THIS IS A LIVE ACCOUNT, NOT THE DEMO. ***
+IMMEDIATE PRACTICAL NOTE FOR JEFF: the 1.10725 IS owned now, so it WILL release correctly when
+  L3 opens. The exposure is that it currently sits 553 pts farther from price than the computed
+  AvgTP - the sequence must run further before banking. Nothing is unprotected: SL 1.12687 is
+  the DD boundary and is live on both legs.
+FIX SHAPE (Gate 1 owed, b57): baseTP needs the same third fallback D17 gave baseSL. The open
+  question is WHAT the TP baseline should be when InpInitialTPPts = 0 and only one level exists:
+  there is no TP-side equivalent of "the boundary" to fall back to. Candidates: (a) treat ANY
+  non-zero broker TP on an armed ticket as a candidate when compTP is 0, (b) classify at
+  ADOPTION time only, (c) something else. THIS NEEDS JEFF'S DECISION, not my guess.
+A MATRIX ROW IS OWED at b57 Gate 2: "manual TP edited while InpInitialTPPts = 0 and the sequence
+  is ONE level deep -> the edit must be CLASSIFIED, and it must RELEASE on the next level add."
