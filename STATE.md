@@ -7764,3 +7764,133 @@ FIX SHAPE (Gate 1 owed, b57): baseTP needs the same third fallback D17 gave base
   ADOPTION time only, (c) something else. THIS NEEDS JEFF'S DECISION, not my guess.
 A MATRIX ROW IS OWED at b57 Gate 2: "manual TP edited while InpInitialTPPts = 0 and the sequence
   is ONE level deep -> the edit must be CLASSIFIED, and it must RELEASE on the next level add."
+
+## ============================================================================
+## *** E9-R4 WORKED THROUGH 2026-10-29/30. GATE 1 + GATE 2 DONE, GATE 3 DRAFTED. ***
+## *** THE FIX WAS RESCOPED BY JEFF FROM A CODE REPAIR TO A CONFIG GUARD. ***
+## docs/R6_MATRIX.md (rev 3, AWAITING RE-SEAL) + docs/R6_PLAN_2026-10-29_gate3.md (rev 2)
+## ============================================================================
+
+LOCKED DECISIONS (Gate 1, 2026-10-29). BOTH REMAIN LOCKED EVEN THOUGH D21 IS DEFERRED:
+  D21  When compTP == 0 and no manual TP is owned, a non-zero TP on an ARMED ticket IS a
+       trader edit. The baseline is "the EA has no opinion", not "there is no baseline".
+       There is NO TP-side equivalent of the DD boundary to fall back to - which is why the
+       D17 analogy breaks and the answer is an absence, not a price.
+  D22  A structural change RELEASES the manual exits AND ASSERTS the computed values in the
+       same pass. No tick may exist where the exit is unowned while the stale value is live.
+
+TWO FIX SHAPES WITHDRAWN AT GATE 1 - RECORDED SO NEITHER IS RE-PROPOSED:
+  (1) "baseTP needs the same third fallback D17 gave baseSL" - THE SHAPE RECORDED IN THIS FILE
+      AT THE E9-R4 RAISE, AND IT IS WRONG. There is nothing to fall back TO.
+  (2) "key manual-TP detection on divergence from g_lastAppliedTP" - my own Gate 1
+      recommendation, withdrawn after reading :2559: that field is written ONLY under
+      `if(tpPlaceable && tp > 0.0)`, so it is 0.0 for the ENTIRE InpInitialTPPts == 0 phase.
+      A discriminator with no signal in the only case that matters. VERIFY BEFORE PLANNING.
+
+SOURCE FACTS ESTABLISHED BY SURVEY (each one changed the plan; none was assumed):
+  P-1  MarkExitsApplied (:2535) fires after ANY successful PositionModify and does NOT require
+       a TP. The live line "Exits applied to ticket 3013156839: TP none SL 1.13766" IS that
+       site => the L1 ticket WAS armed from 16:06:50, so D21 is reachable. Had this gone the
+       other way D21 would have been dead code.
+  P-2  EnforceExits :2482-2483: wantTP = trailingActive ? 0.0 : ((tp > 0.0 && tpPlaceable) ? tp
+       : curTP). With tp == 0 and no trail, wantTP = curTP - THE EA PRESERVES THE BROKER TP.
+       This is why the manual TP survived 5 hours untouched, and why "never strip a working TP"
+       is already satisfied by construction. No code needed there.
+  P-4  g_manualDetectSkipOnce is set at :1422, which sits AFTER the early return at :1380.
+       *** THIS IS WHY THE SEALED C-8 FIX DID NOT PREVENT THE EURUSD RE-ADOPTION. *** b52's C-8
+       was built for exactly this mechanism and its comment describes the GBPJPY twin of this
+       incident - it was CORRECT AND UNREACHABLE, because nothing was owned so the flag never
+       armed. A SEALED FIX CAN BE DEFEATED BY A GUARD CLAUSE ADDED ABOVE IT.
+  P-6  JEFF ASKED (2026-10-30): "If I initially place an initial tp then move it manually at L1
+       would the EA overwrite it at L2?" TRACED: YES, AND b56 ALREADY DOES THIS CORRECTLY.
+       With InpInitialTPPts > 0: the edit is CLASSIFIED (compTP non-zero -> baseTP non-zero);
+       L2 fires ReleaseManualExits with hadTP TRUE, which logs RELEASED, zeroes manualTP AND
+       arms the skip flag; the detector then returns at :1918; manualTP is 0 so the computed
+       AvgTP is written. => ROOT CAUSE CONFIRMED COMPLETE, NO SECOND MECHANISM.
+       InpInitialTPPts == 0 BREAKS A THREE-LINK CHAIN, each link depending on the one before:
+         1. compTP 0            -> the edit is never classified
+         2. never classified    -> manualTP 0 -> the release returns early at :1380
+         3. early return        -> THE SKIP FLAG NEVER ARMS -> the detector re-reads the stale
+                                   TP as a fresh edit on the release tick
+       With the input non-zero, link 1 never breaks and links 2 and 3 never occur.
+
+A LATENT DEFECT FOUND BY RECOMPUTING, NOT BY READING (survives the rescope for this reason):
+  The adopt branch at :2020 gates its RISK warning on `dir * (candTP - baseTP) > tol`. baseTP
+  can be 0.0 here EVEN WITH InpInitialTPPts > 0 - the pass right after a release, before the
+  enforce loop rewrites the target. Recomputed (candTP 1.11278, baseTP 0, tol = _Point/2):
+    dir = +1 (BUY)  -> +1.11278 > tol -> RISK FIRES, prints "target moved 111278 pts farther"
+    dir = -1 (SELL) -> -1.11278 < tol -> silent
+  *** DIRECTION-DEPENDENT. NEVER OBSERVED: the EURUSD sequence was a SELL, the half that stays
+  silent. A BUY would print a six-digit point figure and a bogus RISK warning. ***
+  Does NOT require the zero config, so it is NOT operational - hence it stays in b57.
+
+*** THE RESCOPE - JEFF, 2026-10-30. HIS READ WAS BETTER THAN MY PLAN. ***
+  "so the answer to the issue is operational. we should be having initial Tp set at all time. if
+  we go through adoption path the manual TP set along with L1 will get adopted anyway so upon
+  reaching L2 it recalculates. then I'd say instead of having 2 many adjustment what we need is
+  a security for Initial TP set"
+  BOTH HALVES VERIFIED IN SOURCE:
+    - Adoption path ALREADY CORRECT: AdoptPosition :878-898 classifies the inherited TP, stores
+      it as manualTP, seeds lastAppliedTP, calls MarkExitsApplied. L2 releases it. Sealed b52.
+    - THE REAL EXPOSURE IS CONFIG VISIBILITY: ValidateInputs :5806 warns only when BOTH TP
+      inputs are 0 AND trailing is off. The EURUSD config was InpInitialTPPts = 0 WITH
+      InpAvgTPPts = 200, so it fell through the one check that could have caught it. The panel
+      TP row (:5221) renders "-" in that state, indistinguishable from flat or "no target yet".
+      *** SILENT IN THE LOG AND SILENT ON THE CHART FOR FIVE HOURS ON A LIVE ACCOUNT. ***
+  => A CONFIG THAT DISABLES THE CLASSIFIER LOOKS EXACTLY LIKE A WORKING CONFIG. That, not the
+     classifier, is what cost the incident. THE LESSON GENERALISES BEYOND THIS BUILD.
+
+b57 AS SCOPED (Jeff chose from three options, 2026-10-30): guard + the two NON-OPERATIONAL edits.
+  G-1   startup WARN when InpInitialTPPts == 0, naming the three consequences  (~:5806)
+  G-2   panel TP row reads "none [Initial TP off]" instead of "-"              (:5221)
+  E-2   arm g_manualDetectSkipOnce BEFORE the early return; delete the dup     (:1378-80, :1422)
+  E-3c  branch on an absent baseline first - kills the BUY-direction defect    (:2020-2027)
+  DROPPED: Edit 1 (:3616 restart classification), Edits 3a/3b (the D21 baseline).
+  Four behavioural lines, ~30 total. No schema bump (stays v5), no money-path change.
+
+*** WHAT REMAINS BROKEN AFTER b57 SHIPS - MUST BE STATED AT GATE 6, NOT BLURRED. ***
+  With InpInitialTPPts = 0 a hand-set TP at L1 is STILL not classified, STILL not shown as
+  [MANUAL], and STILL not released at L2. b57 changes two things, NEITHER of which is a fix:
+    1. G-1/G-2 make the config VISIBLE.
+    2. E-2 stops the stale TP being RE-ADOPTED at L2 - the part actually seen in the log.
+       The TP simply stays in place unmanaged (P-2) while the computed AvgTP is written.
+  SO THE LOG LINE GOES AWAY AND THE OWNERSHIP HOLE DOES NOT. b57 seals as "the re-adoption is
+  fixed and the config is now visible", NOT as "E9-R4 is fixed".
+  D21 IS DEFERRED, NOT RETIRED. 21 matrix rows carry DEFERRED and are kept in place, because a
+  dropped row that vanishes is a row that gets rediscovered.
+  TRIGGER TO REVISIT: any instance found running InpInitialTPPts = 0, or any report of a manual
+  TP behaving oddly at L1. G-1's WARN is the detector for the first of those.
+
+TWO FALSE PREMISES OF MINE, CORRECTED BY JEFF - BOTH WORTH THE HABIT THEY TAUGHT:
+  (1) I raised an "undocumented asymmetry": RegisterButtonL1 (:4216) never reads the position's
+      TP, unlike AdoptPosition, so InpInitialTPPts would silently overwrite a manual TP on a
+      button-opened L1. JEFF: "a Button open L1 will get its TP from the Inital TP set right?
+      you cannot put a manual TP on L1 if you use the EA Buy or Sell button" - CORRECT. The
+      button sends a market order and :4331 registers the fill on the same or next tick; there
+      is no dialog and no window to attach a TP. THE INPUT STATE I ASSUMED IS UNREACHABLE.
+      *** LESSON: trace REACHABILITY before calling a difference between two code paths a
+      defect. Reading two paths and finding them different is not finding a bug. ***
+  (2) I offered a three-option decision built on that same false premise. Jeff answered by
+      correcting the premise instead of picking an option. A question can be malformed in a way
+      that no answer to it would reveal.
+
+## ============================================================================
+## PENDING AT 2026-11-30 (reconciled against the repo, not from memory)
+## ============================================================================
+  1. R6 MATRIX REV 3 NEEDS JEFF'S RE-SEAL. rev 1 was sealed; the rescope changed scope
+     materially, so the seal does not carry. b57 builds the moment it is re-sealed.
+  2. *** R4 (b54/D20): 18 OF 23 ROWS NEVER VERIFIED. D-1 IS THE SAFETY-CRITICAL ONE. ***
+     The R4 matrix states it: "with D6's blanket overwrite removed, D16-C is the sole barrier
+     against a hand-widened cap." D-1 and A-3 have NEVER been tested on a build running live.
+     Outstanding since 2026-10-15. HIGHER SAFETY VALUE THAN b57.
+  3. E9-R1's permanently-open rows: C-4, D-4, E-3 (named at the b51 seal, never revisited).
+  4. E-1 owed from b53's C-3: manual SL tighter than the BE floor -> ADOPTED, and the message
+     must name the FLOOR, not the boundary.
+  5. DEPLOY STATE UNVERIFIED: some instances may still be on b44, WHICH HAS NO LOSS CAP. Only
+     the EURUSD instance is confirmed on b56.
+  6. NEW WORKSTREAM OPENED 2026-11-30: docs/STM_Pro_v4.02_Logs.txt - a Strategy Tester run of
+     STM Pro v4.02 (the EA TRTM replicates), XAUUSD.sc, 10000 USD, 1:1000, run 09:15 today.
+     JEFF: "this is the latest version of STM the EA we are trying to replicate. This was the
+     new version and I run it on the tester for us to look at the new functionalities and align
+     our existing TRTM functions to STM." A GAP ANALYSIS IS OWED. This is a NEW EA VERSION, so
+     prior STM behaviour notes may be STALE - re-derive from this log, do not assume.
