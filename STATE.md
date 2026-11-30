@@ -8063,3 +8063,89 @@ UNDETERMINABLE FROM THIS RUN - stated, not guessed:
      4 = then GAP 1, GAP 2, GAP 4 in Jeff's stated order (note: my own recommendation was
          2 -> 4 -> 1, cheapest and most bounded first; Jeff's order is recorded as given and
          his call governs).
+
+## ============================================================================
+## BUILD OF RECORD: b58, 81491bf1831dcd4f, 6344 lines. GATE 4 IN PROGRESS.
+## Built 2026-11-30. +33 lines vs b57, of which THREE are behavioural.
+## *** D21 IS BUILT. THE rev-3 DEFERRAL IS RETIRED. *** Matrix R6 rev 4.
+## ============================================================================
+
+*** WHY THE b57 RESCOPE WAS BUILT ON A PREMISE THAT WAS WRONG. ***
+JEFF, 2026-11-30: "In L1 if initial TP = 0 and I set a Manual TP then L1 will get my manual TP.
+Then when L2 happens the EA should overwrite my Manual TP into the computed recovery TP
+regardless if Initial TP = 0 or not"
+Earlier the same day he had reasoned: "the main reason for the recomputation failure when having
+L2 is because of missing Initial TP reference". I SHOULD HAVE CHECKED THAT SOONER. It is false,
+and the source proves it in four lines:
+  ComputeTargets' two TP branches are INDEPENDENT (:1529-1540). At levelCount == 1 it reads
+  InpInitialTPPts; at 2+ it reads InpAvgTPPts and the VWAP, and InpInitialTPPts IS NOT
+  REFERENCED THERE AT ALL. The 2026-10-28 log proves it empirically too - AvgTP 1.11278 was
+  computed correctly at L2 with InpInitialTPPts = 0 the whole time.
+*** THE RECOVERY TP ARITHMETIC WAS NEVER BROKEN. THE OWNERSHIP WAS. ***
+The computed AvgTP was available at L2 and simply LOST to a stale manual TP that had never been
+classified. A config guard makes that visible; it does not fix it.
+
+b58 THEREFORE SHIPS WHAT GATE 1 LOCKED AS D21, and it is SMALLER than the rev-2 plan estimated
+(three behavioural lines, not eight) because ONCE THE TP IS OWNED EVERYTHING DOWNSTREAM ALREADY
+WORKS: ReleaseManualExits (:1398) fires on the level add and the computed AvgTP is re-asserted,
+both sealed at b52/D16. Only the CLASSIFICATION was missing.
+  :1979  bool baseTPabsent = (baseTP <= 0.0)
+         The baseline is the ABSENCE OF AN EA OPINION, not a price. There is no TP-side
+         equivalent of the DD boundary - D17 gave baseSL the boundary because a stop WAS in
+         charge; here NOTHING is, and that is the whole answer.
+  :2030  the TP gate admits the absent-baseline case; EVERY other term is retained verbatim,
+         including the b25 lastAppliedTP discriminator.
+  :3671  the restart path carried the SAME hole (`compTP > 0.0`), so ownership did not survive
+         a restart either. Fixed with the same shape.
+  + one wording fix so reconcile never prints "(computed 0.00000)" - the D18 honesty rule.
+
+A-3 CANNOT REGRESS, BY CONSTRUCTION (stated so a later build does not re-verify it blindly):
+  b57: baseTP > 0.0 && |curTP-baseTP| > tol && <lastApplied term>
+  b58: (baseTPabsent || (baseTP > 0.0 && |curTP-baseTP| > tol)) && <lastApplied term>
+  When compTP > 0, baseTPabsent is FALSE, the OR collapses to its right arm, and the condition
+  is BYTE-IDENTICAL to b57. The new branch is reachable ONLY where baseTP == 0 - a case b57
+  could not classify at all. The live test still runs: a proof is not evidence.
+
+GATE 4 EVIDENCE CAPTURED (tests/2026.11.30 111340.548.txt, LIVE EURUSD.s, magic 779340):
+  G-1  PASS  the warning fires at init with InpInitialTPPts = 0, and NAMES the AvgTP (200 pts)
+             that takes over at L2. *** THIS IS THE INSTANCE THAT RAISED E9-R4. ***
+  G-2  PASS  absent on the InpInitialTPPts = 300 chart (searched; 0 occurrences)
+  G-4  PASS  panel TP row reads "none [Initial TP off]" - screenshot confirmed by Jeff
+  G-7  PASS  WARN not ERROR; init completed
+  A-7  PASS  state self-test PASS, schema still v5
+  C-1  PASS  *** THE RESTART HOLE, CLOSED. *** "TP edited to 1.09033 while EA was offline (no
+             EA target was active - Initial TP is 0 at this level) - adopted as manual (M7-5)".
+             b57 could not classify this at all.
+  A-2  PASS  "Manual TP 1.09061 ADOPTED" on the LIVE detector path with compTP = 0
+  A-4  PASS  message says what is TRUE; no "(was 0.00000)"
+  A-5  PASS  second edit replaced the first; the owned value tracks the trader
+  E-2  PASS  "projected at TP +1.11" RECOMPUTED EXACT: entry 1.09144 - TP 1.09033 = 111.0 pts;
+             111 x $0.01/pt on 0.01 lots = $1.1100.
+  E-3c PASS (partial) the adopt used the INFO branch, not RISK - correct, because on a SELL
+             1.09061 is CLOSER to price than 1.09033. The BUY half is still untested.
+
+STILL OPEN - B-1 IS THE ONE THAT MATTERS:
+  Live EURUSD.s SELL 0.01 @ 1.09144, manual TP 1.09061 OWNED, L2 trigger 1.09444 (300 pts).
+  On the L2 tick: "Manual TP 1.09061 RELEASED" MUST fire, the computed AvgTP MUST be written,
+  and "Manual TP ... ADOPTED" MUST BE ABSENT. That is the defect Jeff reported on 2026-10-28.
+  B-2/B-3 chain off it; C-2 needs L2 on the restarted sequence.
+  NOTE: that position has NO SL (InpStopLossPts = 0, cap off). Deliberate for the test.
+
+*** CANNOT BE TESTED IN THE STRATEGY TESTER, AND THE REASON IS STRUCTURAL. ***
+Jeff asked 2026-11-30 whether B-1 could be run on the tester. NO: the mechanism BEGINS with a
+trader hand-editing POSITION_TP, and the MT5 tester gives no way to do that - the visual tester
+has no drag handle, and nothing in TRTM sets manualTP from a button (it is only ever written by
+the detector reading what the broker holds). So on the tester manualTP stays 0, the release is a
+no-op, and B-1 cannot fire. WHAT THE TESTER *CAN* CLOSE: B-5 (no manual TP, L2 opens, computed
+AvgTP applies), B-6 (release on a level CLOSE), G-1/G-3/G-7.
+OPTIONS OFFERED FOR B-1: (1) wait on the live position [JEFF CHOSE THIS]; (2) a demo chart with
+InpRecoveryIntervalPts ~30 on M1 - same code path, minutes instead of hours [my recommendation];
+(3) a tester-only "set manual TP" button, which would make the full matrix testable forever but
+is new UI on the ownership path and needs its own gate cycle.
+
+*** DEBT CREATED BY b58, RAISED NOT FIXED: G-1'S WARNING TEXT IS NOW STALE. ***
+It still says a hand-set TP "will NOT be classified, NOT shown as [MANUAL], and NOT released
+when L2 opens". All three clauses were TRUE of b57 and are FALSE of b58 - C-1 and A-2 above are
+the proof. The warning is still worth keeping (an L1 carrying no EA target is worth announcing)
+but its consequence list must be rewritten. NOT changed in b58 because editing it mid-Gate-4
+would invalidate the G-1 evidence just captured. FIX IN b59.

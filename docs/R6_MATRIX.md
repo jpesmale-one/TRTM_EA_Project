@@ -1,9 +1,8 @@
-# E9-R6 SCENARIO MATRIX - b57 (D21/D22: the manual TP is temporary)
+# E9-R6 SCENARIO MATRIX - b57 + b58 (D21/D22: the manual TP is temporary)
 
-STATUS: SEALED rev 3 - re-sealed 2026-11-30 on Jeff's "lets address 1 and 2 first".
-        b57 BUILT 2026-11-30: 11596ad3f733c47f / 6311 lines (+60 vs b56; 14 code, 51 comment).
-        GATE ZERO PENDING: Jeff compiles.
-        rev 1 (2026-10-29): sealed, 37 rows, full D21/D22 fix.
+STATUS: SEALED rev 4 - b58 BUILT 2026-11-30: 81491bf1831dcd4f / 6344 lines.
+        D21 IS BUILT (the rev-3 deferral is RETIRED - see below). GATE 4 IN PROGRESS.
+        7 rows PASS on live evidence; B-1 (the regression test) awaits the L2 move.
         rev 2 (2026-10-30): A-3 rerated LOAD-BEARING, A-8 added, after tracing
           Jeff's "would the EA overwrite it at L2 if I set an initial TP?"
           Answer: YES, b56 already does. Plan P-6. No decision changed.
@@ -127,23 +126,23 @@ WITHDRAWN AT GATE 1 (recorded so neither of us re-proposes them):
 
 | ID | Scenario | Expected | Status |
 |----|----------|----------|--------|
-| A-1 | InpInitialTPPts = 0, no manual TP, L1 only | No TP on ticket, "TP none" in Exits applied. Unchanged from b56. | DEFERRED (D21) |
-| A-2 | InpInitialTPPts = 0, trader sets TP on L1 | ADOPTED as manual THE PASS IT IS SEEN. INFO, not WARN (see A-4). manualTP owned. THE CORE FIX. | DEFERRED (D21) |
+| A-1 | InpInitialTPPts = 0, no manual TP, L1 only | No TP on ticket, "TP none" in Exits applied. Unchanged from b56. | OPEN |
+| A-2 | InpInitialTPPts = 0, trader sets TP on L1 | ADOPTED as manual THE PASS IT IS SEEN. INFO, not WARN (see A-4). manualTP owned. THE CORE FIX. | **PASS (b58, 2026-11-30 11:43:11)** - `Manual TP 1.09061 ADOPTED` on the LIVE detector path with compTP = 0. INFO branch used, no bogus point delta. |
 | A-3 | InpInitialTPPts = 300, trader sets TP on L1 | ADOPTED exactly as b56 did. Wording and classification bit-identical - D21 must not alter the compTP > 0 path at all. **LOAD-BEARING (rerated 2026-10-30, plan P-6): this is the ONLY TP path that has ever worked correctly for Jeff. b56 already overwrites the manual TP at L2 on this path. Breaking it would trade a rare bug for a constant one.** | OPEN |
 | A-8 | InpInitialTPPts = 300, manual TP at L1, then L2 opens | RELEASED + computed AvgTP asserted, same tick. **This already works on b56** (traced: plan P-6) - the row exists to prove b57 did not regress it. Pair with A-3. | OPEN |
-| A-4 | A-2's log line wording | With no computed target to compare against, "was <x>" has no honest value to print. The message must say what is TRUE (no EA target active) - not print "was 0.00000". D18 precedent. | DEFERRED (D21) |
-| A-5 | InpInitialTPPts = 0, trader sets TP, then moves it again while still 1 level | Second edit ADOPTED, replacing the first. The owned value tracks the trader. | DEFERRED (D21) |
-| A-6 | InpInitialTPPts = 0, trader REMOVES the TP (-> 0) | Never adopted as an edit; 0 is not a trader target. MUST NOT crash or own 0.0. The existing removal rule (:1909 header) governs. | DEFERRED (D21) |
-| A-7 | Purity: D21 adds no new state | Only the baseline derivation changes. No new globals, no new persisted field, no schema bump. Verify schema stays v5. | DEFERRED (D21) |
+| A-4 | A-2's log line wording | With no computed target to compare against, "was <x>" has no honest value to print. The message must say what is TRUE (no EA target active) - not print "was 0.00000". D18 precedent. | **PASS (b58)** - message states what is TRUE; no `(was 0.00000)` printed. |
+| A-5 | InpInitialTPPts = 0, trader sets TP, then moves it again while still 1 level | Second edit ADOPTED, replacing the first. The owned value tracks the trader. | **PASS (b58)** - second edit 1.09061 replaced the first 1.09033; the owned value tracks the trader. |
+| A-6 | InpInitialTPPts = 0, trader REMOVES the TP (-> 0) | Never adopted as an edit; 0 is not a trader target. MUST NOT crash or own 0.0. The existing removal rule (:1909 header) governs. | OPEN |
+| A-7 | Purity: D21 adds no new state | Only the baseline derivation changes. No new globals, no new persisted field, no schema bump. Verify schema stays v5. | **PASS (b58)** - `State persistence self-test: PASS`; schema still v5, no new persisted field. |
 
 ## B - STRUCTURAL OVERRIDE (E-2: the skip-flag fix - IN b57 SCOPE)
 
 | ID | Scenario | Expected | Status |
 |----|----------|----------|--------|
-| B-1 | A-2 owned, then L2 opens | "Manual TP ... RELEASED" MUST fire. Computed AvgTP asserted SAME tick. NO "ADOPTED" on that tick. THE REGRESSION TEST FOR THE REPORTED DEFECT. | DEFERRED (D21: chains off A-2) |
+| B-1 | A-2 owned, then L2 opens | "Manual TP ... RELEASED" MUST fire. Computed AvgTP asserted SAME tick. NO "ADOPTED" on that tick. THE REGRESSION TEST FOR THE REPORTED DEFECT. | OPEN - **THE REGRESSION TEST. Live EURUSD.s SELL 0.01 @ 1.09144, manual TP 1.09061 OWNED, L2 trigger 1.09444. Awaiting the move.** |
 | B-1b | InpInitialTPPts = 0, hand-set TP at L1, L2 opens (b57 AS SHIPPED) | The EURUSD scenario, replayed on b57. The TP is still NOT classified (D21 deferred), so no RELEASED fires - BUT E-2 armed the skip flag, so **"Manual TP ... ADOPTED" MUST BE ABSENT on the L2 tick**. The stale TP stays physically in place (P-2) and the computed AvgTP is written. THE REGRESSION TEST FOR THE REPORTED DEFECT AS b57 ACTUALLY FIXES IT. | OPEN |
-| B-2 | B-1, then trader sets a new TP at 2 levels | ADOPTED. Held until L3. Jeff: "If I Manualy changed the TP again at 2 levels it will leave until L3 open and override it again and so on." | DEFERRED (D21: chains off B-1) |
-| B-3 | B-2 owned, then L3 opens | RELEASED, computed AvgTP re-asserted. The cycle repeats indefinitely. | DEFERRED (D21: chains off B-1) |
+| B-2 | B-1, then trader sets a new TP at 2 levels | ADOPTED. Held until L3. Jeff: "If I Manualy changed the TP again at 2 levels it will leave until L3 open and override it again and so on." | OPEN - chains off B-1 |
+| B-3 | B-2 owned, then L3 opens | RELEASED, computed AvgTP re-asserted. The cycle repeats indefinitely. | OPEN - chains off B-1 |
 | B-4 | skip-once flag arms on the D21 path | After a release, g_manualDetectSkipOnce must be true so the next detect pass cannot re-adopt the stale broker value. C-8 reuse, NOT a new mechanism. | OPEN |
 | B-5 | InpInitialTPPts = 0, InpAvgTPPts = 250, no manual TP ever, L2 opens | Computed AvgTP applied. Proves there was never a "no TP at L2" hole - answers Jeff's hypothetical. The log already shows "projected at TP +8.00". | OPEN |
 | B-6 | Release fires on a level CLOSE, not just an add | D16 is symmetric: a Tier-3 slice or leg close is a structural change too. :1876 already calls ReleaseManualExits for the slice. | OPEN |
@@ -153,8 +152,8 @@ WITHDRAWN AT GATE 1 (recorded so neither of us re-proposes them):
 
 | ID | Scenario | Expected | Status |
 |----|----------|----------|--------|
-| C-1 | InpInitialTPPts = 0, TP set while EA offline, restart at 1 level | Reconcile must ADOPT it as manual (M7-5 path). b56 cannot - :3616 gates on compTP > 0.0. | DEFERRED (D21) |
-| C-2 | C-1 then L2 opens | RELEASED + computed asserted. Ownership survives the restart, so the release works. | DEFERRED (D21) |
+| C-1 | InpInitialTPPts = 0, TP set while EA offline, restart at 1 level | Reconcile must ADOPT it as manual (M7-5 path). b56 cannot - :3616 gates on compTP > 0.0. | **PASS (b58, 2026-11-30 11:42:53)** - `TP edited to 1.09033 while EA was offline (no EA target was active - Initial TP is 0 at this level) - adopted as manual (M7-5)`. THE RESTART HOLE IS CLOSED; b57 could not classify this at all. |
+| C-2 | C-1 then L2 opens | RELEASED + computed asserted. Ownership survives the restart, so the release works. | OPEN - needs L2 on the restarted sequence |
 | C-3 | Restart with a manual TP already owned in the state file | Honoured, not reclassified. lastAppliedTP/manualTP round-trip. Schema v5 unchanged. | OPEN |
 | C-4 | M7-8 and E9-M1 "EA's own value" tests still fire first | Both must keep precedence over the new D21 branch. Order MUST NOT be swapped (:3626 warns of this explicitly). | OPEN |
 
@@ -172,8 +171,8 @@ WITHDRAWN AT GATE 1 (recorded so neither of us re-proposes them):
 
 | ID | Scenario | Expected | Status |
 |----|----------|----------|--------|
-| E-1 | Dashboard TP dollar value with a manual TP owned and compTP = 0 | Must show the MANUAL target's money, recomputed to the cent. b56's ProjectedStopPrice is the SL-side precedent; check the TP display path has no equivalent hole. | DEFERRED (D21: needs owned TP at compTP 0) |
-| E-2 | "projected at TP" in the Structure line matches the asserted TP | Recompute from VWAP, lots, mpp. To the cent. | OPEN |
+| E-1 | Dashboard TP dollar value with a manual TP owned and compTP = 0 | Must show the MANUAL target's money, recomputed to the cent. b56's ProjectedStopPrice is the SL-side precedent; check the TP display path has no equivalent hole. | OPEN |
+| E-2 | "projected at TP" in the Structure line matches the asserted TP | Recompute from VWAP, lots, mpp. To the cent. | **PASS (b58)** - `projected at TP +1.11` recomputed EXACT: entry 1.09144 - TP 1.09033 = 111.0 pts; 111 x $0.01/pt on 0.01 lots = $1.1100. |
 | E-3 | The 553-pt RISK figure | Recomputed at Gate 2: abs(1.10725 - 1.11278) = 0.00553; / _Point (0.00001, 5-digit EURUSD confirmed by the log's own price formatting) = 553.0000 -> 553. EXACT. The WARN's arithmetic was correct; only its TIMING was wrong. | PASS (Gate 2) |
 
 ## F - HYGIENE
@@ -186,35 +185,45 @@ WITHDRAWN AT GATE 1 (recorded so neither of us re-proposes them):
 | F-4 | TRTM_BUILD bumped to b57 IN THE SAME EDIT as the fix (the b53 miss) | OPEN |
 | F-5 | Hygiene wall run and its output pasted into the verification record | OPEN |
 
-## DEFERRED DEBT CREATED BY THE rev 3 RESCOPE (read before closing E9-R6)
+## THE rev 3 DEFERRAL IS RETIRED - b58 BUILT D21 (rev 4, 2026-11-30)
 
-D21's BASELINE CHANGE AND THE RESTART CLASSIFICATION ARE DEFERRED, NOT RETIRED.
-Twelve rows above carry DEFERRED (D21). They are kept in place rather than
-deleted, because a dropped row that vanishes is a row that gets rediscovered.
+rev 3 deferred D21's baseline change and the restart classification on Jeff's
+operational framing ("we should be having initial Tp set at all time"). THAT
+DEFERRAL IS NOW RETIRED, because Jeff restated the requirement and it was not
+what the rescope assumed:
 
-WHAT REMAINS BROKEN AFTER b57 SHIPS, STATED PLAINLY:
-  With InpInitialTPPts = 0, a hand-set TP at L1 is STILL not classified, STILL
-  not shown as [MANUAL], and STILL not released at L2. b57 changes two things
-  about that situation and neither is a fix:
-    1. G-1/G-4 make the config VISIBLE (a WARN at init, a marker on the chart).
-    2. E-2 stops the stale TP being RE-ADOPTED as a fresh edit at L2, which was
-       the part Jeff actually saw in the log. The TP simply stays in place
-       unmanaged (P-2), and the computed AvgTP is written alongside it.
-  SO THE LOG LINE JEFF COMPLAINED ABOUT GOES AWAY, BUT THE OWNERSHIP HOLE
-  UNDERNEATH IT DOES NOT. That distinction must be stated at Gate 6 and must
-  not be blurred into "E9-R4 fixed".
+  JEFF, 2026-11-30: "In L1 if initial TP = 0 and I set a Manual TP then L1 will
+  get my manual TP. Then when L2 happens the EA should overwrite my Manual TP
+  into the computed recovery TP regardless if Initial TP = 0 or not"
 
-THE DEFERRED WORK, IF IT IS EVER TAKEN UP:
-  Edit 1  :3616  ReconcileManualExits - gate on compTP only when it exists
-  Edit 3a :1944  the baseTPabsent flag
-  Edit 3b :1995  admit the absent-baseline case into the TP gate
-  Rows    A-1, A-2, A-4, A-5, A-6, A-7, B-1, B-2, B-3, C-1, C-2, E-1
-  Full detail is preserved in docs/R6_PLAN_2026-10-29_gate3.md rev 1, recoverable
-  from git history; the rev 2 plan records why each was dropped (N-7).
+WHY THE RESCOPE'S PREMISE WAS WRONG, AND IT WAS MINE TO CATCH EARLIER: the
+rescope rested on "the recomputation failure at L2 is because of a missing
+Initial TP reference". IT IS NOT. ComputeTargets' two TP branches are
+INDEPENDENT - at 1 level it reads InpInitialTPPts, at 2+ it reads InpAvgTPPts
+and the VWAP, and InpInitialTPPts is not referenced there at all. The AvgTP was
+ALWAYS computed correctly at L2; it simply LOST to a stale manual TP that had
+never been classified. The arithmetic was never broken - the OWNERSHIP was.
 
-TRIGGER TO REVISIT: any instance found running InpInitialTPPts = 0, or any
-report of a manual TP behaving oddly at L1. G-1's WARN is the detector for the
-first of those - if it ever fires in a log Jeff pastes, this debt is live again.
+b58 THEREFORE SHIPS WHAT rev 1 LOCKED: three behavioural lines, not the eight
+the rev-2 plan estimated, because once the TP is OWNED the release at :1398 and
+the computed re-assert ALREADY WORK (sealed b52/D16).
+  :1979  baseTPabsent flag - the baseline is an ABSENCE, not a price
+  :2030  the TP gate admits the absent-baseline case
+  :3671  the restart path, same hole, same fix
+  + one wording fix so reconcile never prints "(computed 0.00000)"
+
+A-3 CANNOT REGRESS, BY CONSTRUCTION: when compTP > 0, baseTPabsent is false and
+the new OR collapses to its right arm, leaving the b57 condition byte-identical.
+The lastAppliedTP discriminator (b25) is retained verbatim. The new branch is
+reachable ONLY where baseTP == 0 - a case b57 could not classify at all. The
+live test still runs; a proof is not evidence.
+
+G-1'S WARNING TEXT IS NOW STALE AND MUST BE CORRECTED IN A LATER BUILD. It still
+says a hand-set TP "will NOT be classified, NOT shown as [MANUAL], and NOT
+released when L2 opens" - all three clauses were true of b57 and are FALSE of
+b58. The warning itself is still worth keeping (an L1 with no EA target is worth
+announcing), but its consequence list is now wrong. RAISED, NOT FIXED HERE:
+changing it mid-verification would invalidate the G-1 evidence just captured.
 
 ## CARRIED DEBT - NOT PART OF b57, RESTATED SO IT IS NOT LOST
 

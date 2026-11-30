@@ -95,7 +95,7 @@
 
 #include <Trade\Trade.mqh>
 
-#define TRTM_BUILD  "b57"     // internal build tag, bump per delivery
+#define TRTM_BUILD  "b58"     // internal build tag, bump per delivery
 
 //+------------------------------------------------------------------+
 //| ENUMS                                                            |
@@ -1960,6 +1960,23 @@ void DetectManualExitEdits(const double compTP, const double compSL)
 
    // Baseline = what the EA itself last wanted: owned manual, else computed.
    double baseTP = (g_state.manualTP > 0.0) ? g_state.manualTP : compTP;
+   // *** b58 (E9-R6 D21): THE TP SIDE OF E9-R2-C. JEFF, 2026-11-30: ***
+   // "In L1 if initial TP = 0 and I set a Manual TP then L1 will get my manual TP. Then when L2
+   //  happens the EA should overwrite my Manual TP into the computed recovery TP regardless if
+   //  Initial TP = 0 or not"
+   // With InpInitialTPPts = 0 ComputeTargets never assigns tp at one level (:1531), so compTP is
+   // 0; nothing owned means manualTP is 0; so baseTP is 0 and the TP gate below SHORT-CIRCUITS
+   // ON `baseTP > 0.0` BEFORE EXAMINING THE EDIT. No adopt, no refuse, NO CLASSIFICATION - and
+   // because nothing is ever owned, ReleaseManualExits has nothing to release at L2 either.
+   // *** THERE IS NO TP-SIDE EQUIVALENT OF THE DD BOUNDARY TO FALL BACK TO. *** D17 gave baseSL
+   // the boundary because a stop WAS in charge; here NOTHING is in charge, and that is the whole
+   // answer: the baseline is the ABSENCE of an EA opinion, not a price. A non-zero TP on an
+   // ARMED ticket is therefore the trader's, by elimination.
+   // SAFE BECAUSE OF THE b2 ARMED RULE, NOT BECAUSE OF THIS FLAG: HasAppliedExits (:2002) still
+   // skips a fresh 0/0 position, so this can never fire on the EA's own setup pass. And with
+   // compTP == 0 the EA NEVER WRITES A TP AT ALL (EnforceExits :2516 falls through to curTP),
+   // so there is no EA-written value this could mistake for a trader edit.
+   bool baseTPabsent = (baseTP <= 0.0);
    double baseSL = (g_state.manualSL > 0.0) ? g_state.manualSL : compSL;
    // *** b53 (E9-R2-C D17): THE THIRD FALLBACK - THE WHOLE DEFECT IS THE ABSENCE OF THIS. ***
    // JEFF, 2026-10-14: "The Manual SL change is not being honored even though in the tighter path."
@@ -2010,7 +2027,11 @@ void DetectManualExitEdits(const double compTP, const double compSL)
       // awaiting rewrite, NOT a trader edit. b24 misread it as manual and
       // adopted its own value (TP oscillated adopt/release per level add;
       // SL variant would have frozen a stale anchor permanently).
-      if(!g_state.trailingActive && baseTP > 0.0 && curTP > tol && MathAbs(curTP - baseTP) > tol &&
+      // b58 (D21): the `baseTP > 0.0` term is REPLACED by the two-case test below, and every
+      // OTHER term is retained verbatim - including the b25 lastAppliedTP discriminator, which
+      // is what keeps the InpInitialTPPts > 0 path bit-identical (matrix A-3, LOAD-BEARING).
+      if(!g_state.trailingActive && curTP > tol &&
+         (baseTPabsent || (baseTP > 0.0 && MathAbs(curTP - baseTP) > tol)) &&
          (g_lastAppliedTP <= 0.0 || MathAbs(curTP - g_lastAppliedTP) > tol))
         {
          if(candTP <= 0.0)                          candTP = curTP;
@@ -3647,7 +3668,13 @@ void ReconcileManualExits(const SequenceState &file, const bool haveFile)
             g_state.manualTP = 0.0;
            }
         }
-      else if(tpUni && uTP > tol && compTP > 0.0 && MathAbs(uTP - compTP) > tol)
+      // b58 (D21, restart path): the `compTP > 0.0` term was the SAME HOLE as the live gate -
+      // with InpInitialTPPts = 0 at one level a TP set while the EA was OFFLINE was never
+      // classified either, so ownership did not survive a restart and L2 could not release it.
+      // The compTP comparison is kept wherever a computed target EXISTS, so every b28/b41 case
+      // below is reached exactly as before; it is only SKIPPED when there is nothing to compare
+      // against. The two "EA's own value" tests inside keep their order (:3680 forbids swapping).
+      else if(tpUni && uTP > tol && (compTP <= 0.0 || MathAbs(uTP - compTP) > tol))
         {
          if(releasedTP > 0.0 && MathAbs(uTP - releasedTP) <= tol)
             // b28 (M7-8): survivors wear the value the death-window release
@@ -3668,7 +3695,13 @@ void ReconcileManualExits(const SequenceState &file, const bool haveFile)
             Log(LOG_INFO, StringFormat("Reconcile: broker TP %s is the EA's OWN last applied value (E9-M1), not a trader edit; computed %s re-asserts", DoubleToString(uTP, _Digits), DoubleToString(compTP, _Digits)));
          else
            {
-            Log(LOG_INFO, StringFormat("Reconcile: TP edited to %s while EA was offline (computed %s) - adopted as manual (M7-5)", DoubleToString(uTP, _Digits), DoubleToString(compTP, _Digits)));
+            // b58 (D21): with compTP == 0 there is no computed target to name, and printing
+            // "(computed 0.00000)" would state a price that does not exist. Say what is TRUE -
+            // the same D18 rule b53 applied to the SL side and b57/E-3c to the live TP path.
+            Log(LOG_INFO, StringFormat("Reconcile: TP edited to %s while EA was offline (%s) - adopted as manual (M7-5); RELEASES at the next structural change (D16/D21)",
+                                       DoubleToString(uTP, _Digits),
+                                       compTP > 0.0 ? "computed " + DoubleToString(compTP, _Digits)
+                                                    : "no EA target was active - Initial TP is 0 at this level"));
             g_state.manualTP = uTP;
            }
         }

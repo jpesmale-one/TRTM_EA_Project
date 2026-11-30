@@ -1,0 +1,28 @@
+2026.11.30 11:17:27.842	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b57 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 11:17:27.842	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 11:17:27.842	TRTM (EURUSD.s,M15)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 will NOT be classified, NOT shown as [MANUAL] on the panel, and NOT released when L2 opens - it will instead be adopted as a fresh edit at that moment (E9-R6). Set Initial Trade Profit to a non-zero value unless you intend this.
+2026.11.30 11:17:27.848	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 11:17:27.848	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.11.30 11:17:27.849	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 11:17:27.849	TRTM (EURUSD.s,M15)	[TRTM][WARN ] AutoTrading is OFF (toolbar Algo Trading button) - every entry, pending, and exit write will be rejected with 10027 until it is enabled
+2026.11.30 11:17:27.849	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 11:17:27.849	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b57 (adoption, exits, recovery active)
+2026.11.30 11:17:39.111	Experts	automated trading is enabled
+2026.11.30 11:18:16.675	TRTM (EURUSD.s,M15)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 11:18:17.889	TRTM (EURUSD.s,M15)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.09144 (deal 735203676)
+2026.11.30 11:18:17.889	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP n/a | at SL n/a
+2026.11.30 11:18:17.889	TRTM (EURUSD.s,M15)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1102958946 SELL 0.01 lots @ 1.09144. Exits apply next tick.
+
+
+2026.11.30 11:42:53.121	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 11:42:53.121	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 11:42:53.121	TRTM (EURUSD.s,M15)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 will NOT be classified, NOT shown as [MANUAL] on the panel, and NOT released when L2 opens - it will instead be adopted as a fresh edit at that moment (E9-R6). Set Initial Trade Profit to a non-zero value unless you intend this.
+2026.11.30 11:42:53.127	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 11:42:53.127	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.11.30 11:42:53.127	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile: TP edited to 1.09033 while EA was offline (no EA target was active - Initial TP is 0 at this level) - adopted as manual (M7-5); RELEASES at the next structural change (D16/D21)
+2026.11.30 11:42:53.128	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.11 | at SL n/a
+2026.11.30 11:42:53.128	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1
+2026.11.30 11:42:53.129	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 11:42:53.129	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 11:42:53.129	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 11:43:11.984	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Manual TP 1.09061 ADOPTED (was 1.09033) - propagating to all 1 position(s); releases on level add/close or trail-arm
