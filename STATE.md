@@ -7894,3 +7894,172 @@ TWO FALSE PREMISES OF MINE, CORRECTED BY JEFF - BOTH WORTH THE HABIT THEY TAUGHT
      new version and I run it on the tester for us to look at the new functionalities and align
      our existing TRTM functions to STM." A GAP ANALYSIS IS OWED. This is a NEW EA VERSION, so
      prior STM behaviour notes may be STALE - re-derive from this log, do not assume.
+
+## ============================================================================
+## BUILD OF RECORD: b57, 11596ad3f733c47f, 6311 lines. GATE ZERO PENDING.
+## Built 2026-11-30. +60 lines vs b56 (14 CODE, 51 comment, 0 blank - verified by diff).
+## Matrix docs/R6_MATRIX.md SEALED rev 3. Plan docs/R6_PLAN_2026-10-29_gate3.md rev 2.
+## ============================================================================
+
+WHAT WENT IN - four changes, each mapped to one planned edit, nothing extra (diff-verified):
+
+G-1  ValidateInputs (:5862) - a NEW narrow WARN when InpInitialTPPts == 0, placed IMMEDIATELY
+     ABOVE the pre-existing broad check, which is unchanged. The broad one needs BOTH TP inputs
+     at 0 AND trailing off; the EURUSD config had InpAvgTPPts = 200, so it never fired. The new
+     message names the THREE consequences of the zero (not classified / not shown as [MANUAL] /
+     not released at L2) and, when InpAvgTPPts > 0, names the AvgTP value that takes over.
+     WARN NOT ERROR, deliberately: a zero is a LEGAL config and failing init would strand a live
+     sequence on restart. Precedent is the trail-activation WARNs directly above it.
+     CANNOT FLOOD: ValidateInputs is called once, from OnInit (:6115). Verified.
+
+G-2  PanelRow("TP") (:5262) - the "-" fallback used to render for THREE distinct states: flat,
+     no target computed yet, and "Initial TP is 0 so there is no target at all". The third is
+     the state that cost E9-R4 five hours and it was invisible on the chart as well as in the
+     log. Now reads "none [Initial TP off]". Condition is DELIBERATELY NARROW - levelCount == 1
+     only - because at 2+ levels InpAvgTPPts governs; widening it would make the marker LIE.
+     Display only. Follows the existing " [MANUAL]" suffix idiom rather than adding a row.
+
+E-2  ReleaseManualExits - g_manualDetectSkipOnce MOVED from the foot of the function (:1422 in
+     b56) to line 1394, ABOVE the `if(!hadTP && !hadSL) return;` guard now at 1395.
+     *** THIS IS THE ONE THAT FIXES WHAT JEFF ACTUALLY SAW. *** b52's C-8 fix was built for
+     exactly this re-adoption mechanism and WAS CORRECT AND UNREACHABLE: its setter sat below
+     the guard, so with nothing owned the function returned before arming the flag.
+     *** A SEALED FIX CAN BE DEFEATED BY A GUARD CLAUSE ADDED ABOVE IT. *** That sentence is the
+     transferable lesson of b57 and it is now in the source comment too.
+     STRICT NO-OP on the InpInitialTPPts > 0 path: there hadTP/hadSL is true, so the flag armed
+     already. The working configuration does not change at all - which is a stronger guarantee
+     for A-3/A-8 than the safety argument alone.
+     SAFETY DIRECTION IS ASYMMETRIC AND THAT IS WHY THIS IS SAFE: arming MORE often can only
+     SUPPRESS classification for one pass, never adopt anything. Over-arming fails as "a genuine
+     edit is noticed one tick later"; under-arming fails as "the EA adopts its own stale value",
+     which is the defect. b56's comment block stays at the foot of the function, re-pointed.
+
+E-3c DetectManualExitEdits adopt branch (:2051) - a new `if(baseTP <= 0.0)` INFO branch placed
+     BEFORE the RISK comparison. baseTP can be 0.0 there EVEN WITH InpInitialTPPts > 0: the pass
+     right after a release, before the enforce loop rewrites the target.
+     *** THE DEFECT THIS CLOSES WAS FOUND BY RECOMPUTING THE COMPARISON, NOT BY READING IT. ***
+       dir = +1 (BUY)  -> +1.11278 > tol -> FIRES, prints "target moved 111278 pts farther"
+       dir = -1 (SELL) -> -1.11278 < tol -> silent
+     DIRECTION-DEPENDENT, AND NEVER OBSERVED LIVE because the EURUSD sequence was a SELL - the
+     half that stays silent. A BUY would have emitted a bogus six-digit RISK warning.
+     The new branch cannot emit a point delta at all, so the arithmetic is unreachable by
+     construction rather than guarded. Says what is TRUE - D18 precedent (b53).
+
+HYGIENE - all four conditions verified INDEPENDENTLY, not just by the wall's exit code:
+  wall exit 0; CR 6312 / LF 6311 (correct: the final `+` line carries a CR and no trailing LF,
+  so CR is exactly one higher); zero non-ASCII bytes; file ends with the bare `+` (od: `- - +`).
+  TRTM_BUILD bumped to "b57" IN THE SAME EDIT PASS - the b53 miss, not repeated.
+
+SIZE OVERRUN, RECORDED HONESTLY: the plan said +28 to +34 lines and the result is +60. The
+  overrun is ENTIRELY COMMENT (51 of 65 added lines). The CODE is 14 lines and every one maps to
+  a planned edit - verified by stripping comments from the diff and reading what remained. My
+  line estimate was low; the change scope was not exceeded.
+
+*** WHAT b57 DOES NOT FIX - STATE THIS AT GATE 6, DO NOT BLUR IT. ***
+  With InpInitialTPPts = 0 a hand-set TP at L1 is STILL not classified, STILL not shown as
+  [MANUAL], and STILL not released at L2. b57 changes two things and NEITHER is a fix:
+    1. G-1/G-2 make the config VISIBLE at init and on the chart.
+    2. E-2 stops the stale TP being RE-ADOPTED at L2 - the part Jeff saw in the log. The TP
+       stays physically in place unmanaged (EnforceExits preserves it when tp == 0) while the
+       computed AvgTP is written.
+  SO THE LOG LINE GOES AWAY AND THE OWNERSHIP HOLE DOES NOT.
+  b57 SEALS AS: "the re-adoption is fixed and the config is now visible." NOT as "E9-R4 fixed".
+  D21 remains LOCKED but DEFERRED; 21 matrix rows carry DEFERRED and are kept in place.
+  TRIGGER TO REVISIT: G-1's WARN appearing in any log Jeff pastes means that debt is live again.
+
+GATE 4 EVIDENCE OWED (from the matrix, in test order):
+  G-1  attach with InpInitialTPPts = 0   -> WARN fires, names the AvgTP value
+       attach with InpInitialTPPts = 300 -> WARN ABSENT (absence-type: search for the string)
+  G-4  L1 with the zero                  -> panel TP row reads "none [Initial TP off]"
+  G-5  same chart once L2 opens          -> row shows the AvgTP price, marker GONE
+  G-6  L1 + manual TP, InitialTP = 300   -> row still reads price + " [MANUAL]" (not shadowed)
+  B-1b InitialTP = 0, hand TP, L2 opens  -> *** NO "Manual TP ... ADOPTED" ON THAT TICK. ***
+                                            THE REGRESSION TEST FOR THE REPORTED DEFECT.
+  A-3/A-8 InitialTP = 300, manual TP, L2 -> RELEASED + computed AvgTP, bit-identical to b56.
+                                            LOAD-BEARING: the only TP path that ever worked.
+  E-3c *** MUST BE TESTED ON A BUY. *** The SELL half is silent by construction, so passing it
+       on a SELL would prove nothing about the branch that was broken.
+
+## ============================================================================
+## STM PRO v4.02 ALIGNMENT WORKSTREAM OPENED 2026-11-30
+## docs/STM_Pro_v4.02_Logs.txt (7237 lines) + docs/STM_V402_GAP_ANALYSIS.md (DRAFT rev 0)
+## ============================================================================
+
+*** THE HEADLINE: TRTM'S DEEPEST MONEY DECISION IS CONFIRMED AGAINST THE EA IT REPLICATES. ***
+  STM v4.02 prices its basket TP on the LOT-WEIGHTED VWAP, not the simple mean. Recomputed to
+  the cent from the log, two independent cases:
+    2 positions, STM announced 4038.88: VWAP 4036.88333 + 2.00 = 4038.8833 MATCH
+                                        simple 4038.16000 + 2.00 = 4040.1600 REJECTED
+    3 positions, STM announced 4034.21: VWAP 4032.20667 + 2.00 = 4034.2067 MATCH
+                                        simple 4034.61667 + 2.00 = 4036.6167 REJECTED
+  E1 (sealed 2026-07-23) replaced a simple mean with the lot-weighted VWAP as the single money
+  basis, and E4/C-1 routed BE, trail and TP through one shared helper on it. That decision is now
+  INDEPENDENTLY CONFIRMED. XAUUSD point = 0.01, so 200 pts = 2.00; points-only, no pips in STM
+  either. NOTHING TO ALIGN - this is a PASS.
+
+REAL GAPS (TRTM lacks these):
+  GAP 1  CONTINUOUS SCALP LOOP - no TRTM equivalent AT ALL. After a winning single-position TP,
+         STM re-enters the SAME direction on the next bar close, up to InpMaxContinuousCycles,
+         subject to a trend check; DISARMS when the basket exceeds InpContinuousDisarmTradeLevel
+         and PAUSES on an opposing bar close. All five lifecycle states observed in the log.
+         Touches ENTRY, not exits, so it is ADDITIVE to everything TRTM has sealed.
+         LARGEST ITEM. Needs Jeff's explicit decision that TRTM should have it at all.
+  GAP 2  SMART DDR, THREE TIERS, NINE INPUTS (PC1/PC2/PC3 with MinTrades, MinProfitPoints,
+         ProfitPercent, MinLots, ClosePercent). TRTM HAS tiers, but they were derived from an
+         OLDER STM version, so every condition must be compared input by input, not assumed.
+         Tier 1 = anchor closed in FULL then the newest leg; Tier 3 = anchor PARTIALLY closed
+         (matches InpPC3_ClosePercent = 50). *** TIER 2 NEVER FIRED - capability UNKNOWN. ***
+         HIGHEST-VALUE ALIGNMENT item: bounded, and verifiable against this log.
+  GAP 3  AUTO-ADJUST SYMBOL PROFILE - STM overrode its own configured interval (200) with a
+         per-symbol profile value (500) and LOGGED BOTH. No TRTM equivalent. NOTE THE RISK: an
+         EA silently overriding a trader's input is the class of silence that cost E9-R4. STM
+         does log it, to its credit; any TRTM version of this MUST log both values at init.
+  GAP 4  STRUCTURED ERROR CODES (W-202, W-510, E-324). TRTM logs are prose-only. ADOPT THE IDEA
+         CHEAPLY: this project verifies by searching logs for exact strings, so stable codes
+         strengthen the method directly. No behaviour change.
+  GAP 5  InpPendingOrderDistance / InpPickupMobileTrades - concepts exist in TRTM (P8, MMT).
+         Mobile pickup was FALSE in this run, so nothing observable. CONFIG FACT, NOT A GAP.
+  GAP 6  Licensing, strategy presets, GUI scaling, macOS compat - commercial scaffolding, not
+         functional gaps. Listed only so the inventory is honest.
+
+*** WHERE TRTM IS AHEAD - DO NOT "ALIGN" THESE AWAY. ***
+  T-2  MANUAL EXIT CLASSIFICATION. STM ASSERTS its own TP on every recovery add. In 7237 lines
+       there is NO evidence of STM detecting, adopting, refusing or releasing a TRADER's hand
+       edit. TRTM's entire E9 arc - manual TP/SL ownership, release on structural change, D16 -
+       HAS NO STM COUNTERPART VISIBLE HERE.
+  T-3  BACKOFF ON A FAILED CLOSE. *** STM FLOODED: 180 identical W-510 retries in 22 SECONDS
+       (01:00:37 -> 01:00:59), each a fresh "Tier 1 triggered" plus a failed close, with no
+       backoff and no dedupe. 186 Tier-1 triggers against 6 completions. *** TRTM already solves
+       this: 5s backoff at :2525, Alert escalation at 10 consecutive failures, AlreadyLogged()
+       dedupe. THIS IS AN STM DEFECT, NOT A FEATURE TO REPLICATE.
+
+STM DEFECTS OBSERVED - recorded so they are never copied:
+  X-2  "Synchronizing basket TP and Average SL..." fires 109 times while BOTH SL inputs are 0
+       and ZERO orders in the entire log carry an `sl:` field (verified: grep -c " sl: " = 0).
+       THE MESSAGE ANNOUNCES WORK IT IS NOT DOING. b56/E9-R3-B existed because TRTM's dashboard
+       showed a stop that was not the stop in charge. DO NOT COPY THIS WORDING PATTERN.
+  X-3  Tier 1 "triggered" 186 times, "completed" 6 times - the trigger is logged BEFORE the
+       action is attempted, so a failure leaves a trigger with no resolution. TRTM's convention
+       (log the outcome, name what is true) is better.
+
+UNDETERMINABLE FROM THIS RUN - stated, not guessed:
+  U-1  Tier 2 DDR behaviour: never fired.
+  U-2  STM SL behaviour of ANY kind: both SL inputs 0, "Average SL" announced but never placed.
+  U-3  BE and trailing: both disabled. The mode/step inputs HINT at a ratchet like TRTM's, but
+       nothing is observable. No claim either way.
+  U-4  *** SELL-SIDE BEHAVIOUR: EVERY TRADE IN THE LOG IS A BUY. *** All DDR messages say "for
+       BUY basket". Direction symmetry UNVERIFIED - and that matters more than usual, because
+       b57/E-3c just closed a BUY-ONLY defect in TRTM. Absence of SELL evidence is a real gap.
+  U-5  What non-zero InpStrategyPreset values change.
+  U-6  Whether STM honours a trader hand edit at all. Absence in one run is not proof.
+
+*** JEFF'S SEQUENCING DECISION, 2026-11-30 (verbatim): ***
+  "lets address 1 and 2 first then another tester logs for SL, BE, Trail then 1 sell sequence.
+   Then we'll take a look at Gap 1, 2, 4"
+  => 1 = finish b57 (DONE, Gate Zero pending). 2 = R4's D-1 / A-3 (NEXT, needs a live position).
+     3 = JEFF OWES A TESTER RUN with SL, BE and trailing ENABLED plus at least one SELL
+         sequence. That run unblocks U-1 through U-4. GAP 2 CANNOT BE PROPERLY ALIGNED WITHOUT
+         IT, and GAP 1 should not start before it either.
+     4 = then GAP 1, GAP 2, GAP 4 in Jeff's stated order (note: my own recommendation was
+         2 -> 4 -> 1, cheapest and most bounded first; Jeff's order is recorded as given and
+         his call governs).

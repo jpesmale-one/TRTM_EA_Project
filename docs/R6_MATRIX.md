@@ -1,6 +1,8 @@
 # E9-R6 SCENARIO MATRIX - b57 (D21/D22: the manual TP is temporary)
 
-STATUS: DRAFT rev 3 - RESCOPED 2026-10-30, AWAITING RE-SEAL.
+STATUS: SEALED rev 3 - re-sealed 2026-11-30 on Jeff's "lets address 1 and 2 first".
+        b57 BUILT 2026-11-30: 11596ad3f733c47f / 6311 lines (+60 vs b56; 14 code, 51 comment).
+        GATE ZERO PENDING: Jeff compiles.
         rev 1 (2026-10-29): sealed, 37 rows, full D21/D22 fix.
         rev 2 (2026-10-30): A-3 rerated LOAD-BEARING, A-8 added, after tracing
           Jeff's "would the EA overwrite it at L2 if I set an initial TP?"

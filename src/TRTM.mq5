@@ -95,7 +95,7 @@
 
 #include <Trade\Trade.mqh>
 
-#define TRTM_BUILD  "b56"     // internal build tag, bump per delivery
+#define TRTM_BUILD  "b57"     // internal build tag, bump per delivery
 
 //+------------------------------------------------------------------+
 //| ENUMS                                                            |
@@ -1377,8 +1377,23 @@ void ReleaseManualExits(const string trigger)
   {
    bool hadTP = (g_state.manualTP > 0.0);
    bool hadSL = (g_state.manualSL > 0.0);
+   // *** b57 (E9-R6 E-2): THE SKIP-ONCE FLAG ARMS ON EVERY STRUCTURAL EVENT, OWNED OR NOT. ***
+   // b52's C-8 fix (its comment block is at the foot of this function) was built for precisely
+   // the re-adoption mechanism that bit Jeff again on 2026-10-28 - AND IT WAS CORRECT AND
+   // UNREACHABLE, because its setter sat BELOW the early return just under this line. With
+   // InpInitialTPPts = 0 the classifier never ran, so manualTP was 0, so hadTP was false, so
+   // this function returned here and the flag never armed. DetectManualExitEdits then read the
+   // stale broker TP as a fresh trader edit on the very tick L2 opened.
+   // *** A SEALED FIX CAN BE DEFEATED BY A GUARD CLAUSE ADDED ABOVE IT. ***
+   // STRICT NO-OP WHERE ANYTHING IS OWNED: on those paths the hadTP/hadSL branches below already
+   // armed it, so the working configuration (InpInitialTPPts > 0) does not change at all.
+   // SAFETY DIRECTION, STATED BECAUSE IT IS ASYMMETRIC: arming MORE often can only SUPPRESS
+   // classification for one pass - it can never adopt anything. Over-arming fails as "a genuine
+   // edit is noticed one tick later"; under-arming fails as "the EA adopts its own stale value",
+   // which is the defect. The safe side is the one chosen.
+   g_manualDetectSkipOnce = true;
    if(!hadTP && !hadSL)
-      return;   // nothing owned - silent, this runs on every structural event
+      return;   // nothing owned - no release to announce (the flag is already armed above)
 
    if(hadTP)
      {
@@ -1419,7 +1434,10 @@ void ReleaseManualExits(const string trigger)
    // post-restart pass does not read its own classification as a trader edit. One flag, one
    // consumer, already proven. The next DetectManualExitEdits pass skips, the enforce loop writes
    // the computed values, and the pass after that sees a CLEAN baseline.
-   g_manualDetectSkipOnce = true;
+   // *** b57 (E9-R6 E-2): THE SETTER MOVED TO THE TOP OF THIS FUNCTION. SEE THE NOTE THERE. ***
+   // It used to sit HERE, below the `if(!hadTP && !hadSL) return;` guard - which meant the fix
+   // above was CORRECT AND UNREACHABLE whenever nothing was owned. That is exactly the EURUSD
+   // case of 2026-10-28. One setter, one site, now armed before the guard can skip it.
   }
 
 double NormalizePrice(const double price)
@@ -2017,7 +2035,23 @@ void DetectManualExitEdits(const double compTP, const double compSL)
    bool saved = false;
    if(candTP > 0.0 && !tpConflict)
      {
-      if(dir * (candTP - baseTP) > tol)
+      // *** b57 (E9-R6 E-3c): AN ABSENT BASELINE IS NOT A BASELINE OF ZERO. ***
+      // The RISK branch below compares `dir * (candTP - baseTP) > tol`. baseTP can be 0.0 here
+      // EVEN WITH InpInitialTPPts > 0 - the pass right after a release, before the enforce loop
+      // rewrites the target. With baseTP == 0 that comparison is meaningless, AND IT IS
+      // DIRECTION-DEPENDENT. Recomputed (candTP 1.11278, baseTP 0, tol = _Point/2):
+      //    dir = +1 (BUY)  -> +1.11278 > tol -> FIRES, prints "target moved 111278 pts farther"
+      //    dir = -1 (SELL) -> -1.11278 < tol -> silent
+      // FOUND BY RECOMPUTING THE COMPARISON, NOT BY READING IT. Never observed live because the
+      // EURUSD sequence of 2026-10-28 was a SELL - the half that stays silent. A BUY in the same
+      // situation would emit a six-digit point figure and a bogus RISK warning.
+      // Branching on the absent baseline FIRST makes that unreachable by construction: the new
+      // branch cannot emit a point delta at all. Says what is TRUE rather than printing a price
+      // that does not exist - D18 precedent (b53).
+      if(baseTP <= 0.0)
+         Log(LOG_INFO, StringFormat("Manual TP %s ADOPTED - no EA target was active at this moment, so there was nothing to compare against; propagating to all %d position(s). Releases on the next level add/close or trail-arm, after which the computed target takes over.",
+                                    DoubleToString(candTP, _Digits), g_state.levelCount));
+      else if(dir * (candTP - baseTP) > tol)
          Log(LOG_WARN, StringFormat("Manual TP %s ADOPTED (was %s) - RISK: target moved %d pts farther from price; the sequence must run further before banking (trader's responsibility)",
                                     DoubleToString(candTP, _Digits), DoubleToString(baseTP, _Digits),
                                     (int)MathRound(MathAbs(candTP - baseTP) / _Point)));
@@ -5219,10 +5253,18 @@ void PanelRefresh()
    y += PNL_ROW_H;
    PanelRow("AVG", y, "Avg entry", flat ? "-" : DoubleToString(avgEntry, _Digits), COL_TEXT);
    y += PNL_ROW_H;
+   // b57 (E9-R6 G-2): the "-" fallback used to render for THREE different states - flat, no
+   // target computed yet, and "Initial TP is 0 so there is no target at all". The third is the
+   // one that cost E9-R4 five hours, and it was invisible on the chart as well as in the log.
+   // NAME IT. The condition is DELIBERATELY NARROW (levelCount == 1): at 2+ levels InpAvgTPPts
+   // governs and a zero there is a different, already-warned condition - widening this would
+   // make the marker LIE at L2+. Display only; b26's display-truth rule is preserved.
    PanelRow("TP",  y, "TP",
             (!flat && g_state.trailingActive) ? "trailing"
             : ((!flat && tp > 0.0) ? DoubleToString(tp, _Digits)
-               + (g_state.manualTP > 0.0 ? " [MANUAL]" : "") : "-"), COL_TEXT);
+               + (g_state.manualTP > 0.0 ? " [MANUAL]" : "")
+               : ((!flat && InpInitialTPPts == 0 && g_state.levelCount == 1)
+                  ? "none [Initial TP off]" : "-")), COL_TEXT);
    y += PNL_ROW_H;
    // b21: the SL row shows the LIVE broker stop when one is placed (found in
    // S6-7: the row kept showing the anchor while the real stop sat at BE).
@@ -5803,6 +5845,24 @@ bool ValidateInputs()
       if(stopsLvl > 0 && InpTrailDistPts > 0 && InpTrailDistPts <= stopsLvl)   // b21: <= 0 is already an ERROR above, no double-report
          Log(LOG_WARN, StringFormat("Trailing Distance %d pts <= broker stops level %d pts - every trail update will defer until the distance clears", InpTrailDistPts, stopsLvl));
      }
+   // b57 (E9-R6 G-1, Jeff 2026-10-30): "we should be having initial Tp set at all time ...
+   // what we need is a security for Initial TP set."
+   // THE CHECK BELOW WAS NOT ENOUGH, AND THE EURUSD LOG OF 2026-10-28 PROVES IT: that config
+   // was InpInitialTPPts = 0 WITH InpAvgTPPts = 200, so the AND-chain below was FALSE and
+   // NOTHING WAS SAID. The sequence then ran five hours on a LIVE account with an unowned
+   // trader TP, which was then adopted as a fresh edit on the tick L2 opened.
+   // A ZERO HERE DOES NOT MERELY TURN A TARGET OFF - IT DISABLES THE MANUAL-TP CLASSIFIER FOR
+   // THE WHOLE L1 PHASE. Three consequences from one zero, none of them obvious from the
+   // input's own name: ComputeTargets leaves compTP at 0 (its L1 assignment sits behind
+   // if(InpInitialTPPts > 0)); DetectManualExitEdits then short-circuits on `baseTP > 0.0`
+   // before examining the edit; and ReleaseManualExits returns early with nothing owned, which
+   // (before b57's E-2 fix below) also skipped arming g_manualDetectSkipOnce.
+   // SAY SO AT INIT. WARN not ERROR: a zero is a LEGAL configuration and failing init would
+   // strand a live sequence on restart. Precedent is the trail-activation WARNs just above.
+   if(InpInitialTPPts == 0)
+      Log(LOG_WARN, StringFormat("Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target%s. A TP set BY HAND at L1 will NOT be classified, NOT shown as [MANUAL] on the panel, and NOT released when L2 opens - it will instead be adopted as a fresh edit at that moment (E9-R6). Set Initial Trade Profit to a non-zero value unless you intend this.",
+                                 InpAvgTPPts > 0 ? StringFormat(" until L2, where Recovery Avg TP (%d pts) takes over", InpAvgTPPts)
+                                                 : " and no Avg TP is configured either"));
    if(InpInitialTPPts == 0 && InpAvgTPPts == 0 && !InpEnableTrailing)
       Log(LOG_WARN, "No TP targets and no trailing configured: sequences will have no profit exit until changed");
    if(InpMartingaleMult < 1.0 &&
