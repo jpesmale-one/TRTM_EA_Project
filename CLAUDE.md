@@ -10,25 +10,42 @@ file, never from memory.
 
 ## 0. SESSION RESUME PROTOCOL (do this before anything else)
 
-MT5 Experts path. CORRECTED 2026-10-02 - the path below is the one
-Jeff ACTUALLY compiles and runs from. THREE terminals hold a TRTM
-copy; hashing the wrong one reports false alignment, which is exactly
-what happened on 2026-09-24/10-02 (a probe build was left in the live
-tree while the repo was clean, and the resume protocol never saw it).
+MT5 Experts path. CORRECTED 2026-12-01 (Jeff: "we are using D0E8209F").
+THREE terminals hold a TRTM copy; hashing the wrong one reports false
+alignment. THIS BLOCK HAS NOW BEEN WRONG TWICE, IN OPPOSITE DIRECTIONS -
+trust the EVIDENCE CHECK below over any path written here.
 
 LIVE RUNTIME (compile + run from here):
-`/c/Users/jpesm/AppData/Roaming/MetaQuotes/Terminal/55DBD2FC8CD1E66E27FFA0EC4DDFAAEB/MQL5/Experts/FA_EA/TRTM.mq5`
+`/c/Users/jpesm/AppData/Roaming/MetaQuotes/Terminal/D0E8209F77C8CF37AD8BF550E51FF075/MQL5/Experts/TRTM.mq5`
 
 STALE COPIES - do NOT treat either as the runtime:
-  D0E8209F77C8CF37AD8BF550E51FF075/MQL5/Experts/TRTM.mq5  (b41, Aug 19)
-  725B72F25E46C780EF59F57016D58156/MQL5/Experts/TRTM.ex5  (Jul 30, no source)
+  55DBD2FC8CD1E66E27FFA0EC4DDFAAEB/MQL5/Experts/FA_EA/TRTM.mq5  (b51, Oct 6)
+  725B72F25E46C780EF59F57016D58156/MQL5/Experts/TRTM.ex5        (Jul 30, no source)
 If a 4th terminal appears, ASK which one is live - never guess.
+
+*** WHY THIS BLOCK IS NOT SELF-SUFFICIENT, AND HOW TO RESOLVE A MISMATCH. ***
+On 2026-10-02 this block named D0E8209F stale and 55DBD2FC live. By
+2026-11-30 the reverse was true: 55DBD2FC/FA_EA was frozen at b51 (5729
+lines, dated 2026-10-06) while D0E8209F carried b58 matching the repo
+exactly. The resume protocol correctly reported a MISMATCH and the hard
+stop worked - but the stated path was the wrong one, so the stop fired on
+an aligned tree. A path in a doc goes stale silently; a timestamp does not.
+WHEN THE NAMED PATH MISMATCHES, DO NOT STOP AT THE MISMATCH. Resolve it:
+  find /c/Users/jpesm/AppData/Roaming/MetaQuotes/Terminal \
+       -name "TRTM*.ex5" -newermt "<~30 days ago>" \
+       -printf "%TY-%Tm-%Td %TH:%TM  %p\n" | sort
+The MOST RECENTLY COMPILED .ex5 whose sibling .mq5 matches the repo sha
+and whose build tag matches the live logs IS the runtime. Confirm the
+compile timestamp against the first `=== TRTM bNN init ===` in the log
+Jeff pasted - they agree to the minute when the tree is the right one.
+Then correct this block and STATE.md in the same delivery, and ASK Jeff to
+confirm the switch was deliberate before trusting it.
 
 1. First action every session — run all four, compare to STATE.md:
    - `git status` (tree clean, or Jeff explains the dirt)
    - `sha256sum src/TRTM.mq5 | cut -c1-16` (repo master)
    - `wc -l src/TRTM.mq5`
-   - `sha256sum "/c/Users/jpesm/AppData/Roaming/MetaQuotes/Terminal/55DBD2FC8CD1E66E27FFA0EC4DDFAAEB/MQL5/Experts/FA_EA/TRTM.mq5" | cut -c1-16` (LIVE MT5 runtime copy - see the path note above)
+   - `sha256sum "/c/Users/jpesm/AppData/Roaming/MetaQuotes/Terminal/D0E8209F77C8CF37AD8BF550E51FF075/MQL5/Experts/TRTM.mq5" | cut -c1-16` (LIVE MT5 runtime copy - see the path note above)
    - ALSO grep the runtime copy for "TEMPORARY DIAGNOSTIC" / "A-1 PROBE":
      a probe left in the LIVE tree is invisible to the repo-side hook and
      to a repo-only hash. Non-zero = STOP (2026-10-02 lesson).

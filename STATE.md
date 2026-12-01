@@ -8065,7 +8065,8 @@ UNDETERMINABLE FROM THIS RUN - stated, not guessed:
          his call governs).
 
 ## ============================================================================
-## BUILD OF RECORD: b58, 81491bf1831dcd4f, 6344 lines. GATE 4 IN PROGRESS.
+## SUPERSEDED BY b59: b58, 81491bf1831dcd4f, 6344 lines. Gate 4 was IN PROGRESS when
+## b59 landed; its 10 PASS rows stand as evidence, B-1 carried forward to R7.
 ## Built 2026-11-30. +33 lines vs b57, of which THREE are behavioural.
 ## *** D21 IS BUILT. THE rev-3 DEFERRAL IS RETIRED. *** Matrix R6 rev 4.
 ## ============================================================================
@@ -8149,3 +8150,201 @@ when L2 opens". All three clauses were TRUE of b57 and are FALSE of b58 - C-1 an
 the proof. The warning is still worth keeping (an L1 carrying no EA target is worth announcing)
 but its consequence list must be rewritten. NOT changed in b58 because editing it mid-Gate-4
 would invalidate the G-1 evidence just captured. FIX IN b59.
+
+## ============================================================================
+## BUILD OF RECORD: b59, 5bda2d2f298801cd, 6372 lines. *** GATE ZERO PASSED 2026-12-01. ***
+## Built 2026-12-01. +28 lines vs b58 (28 comment, 3 code). D23 BUILT.
+## Matrix docs/R7_MATRIX.md rev 1 (sealed + A-7). Plan docs/R7_PLAN_2026-12-01_gate3.md.
+## ============================================================================
+
+*** WHAT b58 GOT RIGHT AND WHY IT DID NOT WORK ANYWAY. ***
+b58 built D21 correctly. It was UNREACHABLE on the LIVE path, and the reason was NOT in the
+function b58 edited. THERE WERE TWO INDEPENDENT LOCKS ON ONE DOOR:
+  LOCK 1  DetectManualExitEdits  `if(!HasAppliedExits(...)) continue;`  - fires before curTP
+          is ever read, so the D21 gate below it never executes.
+  LOCK 2  EnforceExits idempotence `if(|curTP-wantTP|<=tol && |curSL-wantSL|<=tol) continue;`
+          - with compTP == 0 and SL off, wantTP == curTP and wantSL == curSL == 0, so this
+          continues BEFORE MarkExitsApplied. ON EVERY TICK, FOREVER.
+Lock 2 means the flag lock 1 tests CAN NEVER ARM. b58 opened the inner door and left the outer
+one bolted. SAME CLASS AS b52/C-8: a correct fix defeated by a guard above it. That is now TWICE
+in this project. THE LESSON, RECORDED: when a fix targets a gate, TRACE WHAT ARMS THE GATE'S
+PRECONDITION, not just the gate.
+
+JOURNAL EVIDENCE THAT BROKE IT OPEN (2026-11-30, LIVE EURUSD.s ticket 1106917358):
+Jeff reported "I changed the TP 3x but the EA is not capturing it". The EA log ended at
+`Exits apply next tick.` with no further line, which looked like a dead chart. THE BROKER
+JOURNAL DISPROVED THAT: three server-ACCEPTED modifies, all on the profit side, all clear of
+the 25-pt stops level:
+  23:45:29  tp 0.00000 -> 1.08757    65 pts from entry 1.08822
+  23:47:35  tp 1.08757 -> 1.08540   282 pts
+  23:47:38  tp 1.08540 -> 1.08259   563 pts
+EA response: ZERO lines across ~3 minutes. Absence verified by explicit grep (ADOPTED,
+Manual TP, Exits applied, [ERROR]) -> 0 each. AND the decisive negative: NO
+`Exits applied to ticket 1106917358` line exists ANYWHERE in the log, which is lock 2 proving
+itself. *** TERMINAL IS TRUTH - AND THE BROKER JOURNAL OUTRANKS THE EA LOG WHEN THE QUESTION
+IS WHETHER AN EDIT LANDED. The EA log can only show what the EA SAW. ***
+
+WHY IT SURVIVED SINCE b58 UNNOTICED: `g_appliedOnce` is a RUNTIME array, not persisted.
+ReconcileManualExits re-arms every ticket at init, so ANY RESTART MASKS THE HOLE. It is
+reachable only on a sequence opened and never restarted. That is also why b58's C-1 PASSED
+while the live path failed - C-1 goes through Reconcile, which has NO freshness guard at all.
+Both halves of D21 were built; only the reconcile half was ever reachable.
+
+LOCKED DECISION D23 (Jeff, 2026-11-30: "lets proceed with option B"):
+When the EA holds NO TP opinion (compTP == 0 AND no manual TP owned), the detector's freshness
+guard has nothing to protect, because there is no EA-written TP a trader edit could be confused
+with. In that state ONLY, the guard is bypassed.
+  REJECTED - OPTION A (arm the flag on registration): wider than the defect. It would change
+  the armed state on the InpInitialTPPts > 0 path too, where the b2 rule IS load-bearing.
+  Option B cannot touch that path at all.
+
+THE BUILD, THREE CODE LINES:
+  TP-1  the freshness guard, the ONLY behavioural change:
+          if(!baseTPabsent && !HasAppliedExits(g_state.tickets[i]))
+        `baseTPabsent` ALREADY EXISTED (b58, :1979) as `baseTP <= 0.0`, which is true exactly
+        when compTP <= 0 && manualTP <= 0 - the precise D23 condition. No new state, no new
+        input, NO SCHEMA CHANGE (stays v5).
+  TP-2  the b58 warning text. Its consequence list ("will NOT be classified, NOT shown as
+        [MANUAL], NOT released at L2") was true of b57 and FALSE of b59. Replaced with what is
+        now true. The warning itself STAYS - an L1 with no EA target is worth announcing.
+  TP-4  build tag b58 -> b59.
+  TP-3  VERIFIED, NO EDIT NEEDED: the panel TP row evaluates `tp > 0.0` BEFORE the
+        `Initial TP off` fallback, and tp is set to manualTP at :5253. An owned manual TP
+        therefore renders `<price> [MANUAL]`. A-3 passes as built; F-3 stays REGR.
+
+A-3/D-GROUP CANNOT REGRESS, BY CONSTRUCTION: `!baseTPabsent &&` is PREPENDED. Whenever the EA
+has an opinion, baseTPabsent is false, the && short-circuits, and the condition is BYTE-
+IDENTICAL to b58. The bypass is reachable ONLY in the state b58 could not classify at all.
+The live D rows still run: a proof is not evidence.
+
+*** THE SL SIDE IS DELIBERATELY NOT BYPASSED, AND THE CONSEQUENCE IS A MATRIX ROW NOT AN
+ASSUMPTION. *** baseSL has the DD boundary as a third fallback (b53/D17), so a stop can be in
+charge even with InpStopLossPts == 0 and that guard still protects something. BUT on a ticket
+reached only through the TP bypass, the SL branch in the same loop now RUNS where it did not
+before. Cap off: cannot fire (`baseSL > 0.0` blocks it). Cap ARMED: an SL edit WOULD be
+classified against the boundary - consistent with D17's intent, but never tested. Row A-7 was
+added at Gate 3 to OBSERVE it. Either outcome is acceptable; an unobserved one is not.
+
+WHAT HAPPENS AT L2 (Jeff asked before sealing; traced, not assumed):
+  1. levelCount 1 -> 2, structural change.
+  2. ReleaseManualExits fires. IT HAS NO FRESHNESS GUARD - reads g_state.manualTP directly,
+     logs RELEASED, zeroes it, sets g_manualDetectSkipOnce (b57/E-2, reachable since the setter
+     moved above the early-return).
+  3. ComputeTargets at 2 levels takes the InpAvgTPPts/VWAP branch. InpInitialTPPts IS NOT
+     REFERENCED THERE. compTP goes non-zero for the first time in the sequence.
+  4. EnforceExits writes it to both tickets -> `Exits applied` -> MarkExitsApplied fires ->
+     THE FLAG SELF-ARMS, permanently (g_appliedOnce is append-only).
+From L2 the bypass is inert and the b2 guard is fully back in charge.
+
+ESTIMATE ERROR, RECORDED HONESTLY (second build running): planned +17, delivered +28.
+Verified by stripping comments from the diff: 28 comment lines, 3 code lines, and all three
+code lines map to planned touch points. NOT a scope breach - an estimate error. b57 was
++60 vs +28-34 planned for the same reason. The SL-design note in TP-1 ran longer than
+estimated. I am consistently under-counting the comment volume this codebase's style requires.
+
+*** CLAUDE.md SECTION 0 WAS NAMING THE WRONG TERMINAL - CORRECTED IN THIS DELIVERY. ***
+The resume protocol reported a MISMATCH and the hard stop worked, but on an ALIGNED tree,
+because the path it named was stale:
+  CLAUDE.md said live:  55DBD2FC.../MQL5/Experts/FA_EA/TRTM.mq5  -> b51, 5729 lines, Oct 6
+  ACTUALLY live:        D0E8209F.../MQL5/Experts/TRTM.mq5        -> b58, 81491bf1831dcd4f,
+                        6344 lines, compiled 11:42 on 2026-11-30 = the first b58 init in the log
+That block had the two terminals EXACTLY BACKWARDS (it listed D0E8209F as "STALE b41 Aug 19").
+JEFF CONFIRMED 2026-12-01: "we are using D0E8209F". Section 0 and its step-1 command both
+corrected. ALSO ADDED: a resolution procedure, because this block has now been wrong TWICE in
+opposite directions. A path in a doc goes stale silently; a COMPILE TIMESTAMP does not. The
+rule is now: on a mismatch, find the most recently compiled TRTM*.ex5 across all terminals,
+match its sibling .mq5 sha to the repo and its build tag to the live log, and confirm the
+compile time against the first `=== TRTM bNN init ===`. Then ask Jeff before trusting it.
+
+GATE ZERO PASSED 2026-12-01 (Jeff: "gate 0 successful"). Compiled clean in MetaEditor, no
+errors, no warnings. Hygiene wall PASSED (exit 0), brace delta -1
+(the documented baseline, a brace inside a string literal).
+
+FIRST TEST AFTER GATE ZERO - A-1 THEN B-1, AND THE STEP THAT WAS MISSING:
+Three attempts failed on 2026-11-30 for one reason: the manual TP was set CLOSER to price than
+the L2 trigger, so the trade hit the target and closed before any structural change. All four
+adopted TPs that day closed on TP, never reaching L2.
+  1. InitialTP 0, SL off, recovery interval 50 pts. Open L1 SELL via button.
+  2. Set TP BY HAND 400-500 pts in the PROFIT direction (for a SELL, DOWN), clear of the
+     25-pt stops level.
+  3. *** CONFIRM `Manual TP ... ADOPTED` APPEARS BEFORE WAITING FOR L2. *** Without that line
+     a silent detector and a working release are INDISTINGUISHABLE in the log. That ambiguity
+     is what cost three attempts.
+  4. Then wait for 50 pts of adverse move. L2 fires first - the target is 8-10x further away.
+
+## ============================================================================
+## GATE 4 EVIDENCE AUDIT - b59, 5bda2d2f298801cd. 2026-12-01.
+## Log: tests/2026.11.30 111340.548.txt lines 142-189 (b59 init 00:54:26.779).
+## RESULT: 14 rows PASS. D23 CONFIRMED ON THE LIVE PATH. ZERO FINDINGS.
+## ============================================================================
+
+*** THE DEFECT IS DEAD. THE FIX IS CONFIRMED BY ITS OWN ORDERING, NOT BY ASSERTION. ***
+The single most important line pair in this log:
+  00:55:11.001  EA L1 REGISTERED: ticket 1107327503 SELL 0.01 @ 1.08683. Exits apply next tick.
+  00:55:33.487  Manual TP 1.08462 ADOPTED - no EA target was active at this moment ...
+  00:59:27.214  Exits applied to ticket 1107327503: TP 1.08462 SL none      <-- FOUR MINUTES LATER
+THE ADOPTION PRECEDES THE FIRST `Exits applied` BY 3m54s. `MarkExitsApplied` had therefore NOT
+run when the detector classified the edit, so `HasAppliedExits` was still FALSE and the ticket
+was still behind LOCK 2. b58 could not have produced this line. It is the bypass firing, and
+nothing else can explain the ordering. Compare b58 on the identical setup (ticket 1106917358,
+2026-11-30 23:45): three server-ACCEPTED trader edits, ZERO EA lines, and no `Exits applied`
+line anywhere. Same configuration, opposite outcome, one changed condition.
+NOTE ALSO: the 00:59:27 `Exits applied` is the manual value 1.08462 being PROPAGATED - which is
+what re-armed the flag, so the two later edits (01:00:39, 01:00:58) went through the NORMAL
+armed path. The bypass is needed exactly once per sequence and then makes itself redundant,
+precisely as the Gate 3 trace predicted.
+
+ROW VERDICTS (recomputed, not read off):
+
+A-1 PASS. `Manual TP 1.08462 ADOPTED` at 00:55:33, one edit after L1 registration, no restart
+  between. Hand TP was 221 pts below entry 1.08683 (SELL = profit direction), clear of the
+  25-pt stops level. THE ROW THAT THREE ATTEMPTS COULD NOT REACH.
+A-2 PASS. Second and third adoptions carry the `(was <prev>)` clause:
+  `1.08266 ADOPTED (was 1.08462)` and `1.08087 ADOPTED (was 1.08266)`. Both at WARN with the
+  farther-from-price RISK text. Deltas recomputed: |1.08462-1.08266| = 196 pts (log 196) and
+  |1.08266-1.08087| = 179 pts (log 179). Both exact.
+A-5 PASS (absence). Searched the whole b59 section for ADOPTED: 3 hits, all three traceable to
+  a specific hand edit at 00:55:33 / 01:00:39 / 01:00:58. No ADOPTED on any unedited tick,
+  including the 4-minute gap 00:55:33 -> 00:59:27 and the 59-minute gap 01:00:58 -> 02:00:00.
+B-1 PASS. `Manual TP 1.08087 RELEASED - level add (L2) (structure changed: computed target
+  re-asserted)` at 02:00:00.624, in the same millisecond block as the L2 open. *** THIS IS
+  JEFF'S ORIGINAL REQUIREMENT OF 2026-10-28, SATISFIED ON THE LIVE PATH FOR THE FIRST TIME. ***
+B-2 PASS, audited to the cent. VWAP = (0.01*1.08683 + 0.03*1.08751)/0.04 = 1.08734 exactly.
+  SELL AvgTP = 1.08734 - 0.00200 = 1.08534. Log applied 1.08534 to BOTH tickets (1107327503 at
+  .875 and 1107537869 at 02:00:01.086). Money: 200 pts * 0.04 lots * $1.00/pt-lot = $8.0000;
+  log `projected at TP +8.00`. EXACT.
+B-3 PASS (absence). No ADOPTED line on the release tick 02:00:00.6xx. The E-2 skip flag held.
+B-4 PASS (absence). Zero ADOPTED across the 20 log lines and 60 minutes after the release,
+  spanning TWO further structural changes (L3 02:30, L4 03:00) and 7 further `Exits applied`
+  writes. The EA never re-read its own computed TP as a trader edit. The b2 rule is fully back
+  in charge, which is the whole claim of the `!baseTPabsent &&` short-circuit.
+F-1 PASS. The b59 warning fired at 00:54:26.780 and reads `A TP set BY HAND at L1 IS adopted as
+  yours (shown [MANUAL] on the panel) and is RELEASED to the EA at the next structural change`.
+  The three false b58 clauses are gone. The AvgTP naming survived (`Recovery Avg TP (200 pts)`),
+  so G-1/G-7 evidence is intact. WARN level retained.
+C-2 PASS, REGRESSION HELD. b58's sealed reconcile path still works, and this log proves it on a
+  harder case than b58's own: `Reconcile: TP edited to 1.08259 while EA was offline (no EA
+  target was active - Initial TP is 0 at this level) - adopted as manual (M7-5)`. That is the
+  orphan from the FAILED b58 attempt being correctly adopted by b59 at startup. Money: 563 pts
+  * 0.01 lots = $5.63; log `projected at TP +5.63`. EXACT.
+E-GROUP / A-7 NOT EXERCISED - stated, not claimed. SL off and the DD cap never armed in this
+  run: every `Structure:` line reads `at SL n/a` and every `Exits applied` reads `SL none`.
+  A-7 therefore remains OPEN. The SL branch was never reached, so this log says NOTHING about
+  it either way. Grep for manual-SL/stop adoption: 0 hits, as expected with no stop in charge.
+
+BONUS ROWS THE RUN DELIVERED UNASKED (recomputed; the recovery engine was never in scope but
+it ran three levels under a released manual TP, so the numbers were audited anyway):
+  L3 VWAP (0.01*1.08683+0.03*1.08751+0.05*1.08826)/0.09 = 1.0878511... AvgTP 1.08585 (log
+    1.08585). Money vs applied: $18.0100 (log +18.01). EXACT.
+  L4 VWAP .../0.16 = 1.08826625. AvgTP 1.08627 (log 1.08627). Money $31.9400 (log +31.94). EXACT.
+  Recovery triggers, all three: worst entry + 50 pts = 1.08733 / 1.08801 / 1.08876, matching
+    the logged triggers to the digit. Lot ladder 0.01 -> 0.03 -> 0.05 -> 0.07 as configured.
+  Pre-test close: entry 1.08822 -> close 1.08701 = 121 pts * 0.01 lots = $1.21; log
+    `CLOSE ARMED: floating PnL +1.21`. EXACT.
+
+NOT PASSED, AND WHY - THE D GROUP IS STILL THE BLOCKING SURFACE:
+  D-1..D-5 (InpInitialTPPts > 0) were NOT exercised: this run had Initial TP 0 throughout, as
+  the warning at 00:54:26.780 proves. The short-circuit argument says they CANNOT move, and I
+  still refuse to score them on it. *** A PROOF IS NOT EVIDENCE. *** Same for A-3/F-3 (panel
+  rendering - no panel capture in this log), A-4 (the BUY half), A-6 (TP removal), B-5/B-6
+  (a NEW manual TP set at L2+), C-1/C-3/C-4 (restart with ownership live).

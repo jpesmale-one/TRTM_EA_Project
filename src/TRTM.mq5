@@ -95,7 +95,7 @@
 
 #include <Trade\Trade.mqh>
 
-#define TRTM_BUILD  "b58"     // internal build tag, bump per delivery
+#define TRTM_BUILD  "b59"     // internal build tag, bump per delivery
 
 //+------------------------------------------------------------------+
 //| ENUMS                                                            |
@@ -2016,7 +2016,29 @@ void DetectManualExitEdits(const double compTP, const double compSL)
       if(!PositionSelectByTicket(g_state.tickets[i]))
          continue;
       totalLots += PositionGetDouble(POSITION_VOLUME);
-      if(!HasAppliedExits(g_state.tickets[i]))
+      // *** b59 (E9-R7 D23): THE SECOND LOCK ON THE D21 DOOR. ***
+      // b58 built D21's baseline change at the TP gate below, but it was UNREACHABLE on the
+      // LIVE path for a reason that is NOT in this function: with compTP == 0 and SL off,
+      // EnforceExits computes wantTP == curTP and wantSL == curSL == 0, so its idempotence
+      // guard continues BEFORE MarkExitsApplied - on EVERY tick, forever. The flag can
+      // therefore NEVER arm, and this guard never opens. Two independent locks, one door.
+      // JOURNAL EVIDENCE 2026-11-30, ticket 1106917358: three server-ACCEPTED trader TP edits
+      // (1.08757, 1.08540, 1.08259) and ZERO EA lines in response across ~3 minutes.
+      // WHY BYPASSING IS SAFE HERE AND NOWHERE ELSE: the b2 rule exists so the EA cannot read
+      // ITS OWN initial placement as a trader edit. With no EA opinion the EA WRITES NO TP AT
+      // ALL (EnforceExits falls through to curTP), so there is nothing of its own to misread.
+      // A genuinely fresh 0/0 ticket is still skipped by the `curTP > tol` term below.
+      // THE GUARD IS RESTORED THE INSTANT THE EA HAS AN OPINION: at L2, ComputeTargets takes
+      // the InpAvgTPPts/VWAP branch, compTP goes non-zero, baseTPabsent goes false, and this
+      // reverts to the b58 condition. MarkExitsApplied then fires on the L2 write and the flag
+      // self-arms permanently (g_appliedOnce is append-only, never cleared per-ticket).
+      // THE SL BRANCH IS NOT COVERED BY THIS BYPASS BY DESIGN (R7 plan, SL note): baseSL has
+      // the DD boundary as its third fallback (b53/D17), so a stop can be in charge even with
+      // InpStopLossPts == 0 and that guard still protects something. On a ticket reached ONLY
+      // through this bypass the SL branch may now run where it did not before; it stays gated
+      // by its own `baseSL > 0.0 && curSL > tol` terms, so cap-off cannot fire it. Cap-ARMED
+      // behaviour is matrix row A-7 - OBSERVED AND RECORDED, never assumed.
+      if(!baseTPabsent && !HasAppliedExits(g_state.tickets[i]))
          continue;   // fresh position: 0/0 exits are initial placement, not an edit (b2)
       double curTP = PositionGetDouble(POSITION_TP);
       double curSL = PositionGetDouble(POSITION_SL);
@@ -5893,7 +5915,13 @@ bool ValidateInputs()
    // SAY SO AT INIT. WARN not ERROR: a zero is a LEGAL configuration and failing init would
    // strand a live sequence on restart. Precedent is the trail-activation WARNs just above.
    if(InpInitialTPPts == 0)
-      Log(LOG_WARN, StringFormat("Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target%s. A TP set BY HAND at L1 will NOT be classified, NOT shown as [MANUAL] on the panel, and NOT released when L2 opens - it will instead be adopted as a fresh edit at that moment (E9-R6). Set Initial Trade Profit to a non-zero value unless you intend this.",
+      // b59 (E9-R7 F-1): THE b58 CONSEQUENCE LIST WAS TRUE OF b57 AND FALSE OF b59, so it is
+      // replaced rather than kept. It said a hand-set TP would NOT be classified, NOT be shown
+      // as [MANUAL] and NOT be released at L2. D21 (b58) made the first two false on the
+      // restart path, D23 (b59) made them false on the live path, and the release was never
+      // the broken part. The WARNING ITSELF STAYS: an L1 carrying no EA target is worth saying
+      // out loud. WARN not ERROR - a zero is a LEGAL configuration (G-7).
+      Log(LOG_WARN, StringFormat("Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target%s. A TP set BY HAND at L1 IS adopted as yours (shown [MANUAL] on the panel) and is RELEASED to the EA at the next structural change - at L2 the computed Recovery Avg TP replaces it. Set Initial Trade Profit to a non-zero value unless you intend to run L1 with no EA target.",
                                  InpAvgTPPts > 0 ? StringFormat(" until L2, where Recovery Avg TP (%d pts) takes over", InpAvgTPPts)
                                                  : " and no Avg TP is configured either"));
    if(InpInitialTPPts == 0 && InpAvgTPPts == 0 && !InpEnableTrailing)

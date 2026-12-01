@@ -26,3 +26,164 @@
 2026.11.30 11:42:53.129	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
 2026.11.30 11:42:53.129	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
 2026.11.30 11:43:11.984	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Manual TP 1.09061 ADOPTED (was 1.09033) - propagating to all 1 position(s); releases on level add/close or trail-arm
+
+
+2026.11.30 14:19:41.184	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 14:19:41.184	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 14:19:41.190	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 14:19:41.191	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.11.30 14:19:41.191	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 14:19:41.191	TRTM (EURUSD.s,M15)	[TRTM][WARN ] AutoTrading is OFF (toolbar Algo Trading button) - every entry, pending, and exit write will be rejected with 10027 until it is enabled
+2026.11.30 14:19:41.191	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 14:19:41.191	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 14:19:44.045	TRTM (EURUSD.s,M15)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 14:19:44.665	TRTM (EURUSD.s,M15)	CTrade::OrderSend: market sell 0.01 EURUSD.s [auto trading disabled by client]
+2026.11.30 14:19:44.665	TRTM (EURUSD.s,M15)	[TRTM][ERROR] L1 SELL entry FAILED (retcode 10027: auto trading disabled by client) - no retry, re-arm to try again (E7). toolbar Algo Trading is OFF (global) - enable it and confirm again.
+2026.11.30 14:19:49.636	Experts	automated trading is enabled
+2026.11.30 14:19:58.917	TRTM (EURUSD.s,M15)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 14:19:59.978	TRTM (EURUSD.s,M15)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.09161 (deal 735995558)
+2026.11.30 14:19:59.979	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL n/a
+2026.11.30 14:19:59.979	TRTM (EURUSD.s,M15)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1103864128 SELL 0.01 lots @ 1.09161. Exits apply next tick.
+2026.11.30 14:20:00.544	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1103864128: TP 1.08861 SL none
+2026.11.30 14:20:12.543	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Manual TP 1.09080 ADOPTED (was 1.08861) - propagating to all 1 position(s); releases on level add/close or trail-arm
+2026.11.30 17:53:52.973	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Liveness: L1 ticket 1103864128 TP hit @ 1.09078 - removed from sequence
+2026.11.30 17:53:52.973	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.11.30 18:20:07.209	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Untagged manual trade 1104918108 qualifies for adoption but Manage Mobile Trades is OFF - it will NOT be adopted. Enable the input (or tag the trade) if TRTM should manage it.
+2026.11.30 19:17:32.815	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.11.30 19:17:32.815	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 19:17:32.819	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 19:17:32.823	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 19:17:32.823	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.11.30 19:17:32.824	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 19:17:32.824	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 19:17:32.824	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 19:17:35.244	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Adoption: the position already carries TP 1.05185 - ADOPTED as trader-owned and honoured until the next structural change, then the enabled engines take over (E9-R2 D16).
+2026.11.30 19:17:35.244	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +38.23 | at SL n/a
+2026.11.30 19:17:35.244	TRTM (EURUSD.s,M15)	[TRTM][INFO ] ADOPTED UNTAGGED L1: ticket 1104918108 SELL 0.01 lots @ 1.09008 (comment ''). Exits apply next tick.
+2026.11.30 19:17:35.244	TRTM (EURUSD.s,M15)	Alert: TRTM EURUSDS: adopted UNTAGGED manual trade 1104918108 as L1
+2026.11.30 20:39:19.069	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Deinit (reason 3) - state saved (sequence alive)
+2026.11.30 20:39:19.082	TRTM (EURUSD.s,M1)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 20:39:19.082	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Reconcile: restored adopted L1 ticket 1104918108 from state file
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Reconcile: manual TP 1.05185 ownership continues across restart (broker agrees)
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +38.23 | at SL n/a
+2026.11.30 20:39:19.087	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1 (adopted L1)
+2026.11.30 20:39:19.088	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 20:39:19.088	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 20:39:19.088	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 20:39:26.373	TRTM (EURUSD.s,M1)	[TRTM][INFO ] CLOSE ARMED: floating PnL -0.30 - click CONFIRM within 10s to close the whole sequence at market
+2026.11.30 20:39:27.121	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Close CONFIRMED by user
+2026.11.30 20:39:27.121	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Closing sequence at market: user close button (confirmed)
+2026.11.30 20:39:27.594	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Closed L1 ticket 1104918108 @ 1.09039
+2026.11.30 20:39:30.062	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1104918108 closed by EA (market close) - removed from sequence
+2026.11.30 20:39:30.062	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.11.30 20:39:45.148	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.11.30 20:39:45.151	TRTM (EURUSD.s,M1)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 20:39:45.152	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 20:39:45.157	TRTM (EURUSD.s,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 20:39:45.157	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.11.30 20:39:45.158	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 20:39:45.158	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 20:39:45.158	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 20:39:50.249	TRTM (EURUSD.s,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 20:39:50.923	TRTM (EURUSD.s,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.09038 (deal 737356617)
+2026.11.30 20:39:50.923	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL n/a
+2026.11.30 20:39:50.923	TRTM (EURUSD.s,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1105440320 SELL 0.01 lots @ 1.09038. Exits apply next tick.
+2026.11.30 20:39:51.185	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1105440320: TP 1.08738 SL none
+2026.11.30 20:40:02.315	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Manual TP 1.09008 ADOPTED (was 1.08738) - propagating to all 1 position(s); releases on level add/close or trail-arm
+2026.11.30 20:58:51.277	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1105440320 TP hit @ 1.09008 - removed from sequence
+2026.11.30 20:58:51.277	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.11.30 21:14:49.474	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL n/a
+2026.11.30 21:14:49.474	TRTM (EURUSD.s,M1)	[TRTM][INFO ] ADOPTED UNTAGGED L1: ticket 1105627689 SELL 0.01 lots @ 1.08948 (comment ''). Exits apply next tick.
+2026.11.30 21:14:49.474	TRTM (EURUSD.s,M1)	Alert: TRTM EURUSDS: adopted UNTAGGED manual trade 1105627689 as L1
+2026.11.30 21:14:49.696	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1105627689: TP 1.08648 SL none
+2026.11.30 21:15:00.718	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Manual TP 1.08775 ADOPTED (was 1.08648) - propagating to all 1 position(s); releases on level add/close or trail-arm
+2026.11.30 23:02:52.663	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1105627689 TP hit @ 1.08775 - removed from sequence
+2026.11.30 23:02:52.663	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.11.30 23:10:18.440	TRTM (EURUSD.s,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 23:10:19.068	TRTM (EURUSD.s,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.08830 (deal 738385116)
+2026.11.30 23:10:19.069	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL n/a
+2026.11.30 23:10:19.069	TRTM (EURUSD.s,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1106680724 SELL 0.01 lots @ 1.08830. Exits apply next tick.
+2026.11.30 23:10:19.293	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1106680724: TP 1.08530 SL none
+2026.11.30 23:28:29.025	TRTM (EURUSD.s,M1)	[TRTM][INFO ] Deinit (reason 3) - state saved (sequence alive)
+2026.11.30 23:28:29.042	TRTM (EURUSD.s,M5)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 23:28:29.042	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 23:28:29.047	TRTM (EURUSD.s,M5)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 23:28:29.048	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.11.30 23:28:29.048	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL n/a
+2026.11.30 23:28:29.048	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1
+2026.11.30 23:28:29.049	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 23:28:29.049	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 23:28:29.049	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 23:30:00.427	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 1.08883 vs trigger 1.08880 (worst entry 1.08830 + 50 pts)
+2026.11.30 23:30:00.733	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery L2 OPENED: 0.03 lots SELL @ 1.08883 (deal 738520806)
+2026.11.30 23:30:00.734	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 1106832242 0.03 lots @ 1.08883
+2026.11.30 23:30:00.734	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 2 level(s), 0.04 lots | projected at TP +7.99 | at SL n/a
+2026.11.30 23:30:01.161	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1106680724: TP 1.08670 SL none
+2026.11.30 23:30:01.384	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1106832242: TP 1.08670 SL none
+
+
+2026.11.30 23:45:08.061	TRTM (EURUSD.s,M5)	[TRTM][INFO ] === TRTM b58 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.11.30 23:45:08.065	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.11.30 23:45:08.066	TRTM (EURUSD.s,M5)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 will NOT be classified, NOT shown as [MANUAL] on the panel, and NOT released when L2 opens - it will instead be adopted as a fresh edit at that moment (E9-R6). Set Initial Trade Profit to a non-zero value unless you intend this.
+2026.11.30 23:45:08.069	TRTM (EURUSD.s,M5)	[TRTM][INFO ] State persistence self-test: PASS
+2026.11.30 23:45:08.070	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.11.30 23:45:08.071	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.11.30 23:45:08.071	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.11.30 23:45:08.071	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Init complete - b58 (adoption, exits, recovery active)
+2026.11.30 23:45:10.461	TRTM (EURUSD.s,M5)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.11.30 23:45:11.435	TRTM (EURUSD.s,M5)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.08822 (deal 738596402)
+2026.11.30 23:45:11.436	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP n/a | at SL n/a
+2026.11.30 23:45:11.436	TRTM (EURUSD.s,M5)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1106917358 SELL 0.01 lots @ 1.08822. Exits apply next tick.
+
+
+2026.12.01 00:54:26.779	TRTM (EURUSD.s,M5)	[TRTM][INFO ] === TRTM b59 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.12.01 00:54:26.779	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.01 00:54:26.780	TRTM (EURUSD.s,M5)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 IS adopted as yours (shown [MANUAL] on the panel) and is RELEASED to the EA at the next structural change - at L2 the computed Recovery Avg TP replaces it. Set Initial Trade Profit to a non-zero value unless you intend to run L1 with no EA target.
+2026.12.01 00:54:26.785	TRTM (EURUSD.s,M5)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.01 00:54:26.785	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.12.01 00:54:26.785	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile: TP edited to 1.08259 while EA was offline (no EA target was active - Initial TP is 0 at this level) - adopted as manual (M7-5); RELEASES at the next structural change (D16/D21)
+2026.12.01 00:54:26.786	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +5.63 | at SL n/a
+2026.12.01 00:54:26.786	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1
+2026.12.01 00:54:26.787	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.01 00:54:26.787	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.12.01 00:54:26.787	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.01 00:54:35.472	TRTM (EURUSD.s,M5)	[TRTM][INFO ] CLOSE ARMED: floating PnL +1.21 - click CONFIRM within 10s to close the whole sequence at market
+2026.12.01 00:54:37.684	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Close CONFIRMED by user
+2026.12.01 00:54:37.684	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Closing sequence at market: user close button (confirmed)
+2026.12.01 00:54:37.948	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Closed L1 ticket 1106917358 @ 1.08701
+2026.12.01 00:54:38.988	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Liveness: L1 ticket 1106917358 closed by EA (market close) - removed from sequence
+2026.12.01 00:54:38.988	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.01 00:55:09.347	TRTM (EURUSD.s,M5)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.01 00:55:11.001	TRTM (EURUSD.s,M5)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 1.08683 (deal 738951991)
+2026.12.01 00:55:11.001	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP n/a | at SL n/a
+2026.12.01 00:55:11.001	TRTM (EURUSD.s,M5)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1107327503 SELL 0.01 lots @ 1.08683. Exits apply next tick.
+2026.12.01 00:55:33.487	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Manual TP 1.08462 ADOPTED - no EA target was active at this moment, so there was nothing to compare against; propagating to all 1 position(s). Releases on the next level add/close or trail-arm, after which the computed target takes over.
+2026.12.01 00:59:27.214	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107327503: TP 1.08462 SL none
+2026.12.01 01:00:39.742	TRTM (EURUSD.s,M5)	[TRTM][WARN ] Manual TP 1.08266 ADOPTED (was 1.08462) - RISK: target moved 196 pts farther from price; the sequence must run further before banking (trader's responsibility)
+2026.12.01 01:00:58.238	TRTM (EURUSD.s,M5)	[TRTM][WARN ] Manual TP 1.08087 ADOPTED (was 1.08266) - RISK: target moved 179 pts farther from price; the sequence must run further before banking (trader's responsibility)
+2026.12.01 02:00:00.407	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 1.08751 vs trigger 1.08733 (worst entry 1.08683 + 50 pts)
+2026.12.01 02:00:00.624	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery L2 OPENED: 0.03 lots SELL @ 1.08751 (deal 739138043)
+2026.12.01 02:00:00.624	TRTM (EURUSD.s,M5)	[TRTM][WARN ] Manual TP 1.08087 RELEASED - level add (L2) (structure changed: computed target re-asserted)
+2026.12.01 02:00:00.625	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 1107537869 0.03 lots @ 1.08751
+2026.12.01 02:00:00.625	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 2 level(s), 0.04 lots | projected at TP +8.00 | at SL n/a
+2026.12.01 02:00:00.875	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107327503: TP 1.08534 SL none
+2026.12.01 02:00:01.086	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107537869: TP 1.08534 SL none
+2026.12.01 02:30:00.372	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 1.08826 vs trigger 1.08801 (worst entry 1.08751 + 50 pts)
+2026.12.01 02:30:00.581	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery L3 OPENED: 0.05 lots SELL @ 1.08826 (deal 739220657)
+2026.12.01 02:30:00.582	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery fast path: L3 REGISTERED ticket 1107630677 0.05 lots @ 1.08826
+2026.12.01 02:30:00.582	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 3 level(s), 0.09 lots | projected at TP +18.01 | at SL n/a
+2026.12.01 02:30:00.837	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107327503: TP 1.08585 SL none
+2026.12.01 02:30:01.043	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107537869: TP 1.08585 SL none
+2026.12.01 02:30:01.249	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107630677: TP 1.08585 SL none
+2026.12.01 03:00:00.383	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 1.08880 vs trigger 1.08876 (worst entry 1.08826 + 50 pts)
+2026.12.01 03:00:00.593	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery L4 OPENED: 0.07 lots SELL @ 1.08880 (deal 739304672)
+2026.12.01 03:00:00.593	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Recovery fast path: L4 REGISTERED ticket 1107725917 0.07 lots @ 1.08880
+2026.12.01 03:00:00.593	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Structure: 4 level(s), 0.16 lots | projected at TP +31.94 | at SL n/a
+2026.12.01 03:00:00.831	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107327503: TP 1.08627 SL none
+2026.12.01 03:00:01.037	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107537869: TP 1.08627 SL none
+2026.12.01 03:00:01.244	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107630677: TP 1.08627 SL none
+2026.12.01 03:00:01.451	TRTM (EURUSD.s,M5)	[TRTM][INFO ] Exits applied to ticket 1107725917: TP 1.08627 SL none
+
