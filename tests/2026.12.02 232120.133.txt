@@ -1,0 +1,1084 @@
+2026.12.02 23:21:20.133	MetaTester 5 started on 127.0.0.1:3000
+2026.12.02 23:21:20.140	cloud network mode is off
+2026.12.02 23:21:20.140	initialization finished
+2026.12.02 23:21:20.385	login (build 6230)
+2026.12.02 23:21:20.621	40900 bytes of account info loaded
+2026.12.02 23:21:20.621	1478 bytes of tester parameters loaded
+2026.12.02 23:21:20.621	31940 bytes of input parameters loaded
+2026.12.02 23:21:20.622	6991 bytes of symbols list loaded (1418 symbols)
+2026.12.02 23:21:20.622	expert file added: Experts\TRTM.ex5. 248358 bytes loaded
+2026.12.02 23:21:20.637	13383 Mb available, 167 blocks set for ticks generating
+2026.12.02 23:21:20.637	initial deposit 10000.00 USD, leverage 1:500
+2026.12.02 23:21:20.637	successfully initialized
+2026.12.02 23:21:20.637	254 Kb of total initialization data received
+2026.12.02 23:21:20.637	AMD Ryzen 5 9600X 6-Core, 31909 MB
+2026.12.02 23:21:20.663	XAUUSD: symbol to be synchronized
+2026.12.02 23:21:20.664	XAUUSD: symbol synchronized, 3720 bytes of symbol info received
+2026.12.02 23:21:20.665	XAUUSD: history synchronization started
+2026.12.02 23:21:20.751	XAUUSD: load 3.87 Mb of history data to synchronize in 0:00:00.086
+2026.12.02 23:21:20.751	XAUUSD: history synchronized from 2025.01.02 to 2026.07.10
+2026.12.02 23:21:20.771	XAUUSD,M15: history cache allocated for 35996 bars and contains 34613 bars from 2025.01.02 01:00 to 2026.06.19 19:45
+2026.12.02 23:21:20.771	XAUUSD,M15: history begins from 2025.01.02 01:00
+2026.12.02 23:21:20.771	XAUUSD,M15 (VantageMarkets-Live 13): OHLC bar states generating. OnTick executed on the bar begin only
+2026.12.02 23:21:20.771	XAUUSD,M15: testing of Experts\TRTM.ex5 from 2026.06.22 00:00 to 2026.07.10 00:00 started with inputs:
+2026.12.02 23:21:20.771	  === Money Management - L1 Entry (Stage 5) ====
+2026.12.02 23:21:20.771	  InpMoneyMode=0
+2026.12.02 23:21:20.771	  InpEntryLotSize=0.01
+2026.12.02 23:21:20.771	  InpBalancePerLot=1000
+2026.12.02 23:21:20.771	  InpRiskPercent=1.0
+2026.12.02 23:21:20.771	  InpMagicNumber=0
+2026.12.02 23:21:20.771	  === Adoption (Stage 2) ====
+2026.12.02 23:21:20.771	  InpManageMobileTrades=false
+2026.12.02 23:21:20.771	  === Recovery Trade Management (Stage 4) ====
+2026.12.02 23:21:20.771	  InpEnableRecovery=true
+2026.12.02 23:21:20.771	  InpRecoveryMultMode=0
+2026.12.02 23:21:20.771	  InpIncrementStep=0.01
+2026.12.02 23:21:20.771	  InpFixedRecoveryLot=0.01
+2026.12.02 23:21:20.771	  InpMartingaleMult=2
+2026.12.02 23:21:20.771	  InpDeferredStep=2
+2026.12.02 23:21:20.771	  InpManualMultipliers=1,2,5,8,12
+2026.12.02 23:21:20.771	  InpRecoveryIntervalPts=500
+2026.12.02 23:21:20.771	  InpBarCloseEntry=true
+2026.12.02 23:21:20.771	  InpRecoveryTF=15
+2026.12.02 23:21:20.771	  InpMaxRecoveryTrades=0
+2026.12.02 23:21:20.771	  === Exit Rules (Stage 3 / Stage 6) ====
+2026.12.02 23:21:20.771	  InpInitialTPPts=3000
+2026.12.02 23:21:20.771	  InpAvgTPPts=2000
+2026.12.02 23:21:20.771	  InpStopLossPts=1500
+2026.12.02 23:21:20.771	  InpEnableBE=true
+2026.12.02 23:21:20.771	  InpBETriggerPts=400
+2026.12.02 23:21:20.771	  InpBEOffsetPts=200
+2026.12.02 23:21:20.771	  InpBEAutoAdjust=true
+2026.12.02 23:21:20.771	  InpEnableTrailing=true
+2026.12.02 23:21:20.771	  InpTrailDistPts=400
+2026.12.02 23:21:20.771	  InpTrailMode=0
+2026.12.02 23:21:20.771	  InpMinTrailStepPts=100
+2026.12.02 23:21:20.771	  InpTrailBarClose=false
+2026.12.02 23:21:20.771	  InpTrailTF=15
+2026.12.02 23:21:20.771	  === Drawdown Reduction - Tier 1 (E4) ====
+2026.12.02 23:21:20.771	  InpEnableTier1=false
+2026.12.02 23:21:20.771	  InpTier1MinTrades=4
+2026.12.02 23:21:20.771	  InpTier1MinProfitPts=150
+2026.12.02 23:21:20.771	  === Drawdown Reduction - Tier 2 (E5) ====
+2026.12.02 23:21:20.771	  InpEnableTier2=false
+2026.12.02 23:21:20.771	  InpTier2MinTrades=4
+2026.12.02 23:21:20.771	  InpTier2ProfitPercent=1
+2026.12.02 23:21:20.771	  === Drawdown Reduction - Tier 3 (E6) ====
+2026.12.02 23:21:20.771	  InpEnableTier3=true
+2026.12.02 23:21:20.771	  InpTier3MinTrades=4
+2026.12.02 23:21:20.771	  InpTier3MinProfitPts=200
+2026.12.02 23:21:20.771	  InpTier3MinLots=0.02
+2026.12.02 23:21:20.771	  InpTier3ClosePercent=50.0
+2026.12.02 23:21:20.771	  === Filters & Safety (Stage 7) ====
+2026.12.02 23:21:20.771	  InpSpreadFilter=true
+2026.12.02 23:21:20.771	  InpMaxSpreadPts=80
+2026.12.02 23:21:20.771	  InpDeviationFilter=true
+2026.12.02 23:21:20.771	  InpMaxDeviationPts=15
+2026.12.02 23:21:20.771	  InpEnableDDClose=true
+2026.12.02 23:21:20.771	  InpMaxDDPercent=5
+2026.12.02 23:21:20.771	  InpMaxDDUSD=0.0
+2026.12.02 23:21:20.771	  === Tester (Stage 9) ====
+2026.12.02 23:21:20.771	  InpTesterNudgePts=50
+2026.12.02 23:21:20.771	  === System (Stage 1) ====
+2026.12.02 23:21:20.771	  InpLogToFile=true
+2026.12.02 23:21:20.771	  InpRunSelfTest=true
+2026.12.02 23:21:20.771	  InpLogRetentionDays=14
+2026.12.02 23:21:20.788	2026.06.22 00:00:00   [TRTM][INFO ] === TRTM b59 init === symbol=XAUUSD (raw XAUUSD) magic=758105 stateFile=TRTM\state_XAUUSD_758105.json
+2026.12.02 23:21:20.788	2026.06.22 00:00:00   [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.02 23:21:20.788	2026.06.22 00:00:00   [TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $500.00 (percent limit only: 5.00% of balance 10000.00). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.02 23:21:20.794	2026.06.22 00:00:00   [TRTM][INFO ] State persistence self-test: PASS
+2026.12.02 23:21:20.795	2026.06.22 00:00:00   [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.02 23:21:20.795	2026.06.22 00:00:00   [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.02 23:21:20.795	2026.06.22 00:00:00   [TRTM][INFO ] Broker exit geometry (at init): stops level 20 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 20 pts to price are DEFERRED until placeable
+2026.12.02 23:21:20.795	2026.06.22 00:00:00   [TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.02 23:21:20.795	2026.06.22 00:00:00   [TRTM][INFO ] [TESTER] Interactive mode active - OnTick polling 12 panel buttons (chart events do not fire in tester, build-confirmed). Pending nudge step = 50 pts (+/- buttons on the CONFIRM row)
+2026.12.02 23:21:37.690	2026.06.22 08:00:38   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:21:38.430	2026.06.22 08:16:53   market buy 0.01 XAUUSD (4185.37 / 4185.64 / 4185.39)
+2026.12.02 23:21:38.430	2026.06.22 08:16:53   deal #2 buy 0.01 XAUUSD at 4185.64 done (based on order #2)
+2026.12.02 23:21:38.430	2026.06.22 08:16:53   deal performed [#2 buy 0.01 XAUUSD at 4185.64]
+2026.12.02 23:21:38.430	2026.06.22 08:16:53   order performed buy 0.01 at 4185.64 [#2 buy 0.01 XAUUSD at 4185.64]
+2026.12.02 23:21:38.432	2026.06.22 08:16:53   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4185.64]
+2026.12.02 23:21:38.432	2026.06.22 08:16:53   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4185.64 (deal 2)
+2026.12.02 23:21:38.432	2026.06.22 08:16:53   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:21:38.432	2026.06.22 08:16:53   [TRTM][INFO ] EA L1 REGISTERED: ticket 2 BUY 0.01 lots @ 4185.64. Exits apply next tick.
+2026.12.02 23:21:39.061	2026.06.22 08:30:00   [TRTM][INFO ] BE TRIGGERED @ 4193.96: SL -> 4187.64 (avg 4185.64 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:21:39.061	2026.06.22 08:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4193.96: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:21:39.062	2026.06.22 08:30:00   [TRTM][INFO ] trail ratchet SL 4189.96 is TIGHTER than the drawdown boundary 3685.74 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +4.32 USD against the $500.00 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:21:39.062	2026.06.22 08:30:00   position modified [#2 buy 0.01 XAUUSD 4185.64 sl: 4189.96]
+2026.12.02 23:21:39.064	2026.06.22 08:30:00   CTrade::OrderSend: modify position #2 XAUUSD (sl: 4189.96, tp: 0.00) [done]
+2026.12.02 23:21:39.064	2026.06.22 08:30:00   [TRTM][INFO ] Exits applied to ticket 2: TP none SL 4189.96
+2026.12.02 23:21:39.774	2026.06.22 08:44:57   stop loss triggered #2 buy 0.01 XAUUSD 4185.64 sl: 4189.96 [#3 sell 0.01 XAUUSD at 4189.96]
+2026.12.02 23:21:39.774	2026.06.22 08:44:57   deal #3 sell 0.01 XAUUSD at 4189.96 done (based on order #3)
+2026.12.02 23:21:39.774	2026.06.22 08:44:57   deal performed [#3 sell 0.01 XAUUSD at 4189.96]
+2026.12.02 23:21:39.774	2026.06.22 08:44:57   order performed sell 0.01 at 4189.96 [#3 sell 0.01 XAUUSD at 4189.96]
+2026.12.02 23:21:39.776	2026.06.22 08:45:00   [TRTM][INFO ] Liveness: L1 ticket 2 SL hit @ 4189.96 - removed from sequence
+2026.12.02 23:21:39.776	2026.06.22 08:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:21:42.658	2026.06.22 09:59:55   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:21:44.240	2026.06.22 10:39:03   market sell 0.01 XAUUSD (4197.60 / 4197.87 / 4197.62)
+2026.12.02 23:21:44.240	2026.06.22 10:39:03   deal #4 sell 0.01 XAUUSD at 4197.60 done (based on order #4)
+2026.12.02 23:21:44.240	2026.06.22 10:39:03   deal performed [#4 sell 0.01 XAUUSD at 4197.60]
+2026.12.02 23:21:44.240	2026.06.22 10:39:03   order performed sell 0.01 at 4197.60 [#4 sell 0.01 XAUUSD at 4197.60]
+2026.12.02 23:21:44.242	2026.06.22 10:39:03   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4197.60]
+2026.12.02 23:21:44.242	2026.06.22 10:39:03   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4197.60 (deal 4)
+2026.12.02 23:21:44.242	2026.06.22 10:39:03   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:21:44.242	2026.06.22 10:39:03   [TRTM][INFO ] EA L1 REGISTERED: ticket 4 SELL 0.01 lots @ 4197.60. Exits apply next tick.
+2026.12.02 23:21:44.490	2026.06.22 10:45:00   [TRTM][INFO ] computed SL 4212.60 is TIGHTER than the drawdown boundary 4697.72 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $500.22 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:21:44.490	2026.06.22 10:45:00   position modified [#4 sell 0.01 XAUUSD 4197.60 sl: 4212.60 tp: 4167.60]
+2026.12.02 23:21:44.492	2026.06.22 10:45:00   CTrade::OrderSend: modify position #4 XAUUSD (sl: 4212.60, tp: 4167.60) [done]
+2026.12.02 23:21:44.492	2026.06.22 10:45:00   [TRTM][INFO ] Exits applied to ticket 4: TP 4167.60 SL 4212.60
+2026.12.02 23:21:45.316	2026.06.22 11:00:00   [TRTM][INFO ] BE TRIGGERED @ 4190.66: SL -> 4195.60 (avg 4197.60 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:21:45.317	2026.06.22 11:00:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4190.66: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:21:45.317	2026.06.22 11:00:00   [TRTM][INFO ] trail ratchet SL 4194.66 is TIGHTER than the drawdown boundary 4697.72 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +2.94 USD against the $500.22 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:21:45.317	2026.06.22 11:00:00   position modified [#4 sell 0.01 XAUUSD 4197.60 sl: 4194.66]
+2026.12.02 23:21:45.318	2026.06.22 11:00:00   CTrade::OrderSend: modify position #4 XAUUSD (sl: 4194.66, tp: 0.00) [done]
+2026.12.02 23:21:45.318	2026.06.22 11:00:00   [TRTM][INFO ] Exits applied to ticket 4: TP none SL 4194.66
+2026.12.02 23:21:46.117	2026.06.22 11:14:58   stop loss triggered #4 sell 0.01 XAUUSD 4197.60 sl: 4194.66 [#5 buy 0.01 XAUUSD at 4194.66]
+2026.12.02 23:21:46.117	2026.06.22 11:14:58   deal #5 buy 0.01 XAUUSD at 4194.66 done (based on order #5)
+2026.12.02 23:21:46.117	2026.06.22 11:14:58   deal performed [#5 buy 0.01 XAUUSD at 4194.66]
+2026.12.02 23:21:46.117	2026.06.22 11:14:58   order performed buy 0.01 at 4194.66 [#5 buy 0.01 XAUUSD at 4194.66]
+2026.12.02 23:21:46.117	2026.06.22 11:15:00   [TRTM][INFO ] Liveness: L1 ticket 4 SL hit @ 4194.66 - removed from sequence
+2026.12.02 23:21:46.117	2026.06.22 11:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:22:05.109	2026.06.22 18:42:34   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:22:07.031	2026.06.22 19:31:26   market sell 0.01 XAUUSD (4182.65 / 4182.92 / 4182.67)
+2026.12.02 23:22:07.031	2026.06.22 19:31:26   deal #6 sell 0.01 XAUUSD at 4182.65 done (based on order #6)
+2026.12.02 23:22:07.031	2026.06.22 19:31:26   deal performed [#6 sell 0.01 XAUUSD at 4182.65]
+2026.12.02 23:22:07.031	2026.06.22 19:31:26   order performed sell 0.01 at 4182.65 [#6 sell 0.01 XAUUSD at 4182.65]
+2026.12.02 23:22:07.033	2026.06.22 19:31:26   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4182.65]
+2026.12.02 23:22:07.033	2026.06.22 19:31:26   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4182.65 (deal 6)
+2026.12.02 23:22:07.033	2026.06.22 19:31:26   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:22:07.033	2026.06.22 19:31:26   [TRTM][INFO ] EA L1 REGISTERED: ticket 6 SELL 0.01 lots @ 4182.65. Exits apply next tick.
+2026.12.02 23:22:07.592	2026.06.22 19:45:00   [TRTM][INFO ] computed SL 4197.65 is TIGHTER than the drawdown boundary 4682.91 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $500.36 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:22:07.592	2026.06.22 19:45:00   position modified [#6 sell 0.01 XAUUSD 4182.65 sl: 4197.65 tp: 4152.65]
+2026.12.02 23:22:07.594	2026.06.22 19:45:00   CTrade::OrderSend: modify position #6 XAUUSD (sl: 4197.65, tp: 4152.65) [done]
+2026.12.02 23:22:07.594	2026.06.22 19:45:00   [TRTM][INFO ] Exits applied to ticket 6: TP 4152.65 SL 4197.65
+2026.12.02 23:22:08.316	2026.06.22 20:00:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4189.79 vs trigger 4187.65 (worst entry 4182.65 + 500 pts)
+2026.12.02 23:22:08.316	2026.06.22 20:00:00   market sell 0.02 XAUUSD (4189.76 / 4190.03 / 4189.78)
+2026.12.02 23:22:08.316	2026.06.22 20:00:00   deal #7 sell 0.02 XAUUSD at 4189.76 done (based on order #7)
+2026.12.02 23:22:08.316	2026.06.22 20:00:00   deal performed [#7 sell 0.02 XAUUSD at 4189.76]
+2026.12.02 23:22:08.316	2026.06.22 20:00:00   order performed sell 0.02 at 4189.76 [#7 sell 0.02 XAUUSD at 4189.76]
+2026.12.02 23:22:08.318	2026.06.22 20:00:00   CTrade::OrderSend: market sell 0.02 XAUUSD [done at 4189.76]
+2026.12.02 23:22:08.318	2026.06.22 20:00:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots SELL @ 4189.76 (deal 7)
+2026.12.02 23:22:08.318	2026.06.22 20:00:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 4354.08 - cap $500.36, realised $-0.00, remaining $500.36, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:22:08.318	2026.06.22 20:00:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 7 0.02 lots @ 4189.76
+2026.12.02 23:22:08.318	2026.06.22 20:00:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.00 | at SL -30.78
+2026.12.02 23:22:08.990	2026.06.22 20:15:00   position modified [#6 sell 0.01 XAUUSD 4182.65 sl: 4197.65 tp: 4167.39]
+2026.12.02 23:22:08.993	2026.06.22 20:15:00   CTrade::OrderSend: modify position #6 XAUUSD (sl: 4197.65, tp: 4167.39) [done]
+2026.12.02 23:22:08.993	2026.06.22 20:15:00   [TRTM][INFO ] Exits applied to ticket 6: TP 4167.39 SL 4197.65
+2026.12.02 23:22:08.993	2026.06.22 20:15:00   position modified [#7 sell 0.02 XAUUSD 4189.76 sl: 4197.65 tp: 4167.39]
+2026.12.02 23:22:08.995	2026.06.22 20:15:00   CTrade::OrderSend: modify position #7 XAUUSD (sl: 4197.65, tp: 4167.39) [done]
+2026.12.02 23:22:08.995	2026.06.22 20:15:00   [TRTM][INFO ] Exits applied to ticket 7: TP 4167.39 SL 4197.65
+2026.12.02 23:22:10.580	2026.06.22 20:45:00   [TRTM][INFO ] BE TRIGGERED @ 4181.76: SL -> 4185.39 (avg 4187.39 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:22:10.580	2026.06.22 20:45:00   [TRTM][INFO ] BE floor SL 4185.39 is TIGHTER than the drawdown boundary 4354.08 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +6.00 USD against the $500.36 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:22:10.580	2026.06.22 20:45:00   position modified [#6 sell 0.01 XAUUSD 4182.65 sl: 4185.39 tp: 4167.39]
+2026.12.02 23:22:10.582	2026.06.22 20:45:00   CTrade::OrderSend: modify position #6 XAUUSD (sl: 4185.39, tp: 4167.39) [done]
+2026.12.02 23:22:10.582	2026.06.22 20:45:00   [TRTM][INFO ] Exits applied to ticket 6: TP 4167.39 SL 4185.39
+2026.12.02 23:22:10.582	2026.06.22 20:45:00   position modified [#7 sell 0.02 XAUUSD 4189.76 sl: 4185.39 tp: 4167.39]
+2026.12.02 23:22:10.584	2026.06.22 20:45:00   CTrade::OrderSend: modify position #7 XAUUSD (sl: 4185.39, tp: 4167.39) [done]
+2026.12.02 23:22:10.584	2026.06.22 20:45:00   [TRTM][INFO ] Exits applied to ticket 7: TP 4167.39 SL 4185.39
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   stop loss triggered #6 sell 0.01 XAUUSD 4182.65 sl: 4185.39 tp: 4167.39 [#8 buy 0.01 XAUUSD at 4185.39]
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   deal #8 buy 0.01 XAUUSD at 4185.39 done (based on order #8)
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   deal performed [#8 buy 0.01 XAUUSD at 4185.39]
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   order performed buy 0.01 at 4185.39 [#8 buy 0.01 XAUUSD at 4185.39]
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   stop loss triggered #7 sell 0.02 XAUUSD 4189.76 sl: 4185.39 tp: 4167.39 [#9 buy 0.02 XAUUSD at 4185.39]
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   deal #9 buy 0.02 XAUUSD at 4185.39 done (based on order #9)
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   deal performed [#9 buy 0.02 XAUUSD at 4185.39]
+2026.12.02 23:22:12.059	2026.06.22 21:14:58   order performed buy 0.02 at 4185.39 [#9 buy 0.02 XAUUSD at 4185.39]
+2026.12.02 23:22:12.060	2026.06.22 21:15:00   [TRTM][INFO ] Liveness: L2 ticket 7 SL hit @ 4185.39 - removed from sequence
+2026.12.02 23:22:12.060	2026.06.22 21:15:00   [TRTM][INFO ] Liveness: L1 ticket 6 SL hit @ 4185.39 - removed from sequence
+2026.12.02 23:22:12.060	2026.06.22 21:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:23:42.349	2026.06.23 11:26:52   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:23:43.105	2026.06.23 11:44:04   market buy 0.01 XAUUSD (4098.20 / 4098.47 / 4098.22)
+2026.12.02 23:23:43.105	2026.06.23 11:44:04   deal #10 buy 0.01 XAUUSD at 4098.47 done (based on order #10)
+2026.12.02 23:23:43.105	2026.06.23 11:44:04   deal performed [#10 buy 0.01 XAUUSD at 4098.47]
+2026.12.02 23:23:43.105	2026.06.23 11:44:04   order performed buy 0.01 at 4098.47 [#10 buy 0.01 XAUUSD at 4098.47]
+2026.12.02 23:23:43.107	2026.06.23 11:44:04   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4098.47]
+2026.12.02 23:23:43.107	2026.06.23 11:44:04   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4098.47 (deal 10)
+2026.12.02 23:23:43.107	2026.06.23 11:44:04   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:23:43.107	2026.06.23 11:44:04   [TRTM][INFO ] EA L1 REGISTERED: ticket 10 BUY 0.01 lots @ 4098.47. Exits apply next tick.
+2026.12.02 23:23:43.157	2026.06.23 11:45:00   [TRTM][INFO ] BE TRIGGERED @ 4109.52: SL -> 4100.47 (avg 4098.47 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:23:43.157	2026.06.23 11:45:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4109.52: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:23:43.157	2026.06.23 11:45:00   [TRTM][INFO ] trail ratchet SL 4105.52 is TIGHTER than the drawdown boundary 3597.91 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +7.05 USD against the $500.66 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:23:43.157	2026.06.23 11:45:00   position modified [#10 buy 0.01 XAUUSD 4098.47 sl: 4105.52]
+2026.12.02 23:23:43.159	2026.06.23 11:45:00   CTrade::OrderSend: modify position #10 XAUUSD (sl: 4105.52, tp: 0.00) [done]
+2026.12.02 23:23:43.159	2026.06.23 11:45:00   [TRTM][INFO ] Exits applied to ticket 10: TP none SL 4105.52
+2026.12.02 23:23:43.961	2026.06.23 11:59:58   stop loss triggered #10 buy 0.01 XAUUSD 4098.47 sl: 4105.52 [#11 sell 0.01 XAUUSD at 4105.52]
+2026.12.02 23:23:43.961	2026.06.23 11:59:58   deal #11 sell 0.01 XAUUSD at 4105.52 done (based on order #11)
+2026.12.02 23:23:43.961	2026.06.23 11:59:58   deal performed [#11 sell 0.01 XAUUSD at 4105.52]
+2026.12.02 23:23:43.961	2026.06.23 11:59:58   order performed sell 0.01 at 4105.52 [#11 sell 0.01 XAUUSD at 4105.52]
+2026.12.02 23:23:43.961	2026.06.23 12:00:00   [TRTM][INFO ] Liveness: L1 ticket 10 SL hit @ 4105.52 - removed from sequence
+2026.12.02 23:23:43.961	2026.06.23 12:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:23:45.730	2026.06.23 12:42:51   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:23:46.233	2026.06.23 12:54:44   market buy 0.01 XAUUSD (4117.09 / 4117.36 / 4117.11)
+2026.12.02 23:23:46.233	2026.06.23 12:54:44   deal #12 buy 0.01 XAUUSD at 4117.36 done (based on order #12)
+2026.12.02 23:23:46.233	2026.06.23 12:54:44   deal performed [#12 buy 0.01 XAUUSD at 4117.36]
+2026.12.02 23:23:46.233	2026.06.23 12:54:44   order performed buy 0.01 at 4117.36 [#12 buy 0.01 XAUUSD at 4117.36]
+2026.12.02 23:23:46.235	2026.06.23 12:54:44   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4117.36]
+2026.12.02 23:23:46.235	2026.06.23 12:54:44   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4117.36 (deal 12)
+2026.12.02 23:23:46.235	2026.06.23 12:54:44   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:23:46.235	2026.06.23 12:54:44   [TRTM][INFO ] EA L1 REGISTERED: ticket 12 BUY 0.01 lots @ 4117.36. Exits apply next tick.
+2026.12.02 23:23:46.519	2026.06.23 13:00:00   [TRTM][INFO ] BE TRIGGERED @ 4122.24: SL -> 4119.36 (avg 4117.36 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:23:46.519	2026.06.23 13:00:00   [TRTM][INFO ] BE floor SL 4119.36 is TIGHTER than the drawdown boundary 3616.44 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +2.00 USD against the $501.02 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:23:46.519	2026.06.23 13:00:00   position modified [#12 buy 0.01 XAUUSD 4117.36 sl: 4119.36 tp: 4147.36]
+2026.12.02 23:23:46.521	2026.06.23 13:00:00   CTrade::OrderSend: modify position #12 XAUUSD (sl: 4119.36, tp: 4147.36) [done]
+2026.12.02 23:23:46.521	2026.06.23 13:00:00   [TRTM][INFO ] Exits applied to ticket 12: TP 4147.36 SL 4119.36
+2026.12.02 23:23:47.258	2026.06.23 13:15:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4129.87: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:23:47.258	2026.06.23 13:15:00   [TRTM][INFO ] trail ratchet SL 4125.87 is TIGHTER than the drawdown boundary 3616.44 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +8.51 USD against the $501.02 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:23:47.258	2026.06.23 13:15:00   position modified [#12 buy 0.01 XAUUSD 4117.36 sl: 4125.87]
+2026.12.02 23:23:47.260	2026.06.23 13:15:00   CTrade::OrderSend: modify position #12 XAUUSD (sl: 4125.87, tp: 0.00) [done]
+2026.12.02 23:23:47.260	2026.06.23 13:15:00   [TRTM][INFO ] Exits applied to ticket 12: TP none SL 4125.87
+2026.12.02 23:23:48.898	2026.06.23 13:44:58   stop loss triggered #12 buy 0.01 XAUUSD 4117.36 sl: 4125.87 [#13 sell 0.01 XAUUSD at 4125.87]
+2026.12.02 23:23:48.898	2026.06.23 13:44:58   deal #13 sell 0.01 XAUUSD at 4125.87 done (based on order #13)
+2026.12.02 23:23:48.898	2026.06.23 13:44:58   deal performed [#13 sell 0.01 XAUUSD at 4125.87]
+2026.12.02 23:23:48.898	2026.06.23 13:44:58   order performed sell 0.01 at 4125.87 [#13 sell 0.01 XAUUSD at 4125.87]
+2026.12.02 23:23:48.899	2026.06.23 13:45:00   [TRTM][INFO ] Liveness: L1 ticket 12 SL hit @ 4125.87 - removed from sequence
+2026.12.02 23:23:48.899	2026.06.23 13:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:23:50.650	2026.06.23 14:29:59   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:23:51.271	2026.06.23 14:46:00   market buy 0.01 XAUUSD (4121.16 / 4121.43 / 4121.18)
+2026.12.02 23:23:51.271	2026.06.23 14:46:00   deal #14 buy 0.01 XAUUSD at 4121.43 done (based on order #14)
+2026.12.02 23:23:51.271	2026.06.23 14:46:00   deal performed [#14 buy 0.01 XAUUSD at 4121.43]
+2026.12.02 23:23:51.271	2026.06.23 14:46:00   order performed buy 0.01 at 4121.43 [#14 buy 0.01 XAUUSD at 4121.43]
+2026.12.02 23:23:51.273	2026.06.23 14:46:00   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4121.43]
+2026.12.02 23:23:51.273	2026.06.23 14:46:00   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4121.43 (deal 14)
+2026.12.02 23:23:51.273	2026.06.23 14:46:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:23:51.273	2026.06.23 14:46:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 14 BUY 0.01 lots @ 4121.43. Exits apply next tick.
+2026.12.02 23:23:51.944	2026.06.23 15:00:00   [TRTM][INFO ] computed SL 4106.43 is TIGHTER than the drawdown boundary 3620.09 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $501.44 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:23:51.944	2026.06.23 15:00:00   position modified [#14 buy 0.01 XAUUSD 4121.43 sl: 4106.43 tp: 4151.43]
+2026.12.02 23:23:51.947	2026.06.23 15:00:00   CTrade::OrderSend: modify position #14 XAUUSD (sl: 4106.43, tp: 4151.43) [done]
+2026.12.02 23:23:51.947	2026.06.23 15:00:00   [TRTM][INFO ] Exits applied to ticket 14: TP 4151.43 SL 4106.43
+2026.12.02 23:23:52.672	2026.06.23 15:15:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4114.03 vs trigger 4116.43 (worst entry 4121.43 - 500 pts)
+2026.12.02 23:23:52.680	2026.06.23 15:15:00   market buy 0.02 XAUUSD (4114.01 / 4114.28 / 4114.03)
+2026.12.02 23:23:52.680	2026.06.23 15:15:00   deal #15 buy 0.02 XAUUSD at 4114.28 done (based on order #15)
+2026.12.02 23:23:52.680	2026.06.23 15:15:00   deal performed [#15 buy 0.02 XAUUSD at 4114.28]
+2026.12.02 23:23:52.680	2026.06.23 15:15:00   order performed buy 0.02 at 4114.28 [#15 buy 0.02 XAUUSD at 4114.28]
+2026.12.02 23:23:52.683	2026.06.23 15:15:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4114.28]
+2026.12.02 23:23:52.683	2026.06.23 15:15:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4114.28 (deal 15)
+2026.12.02 23:23:52.683	2026.06.23 15:15:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3949.62 - cap $501.44, realised $-0.00, remaining $501.44, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:23:52.683	2026.06.23 15:15:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 15 0.02 lots @ 4114.28
+2026.12.02 23:23:52.683	2026.06.23 15:15:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +59.99 | at SL -30.70
+2026.12.02 23:23:53.465	2026.06.23 15:30:00   position modified [#14 buy 0.01 XAUUSD 4121.43 sl: 4106.43 tp: 4136.66]
+2026.12.02 23:23:53.467	2026.06.23 15:30:00   CTrade::OrderSend: modify position #14 XAUUSD (sl: 4106.43, tp: 4136.66) [done]
+2026.12.02 23:23:53.467	2026.06.23 15:30:00   [TRTM][INFO ] Exits applied to ticket 14: TP 4136.66 SL 4106.43
+2026.12.02 23:23:53.467	2026.06.23 15:30:00   position modified [#15 buy 0.02 XAUUSD 4114.28 sl: 4106.43 tp: 4136.66]
+2026.12.02 23:23:53.468	2026.06.23 15:30:00   CTrade::OrderSend: modify position #15 XAUUSD (sl: 4106.43, tp: 4136.66) [done]
+2026.12.02 23:23:53.468	2026.06.23 15:30:00   [TRTM][INFO ] Exits applied to ticket 15: TP 4136.66 SL 4106.43
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   stop loss triggered #14 buy 0.01 XAUUSD 4121.43 sl: 4106.43 tp: 4136.66 [#16 sell 0.01 XAUUSD at 4106.43]
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   deal #16 sell 0.01 XAUUSD at 4106.43 done (based on order #16)
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   deal performed [#16 sell 0.01 XAUUSD at 4106.43]
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   order performed sell 0.01 at 4106.43 [#16 sell 0.01 XAUUSD at 4106.43]
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   stop loss triggered #15 buy 0.02 XAUUSD 4114.28 sl: 4106.43 tp: 4136.66 [#17 sell 0.02 XAUUSD at 4106.43]
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   deal #17 sell 0.02 XAUUSD at 4106.43 done (based on order #17)
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   deal performed [#17 sell 0.02 XAUUSD at 4106.43]
+2026.12.02 23:23:56.455	2026.06.23 16:29:57   order performed sell 0.02 at 4106.43 [#17 sell 0.02 XAUUSD at 4106.43]
+2026.12.02 23:23:56.456	2026.06.23 16:30:00   [TRTM][INFO ] Liveness: L2 ticket 15 SL hit @ 4106.43 - removed from sequence
+2026.12.02 23:23:56.457	2026.06.23 16:30:00   [TRTM][INFO ] Liveness: L1 ticket 14 SL hit @ 4106.43 - removed from sequence
+2026.12.02 23:23:56.457	2026.06.23 16:30:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:23:59.439	2026.06.23 17:45:12   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:24:00.358	2026.06.23 18:07:14   market sell 0.01 XAUUSD (4130.12 / 4130.39 / 4130.14)
+2026.12.02 23:24:00.358	2026.06.23 18:07:14   deal #18 sell 0.01 XAUUSD at 4130.12 done (based on order #18)
+2026.12.02 23:24:00.358	2026.06.23 18:07:14   deal performed [#18 sell 0.01 XAUUSD at 4130.12]
+2026.12.02 23:24:00.358	2026.06.23 18:07:14   order performed sell 0.01 at 4130.12 [#18 sell 0.01 XAUUSD at 4130.12]
+2026.12.02 23:24:00.360	2026.06.23 18:07:14   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4130.12]
+2026.12.02 23:24:00.360	2026.06.23 18:07:14   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4130.12 (deal 18)
+2026.12.02 23:24:00.360	2026.06.23 18:07:14   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:24:00.360	2026.06.23 18:07:14   [TRTM][INFO ] EA L1 REGISTERED: ticket 18 SELL 0.01 lots @ 4130.12. Exits apply next tick.
+2026.12.02 23:24:00.731	2026.06.23 18:15:00   [TRTM][INFO ] computed SL 4145.12 is TIGHTER than the drawdown boundary 4629.93 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:00.731	2026.06.23 18:15:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4145.12 tp: 4100.12]
+2026.12.02 23:24:00.734	2026.06.23 18:15:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4145.12, tp: 4100.12) [done]
+2026.12.02 23:24:00.734	2026.06.23 18:15:00   [TRTM][INFO ] Exits applied to ticket 18: TP 4100.12 SL 4145.12
+2026.12.02 23:24:02.366	2026.06.23 18:45:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4138.61 vs trigger 4135.12 (worst entry 4130.12 + 500 pts)
+2026.12.02 23:24:02.366	2026.06.23 18:45:00   market sell 0.02 XAUUSD (4138.67 / 4138.94 / 4138.69)
+2026.12.02 23:24:02.366	2026.06.23 18:45:00   deal #19 sell 0.02 XAUUSD at 4138.67 done (based on order #19)
+2026.12.02 23:24:02.366	2026.06.23 18:45:00   deal performed [#19 sell 0.02 XAUUSD at 4138.67]
+2026.12.02 23:24:02.366	2026.06.23 18:45:00   order performed sell 0.02 at 4138.67 [#19 sell 0.02 XAUUSD at 4138.67]
+2026.12.02 23:24:02.368	2026.06.23 18:45:00   CTrade::OrderSend: market sell 0.02 XAUUSD [done at 4138.67]
+2026.12.02 23:24:02.368	2026.06.23 18:45:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots SELL @ 4138.67 (deal 19)
+2026.12.02 23:24:02.368	2026.06.23 18:45:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 4302.36 - cap $499.91, realised $-0.00, remaining $499.91, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:24:02.368	2026.06.23 18:45:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 19 0.02 lots @ 4138.67
+2026.12.02 23:24:02.368	2026.06.23 18:45:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.00 | at SL -27.90
+2026.12.02 23:24:03.248	2026.06.23 19:00:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4145.12 tp: 4115.82]
+2026.12.02 23:24:03.250	2026.06.23 19:00:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4145.12, tp: 4115.82) [done]
+2026.12.02 23:24:03.250	2026.06.23 19:00:00   [TRTM][INFO ] Exits applied to ticket 18: TP 4115.82 SL 4145.12
+2026.12.02 23:24:03.250	2026.06.23 19:00:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4145.12 tp: 4115.82]
+2026.12.02 23:24:03.252	2026.06.23 19:00:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4145.12, tp: 4115.82) [done]
+2026.12.02 23:24:03.252	2026.06.23 19:00:00   [TRTM][INFO ] Exits applied to ticket 19: TP 4115.82 SL 4145.12
+2026.12.02 23:24:08.497	2026.06.23 20:30:00   [TRTM][INFO ] BE TRIGGERED @ 4131.32: SL -> 4133.82 (avg 4135.82 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:24:08.497	2026.06.23 20:30:00   [TRTM][INFO ] BE floor SL 4133.82 is TIGHTER than the drawdown boundary 4302.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +6.00 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:08.497	2026.06.23 20:30:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4133.82 tp: 4115.82]
+2026.12.02 23:24:08.499	2026.06.23 20:30:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4133.82, tp: 4115.82) [done]
+2026.12.02 23:24:08.499	2026.06.23 20:30:00   [TRTM][INFO ] Exits applied to ticket 18: TP 4115.82 SL 4133.82
+2026.12.02 23:24:08.499	2026.06.23 20:30:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4133.82 tp: 4115.82]
+2026.12.02 23:24:08.501	2026.06.23 20:30:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4133.82, tp: 4115.82) [done]
+2026.12.02 23:24:08.501	2026.06.23 20:30:00   [TRTM][INFO ] Exits applied to ticket 19: TP 4115.82 SL 4133.82
+2026.12.02 23:24:10.247	2026.06.23 21:00:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4128.24: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:24:10.247	2026.06.23 21:00:00   [TRTM][INFO ] trail ratchet SL 4132.24 is TIGHTER than the drawdown boundary 4302.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +10.74 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:10.247	2026.06.23 21:00:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4132.24]
+2026.12.02 23:24:10.249	2026.06.23 21:00:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4132.24, tp: 0.00) [done]
+2026.12.02 23:24:10.249	2026.06.23 21:00:00   [TRTM][INFO ] Exits applied to ticket 18: TP none SL 4132.24
+2026.12.02 23:24:10.249	2026.06.23 21:00:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4132.24]
+2026.12.02 23:24:10.251	2026.06.23 21:00:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4132.24, tp: 0.00) [done]
+2026.12.02 23:24:10.251	2026.06.23 21:00:00   [TRTM][INFO ] Exits applied to ticket 19: TP none SL 4132.24
+2026.12.02 23:24:11.223	2026.06.23 21:15:00   [TRTM][INFO ] trail ratchet SL 4128.57 is TIGHTER than the drawdown boundary 4302.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +21.75 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:11.223	2026.06.23 21:15:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4128.57]
+2026.12.02 23:24:11.226	2026.06.23 21:15:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4128.57, tp: 0.00) [done]
+2026.12.02 23:24:11.226	2026.06.23 21:15:00   [TRTM][INFO ] Exits applied to ticket 18: TP none SL 4128.57
+2026.12.02 23:24:11.226	2026.06.23 21:15:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4128.57]
+2026.12.02 23:24:11.228	2026.06.23 21:15:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4128.57, tp: 0.00) [done]
+2026.12.02 23:24:11.228	2026.06.23 21:15:00   [TRTM][INFO ] Exits applied to ticket 19: TP none SL 4128.57
+2026.12.02 23:24:11.935	2026.06.23 21:30:00   [TRTM][INFO ] trail ratchet SL 4125.28 is TIGHTER than the drawdown boundary 4302.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +31.62 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:11.935	2026.06.23 21:30:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4125.28]
+2026.12.02 23:24:11.937	2026.06.23 21:30:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4125.28, tp: 0.00) [done]
+2026.12.02 23:24:11.937	2026.06.23 21:30:00   [TRTM][INFO ] Exits applied to ticket 18: TP none SL 4125.28
+2026.12.02 23:24:11.937	2026.06.23 21:30:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4125.28]
+2026.12.02 23:24:11.939	2026.06.23 21:30:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4125.28, tp: 0.00) [done]
+2026.12.02 23:24:11.939	2026.06.23 21:30:00   [TRTM][INFO ] Exits applied to ticket 19: TP none SL 4125.28
+2026.12.02 23:24:12.820	2026.06.23 21:45:00   [TRTM][INFO ] trail ratchet SL 4120.24 is TIGHTER than the drawdown boundary 4302.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +46.74 USD against the $499.91 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:12.820	2026.06.23 21:45:00   position modified [#18 sell 0.01 XAUUSD 4130.12 sl: 4120.24]
+2026.12.02 23:24:12.822	2026.06.23 21:45:00   CTrade::OrderSend: modify position #18 XAUUSD (sl: 4120.24, tp: 0.00) [done]
+2026.12.02 23:24:12.822	2026.06.23 21:45:00   [TRTM][INFO ] Exits applied to ticket 18: TP none SL 4120.24
+2026.12.02 23:24:12.822	2026.06.23 21:45:00   position modified [#19 sell 0.02 XAUUSD 4138.67 sl: 4120.24]
+2026.12.02 23:24:12.824	2026.06.23 21:45:00   CTrade::OrderSend: modify position #19 XAUUSD (sl: 4120.24, tp: 0.00) [done]
+2026.12.02 23:24:12.824	2026.06.23 21:45:00   [TRTM][INFO ] Exits applied to ticket 19: TP none SL 4120.24
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   stop loss triggered #18 sell 0.01 XAUUSD 4130.12 sl: 4120.24 [#20 buy 0.01 XAUUSD at 4120.24]
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   deal #20 buy 0.01 XAUUSD at 4120.24 done (based on order #20)
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   deal performed [#20 buy 0.01 XAUUSD at 4120.24]
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   order performed buy 0.01 at 4120.24 [#20 buy 0.01 XAUUSD at 4120.24]
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   stop loss triggered #19 sell 0.02 XAUUSD 4138.67 sl: 4120.24 [#21 buy 0.02 XAUUSD at 4120.24]
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   deal #21 buy 0.02 XAUUSD at 4120.24 done (based on order #21)
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   deal performed [#21 buy 0.02 XAUUSD at 4120.24]
+2026.12.02 23:24:14.416	2026.06.23 22:14:58   order performed buy 0.02 at 4120.24 [#21 buy 0.02 XAUUSD at 4120.24]
+2026.12.02 23:24:14.417	2026.06.23 22:15:00   [TRTM][INFO ] Liveness: L2 ticket 19 SL hit @ 4120.24 - removed from sequence
+2026.12.02 23:24:14.417	2026.06.23 22:15:00   [TRTM][INFO ] Liveness: L1 ticket 18 SL hit @ 4120.24 - removed from sequence
+2026.12.02 23:24:14.417	2026.06.23 22:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:24:30.855	2026.06.24 09:13:01   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:24:31.406	2026.06.24 09:24:54   market buy 0.01 XAUUSD (4095.97 / 4096.24 / 4095.99)
+2026.12.02 23:24:31.406	2026.06.24 09:24:54   deal #22 buy 0.01 XAUUSD at 4096.24 done (based on order #22)
+2026.12.02 23:24:31.406	2026.06.24 09:24:54   deal performed [#22 buy 0.01 XAUUSD at 4096.24]
+2026.12.02 23:24:31.406	2026.06.24 09:24:54   order performed buy 0.01 at 4096.24 [#22 buy 0.01 XAUUSD at 4096.24]
+2026.12.02 23:24:31.408	2026.06.24 09:24:54   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4096.24]
+2026.12.02 23:24:31.408	2026.06.24 09:24:54   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4096.24 (deal 22)
+2026.12.02 23:24:31.408	2026.06.24 09:24:54   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:24:31.408	2026.06.24 09:24:54   [TRTM][INFO ] EA L1 REGISTERED: ticket 22 BUY 0.01 lots @ 4096.24. Exits apply next tick.
+2026.12.02 23:24:31.669	2026.06.24 09:30:00   [TRTM][INFO ] computed SL 4081.24 is TIGHTER than the drawdown boundary 3594.10 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $502.24 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:31.678	2026.06.24 09:30:00   position modified [#22 buy 0.01 XAUUSD 4096.24 sl: 4081.24 tp: 4126.24]
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   CTrade::OrderSend: modify position #22 XAUUSD (sl: 4081.24, tp: 4126.24) [done]
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   [TRTM][INFO ] Exits applied to ticket 22: TP 4126.24 SL 4081.24
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4087.60 vs trigger 4091.24 (worst entry 4096.24 - 500 pts)
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   market buy 0.02 XAUUSD (4087.55 / 4087.82 / 4087.57)
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   deal #23 buy 0.02 XAUUSD at 4087.82 done (based on order #23)
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   deal performed [#23 buy 0.02 XAUUSD at 4087.82]
+2026.12.02 23:24:31.680	2026.06.24 09:30:00   order performed buy 0.02 at 4087.82 [#23 buy 0.02 XAUUSD at 4087.82]
+2026.12.02 23:24:31.682	2026.06.24 09:30:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4087.82]
+2026.12.02 23:24:31.682	2026.06.24 09:30:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4087.82 (deal 23)
+2026.12.02 23:24:31.682	2026.06.24 09:30:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3923.31 - cap $502.24, realised $-0.00, remaining $502.24, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:24:31.682	2026.06.24 09:30:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 23 0.02 lots @ 4087.82
+2026.12.02 23:24:31.682	2026.06.24 09:30:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.01 | at SL -28.16
+2026.12.02 23:24:32.705	2026.06.24 09:45:00   position modified [#22 buy 0.01 XAUUSD 4096.24 sl: 4081.24 tp: 4110.63]
+2026.12.02 23:24:32.708	2026.06.24 09:45:00   CTrade::OrderSend: modify position #22 XAUUSD (sl: 4081.24, tp: 4110.63) [done]
+2026.12.02 23:24:32.708	2026.06.24 09:45:00   [TRTM][INFO ] Exits applied to ticket 22: TP 4110.63 SL 4081.24
+2026.12.02 23:24:32.708	2026.06.24 09:45:00   position modified [#23 buy 0.02 XAUUSD 4087.82 sl: 4081.24 tp: 4110.63]
+2026.12.02 23:24:32.710	2026.06.24 09:45:00   CTrade::OrderSend: modify position #23 XAUUSD (sl: 4081.24, tp: 4110.63) [done]
+2026.12.02 23:24:32.710	2026.06.24 09:45:00   [TRTM][INFO ] Exits applied to ticket 23: TP 4110.63 SL 4081.24
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   stop loss triggered #22 buy 0.01 XAUUSD 4096.24 sl: 4081.24 tp: 4110.63 [#24 sell 0.01 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   deal #24 sell 0.01 XAUUSD at 4081.24 done (based on order #24)
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   deal performed [#24 sell 0.01 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   order performed sell 0.01 at 4081.24 [#24 sell 0.01 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   stop loss triggered #23 buy 0.02 XAUUSD 4087.82 sl: 4081.24 tp: 4110.63 [#25 sell 0.02 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   deal #25 sell 0.02 XAUUSD at 4081.24 done (based on order #25)
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   deal performed [#25 sell 0.02 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:44:58   order performed sell 0.02 at 4081.24 [#25 sell 0.02 XAUUSD at 4081.24]
+2026.12.02 23:24:35.309	2026.06.24 10:45:00   [TRTM][INFO ] Liveness: L2 ticket 23 SL hit @ 4081.24 - removed from sequence
+2026.12.02 23:24:35.309	2026.06.24 10:45:00   [TRTM][INFO ] Liveness: L1 ticket 22 SL hit @ 4081.24 - removed from sequence
+2026.12.02 23:24:35.309	2026.06.24 10:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:24:45.089	2026.06.24 14:08:14   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:24:45.952	2026.06.24 14:21:12   market buy 0.01 XAUUSD (4045.77 / 4046.04 / 4045.79)
+2026.12.02 23:24:45.952	2026.06.24 14:21:12   deal #26 buy 0.01 XAUUSD at 4046.04 done (based on order #26)
+2026.12.02 23:24:45.952	2026.06.24 14:21:12   deal performed [#26 buy 0.01 XAUUSD at 4046.04]
+2026.12.02 23:24:45.952	2026.06.24 14:21:12   order performed buy 0.01 at 4046.04 [#26 buy 0.01 XAUUSD at 4046.04]
+2026.12.02 23:24:45.955	2026.06.24 14:21:12   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4046.04]
+2026.12.02 23:24:45.955	2026.06.24 14:21:12   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4046.04 (deal 26)
+2026.12.02 23:24:45.955	2026.06.24 14:21:12   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:24:45.955	2026.06.24 14:21:12   [TRTM][INFO ] EA L1 REGISTERED: ticket 26 BUY 0.01 lots @ 4046.04. Exits apply next tick.
+2026.12.02 23:24:46.680	2026.06.24 14:30:00   [TRTM][INFO ] computed SL 4031.04 is TIGHTER than the drawdown boundary 3545.31 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $500.83 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:46.680	2026.06.24 14:30:00   position modified [#26 buy 0.01 XAUUSD 4046.04 sl: 4031.04 tp: 4076.04]
+2026.12.02 23:24:46.682	2026.06.24 14:30:00   CTrade::OrderSend: modify position #26 XAUUSD (sl: 4031.04, tp: 4076.04) [done]
+2026.12.02 23:24:46.682	2026.06.24 14:30:00   [TRTM][INFO ] Exits applied to ticket 26: TP 4076.04 SL 4031.04
+2026.12.02 23:24:49.801	2026.06.24 15:15:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4038.11 vs trigger 4041.04 (worst entry 4046.04 - 500 pts)
+2026.12.02 23:24:49.801	2026.06.24 15:15:00   market buy 0.02 XAUUSD (4038.11 / 4038.38 / 4038.13)
+2026.12.02 23:24:49.801	2026.06.24 15:15:00   deal #27 buy 0.02 XAUUSD at 4038.38 done (based on order #27)
+2026.12.02 23:24:49.801	2026.06.24 15:15:00   deal performed [#27 buy 0.02 XAUUSD at 4038.38]
+2026.12.02 23:24:49.801	2026.06.24 15:15:00   order performed buy 0.02 at 4038.38 [#27 buy 0.02 XAUUSD at 4038.38]
+2026.12.02 23:24:49.803	2026.06.24 15:15:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4038.38]
+2026.12.02 23:24:49.803	2026.06.24 15:15:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4038.38 (deal 27)
+2026.12.02 23:24:49.803	2026.06.24 15:15:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3874.09 - cap $500.83, realised $-0.00, remaining $500.83, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:24:49.803	2026.06.24 15:15:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 27 0.02 lots @ 4038.38
+2026.12.02 23:24:49.803	2026.06.24 15:15:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +59.99 | at SL -29.68
+2026.12.02 23:24:50.569	2026.06.24 15:29:58   stop loss triggered #26 buy 0.01 XAUUSD 4046.04 sl: 4031.04 tp: 4076.04 [#28 sell 0.01 XAUUSD at 4031.04]
+2026.12.02 23:24:50.569	2026.06.24 15:29:58   deal #28 sell 0.01 XAUUSD at 4031.04 done (based on order #28)
+2026.12.02 23:24:50.569	2026.06.24 15:29:58   deal performed [#28 sell 0.01 XAUUSD at 4031.04]
+2026.12.02 23:24:50.569	2026.06.24 15:29:58   order performed sell 0.01 at 4031.04 [#28 sell 0.01 XAUUSD at 4031.04]
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] Liveness: L1 ticket 26 SL hit @ 4031.04 - removed from sequence
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] DD boundary re-derived after a level closed: 3795.94 - cap $500.08, realised $15.00, remaining $485.08, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.02 lots | projected at TP +60.00 | at SL -30.00
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] computed SL 4023.38 is TIGHTER than the drawdown boundary 3795.94 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -30.00 USD against the $500.08 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] SL re-anchored: L1 -> L2 (widened to 4023.38 per locked rule - boundaries move with the structure)
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   [TRTM][INFO ] Closing sequence at market: computed SL 4023.38 already exceeded by market (4015.15) - SL is a maximum acceptable loss
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   market sell 0.02 XAUUSD, close #27 (4015.15 / 4015.42 / 4015.17)
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   deal #29 sell 0.02 XAUUSD at 4015.15 done (based on order #29)
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   deal performed [#29 sell 0.02 XAUUSD at 4015.15]
+2026.12.02 23:24:50.736	2026.06.24 15:30:00   order performed sell 0.02 at 4015.15 [#29 sell 0.02 XAUUSD at 4015.15]
+2026.12.02 23:24:50.738	2026.06.24 15:30:00   CTrade::OrderSend: market sell 0.02 position #27 XAUUSD [done at 4015.15]
+2026.12.02 23:24:50.738	2026.06.24 15:30:00   [TRTM][INFO ] Closed L2 ticket 27 @ 4015.15
+2026.12.02 23:24:51.668	2026.06.24 15:45:00   [TRTM][INFO ] Liveness: L2 ticket 27 closed by EA (market close) - removed from sequence
+2026.12.02 23:24:51.668	2026.06.24 15:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:24:53.753	2026.06.24 16:19:30   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:24:54.394	2026.06.24 16:30:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_BUY (event channel inactive)
+2026.12.02 23:24:54.394	2026.06.24 16:30:00   market buy 0.01 XAUUSD (3975.43 / 3975.70 / 3975.45)
+2026.12.02 23:24:54.394	2026.06.24 16:30:00   deal #30 buy 0.01 XAUUSD at 3975.70 done (based on order #30)
+2026.12.02 23:24:54.394	2026.06.24 16:30:00   deal performed [#30 buy 0.01 XAUUSD at 3975.70]
+2026.12.02 23:24:54.394	2026.06.24 16:30:00   order performed buy 0.01 at 3975.70 [#30 buy 0.01 XAUUSD at 3975.70]
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 3975.70]
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 3975.70 (deal 30)
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 30 BUY 0.01 lots @ 3975.70. Exits apply next tick.
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   [TRTM][INFO ] computed SL 3960.70 is TIGHTER than the drawdown boundary 3478.04 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $497.76 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:24:54.396	2026.06.24 16:30:00   position modified [#30 buy 0.01 XAUUSD 3975.70 sl: 3960.70 tp: 4005.70]
+2026.12.02 23:24:54.398	2026.06.24 16:30:00   CTrade::OrderSend: modify position #30 XAUUSD (sl: 3960.70, tp: 4005.70) [done]
+2026.12.02 23:24:54.398	2026.06.24 16:30:00   [TRTM][INFO ] Exits applied to ticket 30: TP 4005.70 SL 3960.70
+2026.12.02 23:24:54.398	2026.06.24 16:30:00   [TRTM][WARN ] Entry click while a sequence is live - refused
+2026.12.02 23:24:55.293	2026.06.24 16:44:58   take profit triggered #30 buy 0.01 XAUUSD 3975.70 sl: 3960.70 tp: 4005.70 [#31 sell 0.01 XAUUSD at 4005.70]
+2026.12.02 23:24:55.293	2026.06.24 16:44:58   deal #31 sell 0.01 XAUUSD at 4005.70 done (based on order #31)
+2026.12.02 23:24:55.293	2026.06.24 16:44:58   deal performed [#31 sell 0.01 XAUUSD at 4005.70]
+2026.12.02 23:24:55.293	2026.06.24 16:44:58   order performed sell 0.01 at 4005.70 [#31 sell 0.01 XAUUSD at 4005.70]
+2026.12.02 23:24:55.446	2026.06.24 16:45:00   [TRTM][INFO ] Liveness: L1 ticket 30 TP hit @ 4005.70 - removed from sequence
+2026.12.02 23:24:55.446	2026.06.24 16:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:00.704	2026.06.24 18:30:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_BUY (event channel inactive)
+2026.12.02 23:25:00.704	2026.06.24 18:30:00   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:00.704	2026.06.24 18:30:00   market buy 0.01 XAUUSD (4014.75 / 4015.02 / 4014.77)
+2026.12.02 23:25:00.704	2026.06.24 18:30:00   deal #32 buy 0.01 XAUUSD at 4015.02 done (based on order #32)
+2026.12.02 23:25:00.705	2026.06.24 18:30:00   deal performed [#32 buy 0.01 XAUUSD at 4015.02]
+2026.12.02 23:25:00.705	2026.06.24 18:30:00   order performed buy 0.01 at 4015.02 [#32 buy 0.01 XAUUSD at 4015.02]
+2026.12.02 23:25:00.707	2026.06.24 18:30:00   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4015.02]
+2026.12.02 23:25:00.707	2026.06.24 18:30:00   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4015.02 (deal 32)
+2026.12.02 23:25:00.707	2026.06.24 18:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:00.707	2026.06.24 18:30:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 32 BUY 0.01 lots @ 4015.02. Exits apply next tick.
+2026.12.02 23:25:01.753	2026.06.24 18:45:00   [TRTM][INFO ] computed SL 4000.02 is TIGHTER than the drawdown boundary 3515.86 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $499.26 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:01.753	2026.06.24 18:45:00   position modified [#32 buy 0.01 XAUUSD 4015.02 sl: 4000.02 tp: 4045.02]
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   CTrade::OrderSend: modify position #32 XAUUSD (sl: 4000.02, tp: 4045.02) [done]
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   [TRTM][INFO ] Exits applied to ticket 32: TP 4045.02 SL 4000.02
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4006.37 vs trigger 4010.02 (worst entry 4015.02 - 500 pts)
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   market buy 0.02 XAUUSD (4006.29 / 4006.56 / 4006.31)
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   deal #33 buy 0.02 XAUUSD at 4006.56 done (based on order #33)
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   deal performed [#33 buy 0.02 XAUUSD at 4006.56]
+2026.12.02 23:25:01.755	2026.06.24 18:45:00   order performed buy 0.02 at 4006.56 [#33 buy 0.02 XAUUSD at 4006.56]
+2026.12.02 23:25:01.757	2026.06.24 18:45:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4006.56]
+2026.12.02 23:25:01.757	2026.06.24 18:45:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4006.56 (deal 33)
+2026.12.02 23:25:01.757	2026.06.24 18:45:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3843.06 - cap $499.26, realised $-0.00, remaining $499.26, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:25:01.757	2026.06.24 18:45:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 33 0.02 lots @ 4006.56
+2026.12.02 23:25:01.757	2026.06.24 18:45:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.00 | at SL -28.08
+2026.12.02 23:25:02.645	2026.06.24 18:59:58   stop loss triggered #32 buy 0.01 XAUUSD 4015.02 sl: 4000.02 tp: 4045.02 [#34 sell 0.01 XAUUSD at 4000.02]
+2026.12.02 23:25:02.645	2026.06.24 18:59:58   deal #34 sell 0.01 XAUUSD at 4000.02 done (based on order #34)
+2026.12.02 23:25:02.645	2026.06.24 18:59:58   deal performed [#34 sell 0.01 XAUUSD at 4000.02]
+2026.12.02 23:25:02.645	2026.06.24 18:59:58   order performed sell 0.01 at 4000.02 [#34 sell 0.01 XAUUSD at 4000.02]
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   [TRTM][INFO ] Liveness: L1 ticket 32 SL hit @ 4000.02 - removed from sequence
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   [TRTM][INFO ] DD boundary re-derived after a level closed: 3764.90 - cap $498.51, realised $15.00, remaining $483.51, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   [TRTM][INFO ] Structure: 1 level(s), 0.02 lots | projected at TP +60.00 | at SL -30.00
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   [TRTM][INFO ] computed SL 3991.56 is TIGHTER than the drawdown boundary 3764.90 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -30.00 USD against the $498.51 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   [TRTM][INFO ] SL re-anchored: L1 -> L2 (widened to 3991.56 per locked rule - boundaries move with the structure)
+2026.12.02 23:25:02.798	2026.06.24 19:00:00   position modified [#33 buy 0.02 XAUUSD 4006.56 sl: 3991.56 tp: 4036.56]
+2026.12.02 23:25:02.800	2026.06.24 19:00:00   CTrade::OrderSend: modify position #33 XAUUSD (sl: 3991.56, tp: 4036.56) [done]
+2026.12.02 23:25:02.800	2026.06.24 19:00:00   [TRTM][INFO ] Exits applied to ticket 33: TP 4036.56 SL 3991.56
+2026.12.02 23:25:04.794	2026.06.24 19:30:00   [TRTM][INFO ] BE TRIGGERED @ 4016.02: SL -> 4008.56 (avg 4006.56 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:25:04.794	2026.06.24 19:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4016.02: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:04.794	2026.06.24 19:30:00   [TRTM][INFO ] trail ratchet SL 4012.02 is TIGHTER than the drawdown boundary 3764.90 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +10.92 USD against the $498.51 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:04.794	2026.06.24 19:30:00   position modified [#33 buy 0.02 XAUUSD 4006.56 sl: 4012.02]
+2026.12.02 23:25:04.796	2026.06.24 19:30:00   CTrade::OrderSend: modify position #33 XAUUSD (sl: 4012.02, tp: 0.00) [done]
+2026.12.02 23:25:04.796	2026.06.24 19:30:00   [TRTM][INFO ] Exits applied to ticket 33: TP none SL 4012.02
+2026.12.02 23:25:05.663	2026.06.24 19:44:58   stop loss triggered #33 buy 0.02 XAUUSD 4006.56 sl: 4012.02 [#35 sell 0.02 XAUUSD at 4012.02]
+2026.12.02 23:25:05.663	2026.06.24 19:44:58   deal #35 sell 0.02 XAUUSD at 4012.02 done (based on order #35)
+2026.12.02 23:25:05.663	2026.06.24 19:44:58   deal performed [#35 sell 0.02 XAUUSD at 4012.02]
+2026.12.02 23:25:05.663	2026.06.24 19:44:58   order performed sell 0.02 at 4012.02 [#35 sell 0.02 XAUUSD at 4012.02]
+2026.12.02 23:25:05.818	2026.06.24 19:45:00   [TRTM][INFO ] Liveness: L2 ticket 33 SL hit @ 4012.02 - removed from sequence
+2026.12.02 23:25:05.818	2026.06.24 19:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:07.060	2026.06.24 20:08:35   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:07.929	2026.06.24 20:23:48   market buy 0.01 XAUUSD (4005.70 / 4005.97 / 4005.72)
+2026.12.02 23:25:07.929	2026.06.24 20:23:48   deal #36 buy 0.01 XAUUSD at 4005.97 done (based on order #36)
+2026.12.02 23:25:07.929	2026.06.24 20:23:48   deal performed [#36 buy 0.01 XAUUSD at 4005.97]
+2026.12.02 23:25:07.929	2026.06.24 20:23:48   order performed buy 0.01 at 4005.97 [#36 buy 0.01 XAUUSD at 4005.97]
+2026.12.02 23:25:07.931	2026.06.24 20:23:48   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4005.97]
+2026.12.02 23:25:07.931	2026.06.24 20:23:48   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4005.97 (deal 36)
+2026.12.02 23:25:07.931	2026.06.24 20:23:48   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:07.931	2026.06.24 20:23:48   [TRTM][INFO ] EA L1 REGISTERED: ticket 36 BUY 0.01 lots @ 4005.97. Exits apply next tick.
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   [TRTM][INFO ] computed SL 3990.97 is TIGHTER than the drawdown boundary 3507.01 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $499.06 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   [TRTM][INFO ] Closing sequence at market: computed SL 3990.97 already exceeded by market (3990.48) - SL is a maximum acceptable loss
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   market sell 0.01 XAUUSD, close #36 (3990.48 / 3990.75 / 3990.50)
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   deal #37 sell 0.01 XAUUSD at 3990.48 done (based on order #37)
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   deal performed [#37 sell 0.01 XAUUSD at 3990.48]
+2026.12.02 23:25:08.443	2026.06.24 20:30:00   order performed sell 0.01 at 3990.48 [#37 sell 0.01 XAUUSD at 3990.48]
+2026.12.02 23:25:08.444	2026.06.24 20:30:00   CTrade::OrderSend: market sell 0.01 position #36 XAUUSD [done at 3990.48]
+2026.12.02 23:25:08.444	2026.06.24 20:30:00   [TRTM][INFO ] Closed L1 ticket 36 @ 3990.48
+2026.12.02 23:25:09.358	2026.06.24 20:45:00   [TRTM][INFO ] Liveness: L1 ticket 36 closed by EA (market close) - removed from sequence
+2026.12.02 23:25:09.358	2026.06.24 20:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:11.323	2026.06.24 21:16:47   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:12.290	2026.06.24 21:32:43   market buy 0.01 XAUUSD (3990.04 / 3990.31 / 3990.06)
+2026.12.02 23:25:12.290	2026.06.24 21:32:43   deal #38 buy 0.01 XAUUSD at 3990.31 done (based on order #38)
+2026.12.02 23:25:12.291	2026.06.24 21:32:43   deal performed [#38 buy 0.01 XAUUSD at 3990.31]
+2026.12.02 23:25:12.291	2026.06.24 21:32:43   order performed buy 0.01 at 3990.31 [#38 buy 0.01 XAUUSD at 3990.31]
+2026.12.02 23:25:12.293	2026.06.24 21:32:43   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 3990.31]
+2026.12.02 23:25:12.293	2026.06.24 21:32:43   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 3990.31 (deal 38)
+2026.12.02 23:25:12.293	2026.06.24 21:32:43   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:12.293	2026.06.24 21:32:43   [TRTM][INFO ] EA L1 REGISTERED: ticket 38 BUY 0.01 lots @ 3990.31. Exits apply next tick.
+2026.12.02 23:25:13.126	2026.06.24 21:45:00   [TRTM][INFO ] computed SL 3975.31 is TIGHTER than the drawdown boundary 3492.13 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $498.28 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:13.126	2026.06.24 21:45:00   position modified [#38 buy 0.01 XAUUSD 3990.31 sl: 3975.31 tp: 4020.31]
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   CTrade::OrderSend: modify position #38 XAUUSD (sl: 3975.31, tp: 4020.31) [done]
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   [TRTM][INFO ] Exits applied to ticket 38: TP 4020.31 SL 3975.31
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 3983.47 vs trigger 3985.31 (worst entry 3990.31 - 500 pts)
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   market buy 0.02 XAUUSD (3983.45 / 3983.72 / 3983.47)
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   deal #39 buy 0.02 XAUUSD at 3983.72 done (based on order #39)
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   deal performed [#39 buy 0.02 XAUUSD at 3983.72]
+2026.12.02 23:25:13.128	2026.06.24 21:45:00   order performed buy 0.02 at 3983.72 [#39 buy 0.02 XAUUSD at 3983.72]
+2026.12.02 23:25:13.130	2026.06.24 21:45:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 3983.72]
+2026.12.02 23:25:13.130	2026.06.24 21:45:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 3983.72 (deal 39)
+2026.12.02 23:25:13.130	2026.06.24 21:45:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3819.92 - cap $498.28, realised $-0.00, remaining $498.28, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:25:13.130	2026.06.24 21:45:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 39 0.02 lots @ 3983.72
+2026.12.02 23:25:13.130	2026.06.24 21:45:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.01 | at SL -31.82
+2026.12.02 23:25:14.187	2026.06.24 22:00:00   position modified [#38 buy 0.01 XAUUSD 3990.31 sl: 3975.31 tp: 4005.92]
+2026.12.02 23:25:14.189	2026.06.24 22:00:00   CTrade::OrderSend: modify position #38 XAUUSD (sl: 3975.31, tp: 4005.92) [done]
+2026.12.02 23:25:14.189	2026.06.24 22:00:00   [TRTM][INFO ] Exits applied to ticket 38: TP 4005.92 SL 3975.31
+2026.12.02 23:25:14.189	2026.06.24 22:00:00   position modified [#39 buy 0.02 XAUUSD 3983.72 sl: 3975.31 tp: 4005.92]
+2026.12.02 23:25:14.191	2026.06.24 22:00:00   CTrade::OrderSend: modify position #39 XAUUSD (sl: 3975.31, tp: 4005.92) [done]
+2026.12.02 23:25:14.191	2026.06.24 22:00:00   [TRTM][INFO ] Exits applied to ticket 39: TP 4005.92 SL 3975.31
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   stop loss triggered #38 buy 0.01 XAUUSD 3990.31 sl: 3975.31 tp: 4005.92 [#40 sell 0.01 XAUUSD at 3975.31]
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   deal #40 sell 0.01 XAUUSD at 3975.31 done (based on order #40)
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   deal performed [#40 sell 0.01 XAUUSD at 3975.31]
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   order performed sell 0.01 at 3975.31 [#40 sell 0.01 XAUUSD at 3975.31]
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   stop loss triggered #39 buy 0.02 XAUUSD 3983.72 sl: 3975.31 tp: 4005.92 [#41 sell 0.02 XAUUSD at 3975.31]
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   deal #41 sell 0.02 XAUUSD at 3975.31 done (based on order #41)
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   deal performed [#41 sell 0.02 XAUUSD at 3975.31]
+2026.12.02 23:25:15.118	2026.06.24 22:14:58   order performed sell 0.02 at 3975.31 [#41 sell 0.02 XAUUSD at 3975.31]
+2026.12.02 23:25:15.267	2026.06.24 22:15:00   [TRTM][INFO ] Liveness: L2 ticket 39 SL hit @ 3975.31 - removed from sequence
+2026.12.02 23:25:15.267	2026.06.24 22:15:00   [TRTM][INFO ] Liveness: L1 ticket 38 SL hit @ 3975.31 - removed from sequence
+2026.12.02 23:25:15.267	2026.06.24 22:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:16.789	2026.06.24 22:41:41   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:17.446	2026.06.24 22:50:52   market buy 0.01 XAUUSD (3982.68 / 3982.95 / 3982.70)
+2026.12.02 23:25:17.446	2026.06.24 22:50:52   deal #42 buy 0.01 XAUUSD at 3982.95 done (based on order #42)
+2026.12.02 23:25:17.446	2026.06.24 22:50:52   deal performed [#42 buy 0.01 XAUUSD at 3982.95]
+2026.12.02 23:25:17.446	2026.06.24 22:50:52   order performed buy 0.01 at 3982.95 [#42 buy 0.01 XAUUSD at 3982.95]
+2026.12.02 23:25:17.448	2026.06.24 22:50:52   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 3982.95]
+2026.12.02 23:25:17.448	2026.06.24 22:50:52   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 3982.95 (deal 42)
+2026.12.02 23:25:17.448	2026.06.24 22:50:52   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:17.448	2026.06.24 22:50:52   [TRTM][INFO ] EA L1 REGISTERED: ticket 42 BUY 0.01 lots @ 3982.95. Exits apply next tick.
+2026.12.02 23:25:18.072	2026.06.24 23:00:00   [TRTM][INFO ] BE TRIGGERED @ 3987.98: SL -> 3984.95 (avg 3982.95 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:25:18.072	2026.06.24 23:00:00   [TRTM][INFO ] BE floor SL 3984.95 is TIGHTER than the drawdown boundary 3486.36 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +2.00 USD against the $496.69 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:18.072	2026.06.24 23:00:00   position modified [#42 buy 0.01 XAUUSD 3982.95 sl: 3984.95 tp: 4012.95]
+2026.12.02 23:25:18.074	2026.06.24 23:00:00   CTrade::OrderSend: modify position #42 XAUUSD (sl: 3984.95, tp: 4012.95) [done]
+2026.12.02 23:25:18.074	2026.06.24 23:00:00   [TRTM][INFO ] Exits applied to ticket 42: TP 4012.95 SL 3984.95
+2026.12.02 23:25:18.876	2026.06.24 23:14:57   stop loss triggered #42 buy 0.01 XAUUSD 3982.95 sl: 3984.95 tp: 4012.95 [#43 sell 0.01 XAUUSD at 3984.95]
+2026.12.02 23:25:18.876	2026.06.24 23:14:57   deal #43 sell 0.01 XAUUSD at 3984.95 done (based on order #43)
+2026.12.02 23:25:18.876	2026.06.24 23:14:57   deal performed [#43 sell 0.01 XAUUSD at 3984.95]
+2026.12.02 23:25:18.876	2026.06.24 23:14:57   order performed sell 0.01 at 3984.95 [#43 sell 0.01 XAUUSD at 3984.95]
+2026.12.02 23:25:19.039	2026.06.24 23:15:00   [TRTM][INFO ] Liveness: L1 ticket 42 SL hit @ 3984.95 - removed from sequence
+2026.12.02 23:25:19.039	2026.06.24 23:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_SELL (event channel inactive)
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   market sell 0.01 XAUUSD (3998.75 / 3999.07 / 3998.77)
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   deal #44 sell 0.01 XAUUSD at 3998.75 done (based on order #44)
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   deal performed [#44 sell 0.01 XAUUSD at 3998.75]
+2026.12.02 23:25:20.692	2026.06.24 23:45:00   order performed sell 0.01 at 3998.75 [#44 sell 0.01 XAUUSD at 3998.75]
+2026.12.02 23:25:20.694	2026.06.24 23:45:00   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3998.75]
+2026.12.02 23:25:20.694	2026.06.24 23:45:00   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3998.75 (deal 44)
+2026.12.02 23:25:20.694	2026.06.24 23:45:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:20.694	2026.06.24 23:45:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 44 SELL 0.01 lots @ 3998.75. Exits apply next tick.
+2026.12.02 23:25:24.799	2026.06.25 01:00:00   [TRTM][INFO ] computed SL 4013.75 is TIGHTER than the drawdown boundary 4495.44 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $496.79 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:24.799	2026.06.25 01:00:00   failed modify #44 sell 0.01 XAUUSD sl: 0.00, tp: 0.00 -> sl: 4013.75, tp: 3968.75 [Market closed]
+2026.12.02 23:25:24.799	2026.06.25 01:00:00   CTrade::OrderSend: modify position #44 XAUUSD (sl: 4013.75, tp: 3968.75) [market closed]
+2026.12.02 23:25:24.799	2026.06.25 01:00:00   [TRTM][ERROR] PositionModify FAILED on ticket 44 (retcode 10018: market closed) - fail #1, retrying in 5s
+2026.12.02 23:25:25.740	2026.06.25 01:15:00   position modified [#44 sell 0.01 XAUUSD 3998.75 sl: 4013.75 tp: 3968.75]
+2026.12.02 23:25:25.742	2026.06.25 01:15:00   CTrade::OrderSend: modify position #44 XAUUSD (sl: 4013.75, tp: 3968.75) [done]
+2026.12.02 23:25:25.742	2026.06.25 01:15:00   [TRTM][INFO ] Exits applied to ticket 44: TP 3968.75 SL 4013.75
+2026.12.02 23:25:25.742	2026.06.25 01:15:00   [TRTM][INFO ] Exit modification recovered after 1 failure(s)
+2026.12.02 23:25:31.469	2026.06.25 02:44:58   stop loss triggered #44 sell 0.01 XAUUSD 3998.75 sl: 4013.75 tp: 3968.75 [#45 buy 0.01 XAUUSD at 4013.75]
+2026.12.02 23:25:31.469	2026.06.25 02:44:58   deal #45 buy 0.01 XAUUSD at 4013.75 done (based on order #45)
+2026.12.02 23:25:31.469	2026.06.25 02:44:58   deal performed [#45 buy 0.01 XAUUSD at 4013.75]
+2026.12.02 23:25:31.469	2026.06.25 02:44:58   order performed buy 0.01 at 4013.75 [#45 buy 0.01 XAUUSD at 4013.75]
+2026.12.02 23:25:31.634	2026.06.25 02:45:00   [TRTM][INFO ] Liveness: L1 ticket 44 SL hit @ 4013.75 - removed from sequence
+2026.12.02 23:25:31.634	2026.06.25 02:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:33.076	2026.06.25 03:15:14   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:33.765	2026.06.25 03:29:04   market sell 0.01 XAUUSD (4005.42 / 4005.69 / 4005.44)
+2026.12.02 23:25:33.765	2026.06.25 03:29:04   deal #46 sell 0.01 XAUUSD at 4005.42 done (based on order #46)
+2026.12.02 23:25:33.765	2026.06.25 03:29:04   deal performed [#46 sell 0.01 XAUUSD at 4005.42]
+2026.12.02 23:25:33.765	2026.06.25 03:29:04   order performed sell 0.01 at 4005.42 [#46 sell 0.01 XAUUSD at 4005.42]
+2026.12.02 23:25:33.767	2026.06.25 03:29:04   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4005.42]
+2026.12.02 23:25:33.767	2026.06.25 03:29:04   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4005.42 (deal 46)
+2026.12.02 23:25:33.767	2026.06.25 03:29:04   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:33.767	2026.06.25 03:29:04   [TRTM][INFO ] EA L1 REGISTERED: ticket 46 SELL 0.01 lots @ 4005.42. Exits apply next tick.
+2026.12.02 23:25:33.975	2026.06.25 03:30:00   [TRTM][INFO ] BE TRIGGERED @ 3996.62: SL -> 4003.42 (avg 4005.42 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:25:33.975	2026.06.25 03:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3996.62: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:33.975	2026.06.25 03:30:00   [TRTM][INFO ] trail ratchet SL 4000.62 is TIGHTER than the drawdown boundary 4501.41 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +4.80 USD against the $496.09 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:33.975	2026.06.25 03:30:00   position modified [#46 sell 0.01 XAUUSD 4005.42 sl: 4000.62]
+2026.12.02 23:25:33.977	2026.06.25 03:30:00   CTrade::OrderSend: modify position #46 XAUUSD (sl: 4000.62, tp: 0.00) [done]
+2026.12.02 23:25:33.977	2026.06.25 03:30:00   [TRTM][INFO ] Exits applied to ticket 46: TP none SL 4000.62
+2026.12.02 23:25:35.006	2026.06.25 03:45:00   [TRTM][INFO ] trail ratchet SL 3989.71 is TIGHTER than the drawdown boundary 4501.41 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +15.71 USD against the $496.09 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:35.006	2026.06.25 03:45:00   position modified [#46 sell 0.01 XAUUSD 4005.42 sl: 3989.71]
+2026.12.02 23:25:35.008	2026.06.25 03:45:00   CTrade::OrderSend: modify position #46 XAUUSD (sl: 3989.71, tp: 0.00) [done]
+2026.12.02 23:25:35.008	2026.06.25 03:45:00   [TRTM][INFO ] Exits applied to ticket 46: TP none SL 3989.71
+2026.12.02 23:25:35.895	2026.06.25 03:59:58   stop loss triggered #46 sell 0.01 XAUUSD 4005.42 sl: 3989.71 [#47 buy 0.01 XAUUSD at 3989.71]
+2026.12.02 23:25:35.895	2026.06.25 03:59:58   deal #47 buy 0.01 XAUUSD at 3989.71 done (based on order #47)
+2026.12.02 23:25:35.895	2026.06.25 03:59:58   deal performed [#47 buy 0.01 XAUUSD at 3989.71]
+2026.12.02 23:25:35.895	2026.06.25 03:59:58   order performed buy 0.01 at 3989.71 [#47 buy 0.01 XAUUSD at 3989.71]
+2026.12.02 23:25:36.048	2026.06.25 04:00:00   [TRTM][INFO ] Liveness: L1 ticket 46 SL hit @ 3989.71 - removed from sequence
+2026.12.02 23:25:36.048	2026.06.25 04:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:39.449	2026.06.25 04:58:36   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:40.103	2026.06.25 05:08:43   market sell 0.01 XAUUSD (3976.71 / 3976.98 / 3976.73)
+2026.12.02 23:25:40.103	2026.06.25 05:08:43   deal #48 sell 0.01 XAUUSD at 3976.71 done (based on order #48)
+2026.12.02 23:25:40.103	2026.06.25 05:08:43   deal performed [#48 sell 0.01 XAUUSD at 3976.71]
+2026.12.02 23:25:40.103	2026.06.25 05:08:43   order performed sell 0.01 at 3976.71 [#48 sell 0.01 XAUUSD at 3976.71]
+2026.12.02 23:25:40.105	2026.06.25 05:08:43   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3976.71]
+2026.12.02 23:25:40.105	2026.06.25 05:08:43   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3976.71 (deal 48)
+2026.12.02 23:25:40.105	2026.06.25 05:08:43   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:40.105	2026.06.25 05:08:43   [TRTM][INFO ] EA L1 REGISTERED: ticket 48 SELL 0.01 lots @ 3976.71. Exits apply next tick.
+2026.12.02 23:25:40.628	2026.06.25 05:15:00   [TRTM][INFO ] BE TRIGGERED @ 3968.08: SL -> 3974.71 (avg 3976.71 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:25:40.628	2026.06.25 05:15:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3968.08: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:40.628	2026.06.25 05:15:00   [TRTM][INFO ] trail ratchet SL 3972.08 is TIGHTER than the drawdown boundary 4473.48 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +4.63 USD against the $496.87 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:40.628	2026.06.25 05:15:00   position modified [#48 sell 0.01 XAUUSD 3976.71 sl: 3972.08]
+2026.12.02 23:25:40.630	2026.06.25 05:15:00   CTrade::OrderSend: modify position #48 XAUUSD (sl: 3972.08, tp: 0.00) [done]
+2026.12.02 23:25:40.630	2026.06.25 05:15:00   [TRTM][INFO ] Exits applied to ticket 48: TP none SL 3972.08
+2026.12.02 23:25:41.578	2026.06.25 05:29:58   stop loss triggered #48 sell 0.01 XAUUSD 3976.71 sl: 3972.08 [#49 buy 0.01 XAUUSD at 3972.08]
+2026.12.02 23:25:41.578	2026.06.25 05:29:58   deal #49 buy 0.01 XAUUSD at 3972.08 done (based on order #49)
+2026.12.02 23:25:41.578	2026.06.25 05:29:58   deal performed [#49 buy 0.01 XAUUSD at 3972.08]
+2026.12.02 23:25:41.578	2026.06.25 05:29:58   order performed buy 0.01 at 3972.08 [#49 buy 0.01 XAUUSD at 3972.08]
+2026.12.02 23:25:41.724	2026.06.25 05:30:00   [TRTM][INFO ] Liveness: L1 ticket 48 SL hit @ 3972.08 - removed from sequence
+2026.12.02 23:25:41.727	2026.06.25 05:30:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:43.048	2026.06.25 05:53:06   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:44.108	2026.06.25 06:09:22   market sell 0.01 XAUUSD (3983.09 / 3983.36 / 3983.11)
+2026.12.02 23:25:44.108	2026.06.25 06:09:22   deal #50 sell 0.01 XAUUSD at 3983.09 done (based on order #50)
+2026.12.02 23:25:44.108	2026.06.25 06:09:22   deal performed [#50 sell 0.01 XAUUSD at 3983.09]
+2026.12.02 23:25:44.108	2026.06.25 06:09:22   order performed sell 0.01 at 3983.09 [#50 sell 0.01 XAUUSD at 3983.09]
+2026.12.02 23:25:44.110	2026.06.25 06:09:22   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3983.09]
+2026.12.02 23:25:44.110	2026.06.25 06:09:22   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3983.09 (deal 50)
+2026.12.02 23:25:44.110	2026.06.25 06:09:22   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:44.110	2026.06.25 06:09:22   [TRTM][INFO ] EA L1 REGISTERED: ticket 50 SELL 0.01 lots @ 3983.09. Exits apply next tick.
+2026.12.02 23:25:44.638	2026.06.25 06:15:00   [TRTM][INFO ] BE TRIGGERED @ 3970.85: SL -> 3981.09 (avg 3983.09 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:25:44.638	2026.06.25 06:15:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3970.85: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:44.638	2026.06.25 06:15:00   [TRTM][INFO ] trail ratchet SL 3974.85 is TIGHTER than the drawdown boundary 4480.09 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +8.24 USD against the $497.10 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:44.638	2026.06.25 06:15:00   position modified [#50 sell 0.01 XAUUSD 3983.09 sl: 3974.85]
+2026.12.02 23:25:44.640	2026.06.25 06:15:00   CTrade::OrderSend: modify position #50 XAUUSD (sl: 3974.85, tp: 0.00) [done]
+2026.12.02 23:25:44.640	2026.06.25 06:15:00   [TRTM][INFO ] Exits applied to ticket 50: TP none SL 3974.85
+2026.12.02 23:25:45.544	2026.06.25 06:29:58   stop loss triggered #50 sell 0.01 XAUUSD 3983.09 sl: 3974.85 [#51 buy 0.01 XAUUSD at 3974.85]
+2026.12.02 23:25:45.544	2026.06.25 06:29:58   deal #51 buy 0.01 XAUUSD at 3974.85 done (based on order #51)
+2026.12.02 23:25:45.544	2026.06.25 06:29:58   deal performed [#51 buy 0.01 XAUUSD at 3974.85]
+2026.12.02 23:25:45.544	2026.06.25 06:29:58   order performed buy 0.01 at 3974.85 [#51 buy 0.01 XAUUSD at 3974.85]
+2026.12.02 23:25:45.695	2026.06.25 06:30:00   [TRTM][INFO ] Liveness: L1 ticket 50 SL hit @ 3974.85 - removed from sequence
+2026.12.02 23:25:45.695	2026.06.25 06:30:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:52.785	2026.06.25 08:25:51   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:53.499	2026.06.25 08:36:12   market sell 0.01 XAUUSD (3994.65 / 3994.92 / 3994.67)
+2026.12.02 23:25:53.499	2026.06.25 08:36:12   deal #52 sell 0.01 XAUUSD at 3994.65 done (based on order #52)
+2026.12.02 23:25:53.499	2026.06.25 08:36:12   deal performed [#52 sell 0.01 XAUUSD at 3994.65]
+2026.12.02 23:25:53.499	2026.06.25 08:36:12   order performed sell 0.01 at 3994.65 [#52 sell 0.01 XAUUSD at 3994.65]
+2026.12.02 23:25:53.501	2026.06.25 08:36:12   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3994.65]
+2026.12.02 23:25:53.501	2026.06.25 08:36:12   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3994.65 (deal 52)
+2026.12.02 23:25:53.501	2026.06.25 08:36:12   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:53.501	2026.06.25 08:36:12   [TRTM][INFO ] EA L1 REGISTERED: ticket 52 SELL 0.01 lots @ 3994.65. Exits apply next tick.
+2026.12.02 23:25:54.226	2026.06.25 08:45:00   [TRTM][INFO ] BE TRIGGERED @ 3983.43: SL -> 3992.65 (avg 3994.65 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:25:54.226	2026.06.25 08:45:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3983.43: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:54.226	2026.06.25 08:45:00   [TRTM][INFO ] trail ratchet SL 3987.43 is TIGHTER than the drawdown boundary 4492.07 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +7.22 USD against the $497.52 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:54.226	2026.06.25 08:45:00   position modified [#52 sell 0.01 XAUUSD 3994.65 sl: 3987.43]
+2026.12.02 23:25:54.228	2026.06.25 08:45:00   CTrade::OrderSend: modify position #52 XAUUSD (sl: 3987.43, tp: 0.00) [done]
+2026.12.02 23:25:54.228	2026.06.25 08:45:00   [TRTM][INFO ] Exits applied to ticket 52: TP none SL 3987.43
+2026.12.02 23:25:55.110	2026.06.25 08:59:58   stop loss triggered #52 sell 0.01 XAUUSD 3994.65 sl: 3987.43 [#53 buy 0.01 XAUUSD at 3987.43]
+2026.12.02 23:25:55.110	2026.06.25 08:59:58   deal #53 buy 0.01 XAUUSD at 3987.43 done (based on order #53)
+2026.12.02 23:25:55.110	2026.06.25 08:59:58   deal performed [#53 buy 0.01 XAUUSD at 3987.43]
+2026.12.02 23:25:55.110	2026.06.25 08:59:58   order performed buy 0.01 at 3987.43 [#53 buy 0.01 XAUUSD at 3987.43]
+2026.12.02 23:25:55.267	2026.06.25 09:00:00   [TRTM][INFO ] Liveness: L1 ticket 52 SL hit @ 3987.43 - removed from sequence
+2026.12.02 23:25:55.267	2026.06.25 09:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_SELL (event channel inactive)
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   market sell 0.01 XAUUSD (3984.28 / 3984.55 / 3984.30)
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   deal #54 sell 0.01 XAUUSD at 3984.28 done (based on order #54)
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   deal performed [#54 sell 0.01 XAUUSD at 3984.28]
+2026.12.02 23:25:57.272	2026.06.25 09:30:00   order performed sell 0.01 at 3984.28 [#54 sell 0.01 XAUUSD at 3984.28]
+2026.12.02 23:25:57.274	2026.06.25 09:30:00   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3984.28]
+2026.12.02 23:25:57.274	2026.06.25 09:30:00   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3984.28 (deal 54)
+2026.12.02 23:25:57.274	2026.06.25 09:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:25:57.274	2026.06.25 09:30:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 54 SELL 0.01 lots @ 3984.28. Exits apply next tick.
+2026.12.02 23:25:58.221	2026.06.25 09:44:25   [TRTM][INFO ] CLOSE ARMED: floating PnL -0.27 - click CONFIRM within 10s to close the whole sequence at market
+2026.12.02 23:25:58.403	2026.06.25 09:45:00   [TRTM][INFO ] computed SL 3999.28 is TIGHTER than the drawdown boundary 4482.06 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $497.88 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:58.403	2026.06.25 09:45:00   position modified [#54 sell 0.01 XAUUSD 3984.28 sl: 3999.28 tp: 3954.28]
+2026.12.02 23:25:58.405	2026.06.25 09:45:00   CTrade::OrderSend: modify position #54 XAUUSD (sl: 3999.28, tp: 3954.28) [done]
+2026.12.02 23:25:58.405	2026.06.25 09:45:00   [TRTM][INFO ] Exits applied to ticket 54: TP 3954.28 SL 3999.28
+2026.12.02 23:25:59.580	2026.06.25 10:00:00   [TRTM][INFO ] BE TRIGGERED @ 3977.63: SL -> 3982.28 (avg 3984.28 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:25:59.580	2026.06.25 10:00:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3977.63: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:25:59.580	2026.06.25 10:00:00   [TRTM][INFO ] trail ratchet SL 3981.63 is TIGHTER than the drawdown boundary 4482.06 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +2.65 USD against the $497.88 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:25:59.581	2026.06.25 10:00:00   position modified [#54 sell 0.01 XAUUSD 3984.28 sl: 3981.63]
+2026.12.02 23:25:59.583	2026.06.25 10:00:00   CTrade::OrderSend: modify position #54 XAUUSD (sl: 3981.63, tp: 0.00) [done]
+2026.12.02 23:25:59.583	2026.06.25 10:00:00   [TRTM][INFO ] Exits applied to ticket 54: TP none SL 3981.63
+2026.12.02 23:26:00.719	2026.06.25 10:14:58   stop loss triggered #54 sell 0.01 XAUUSD 3984.28 sl: 3981.63 [#55 buy 0.01 XAUUSD at 3981.63]
+2026.12.02 23:26:00.719	2026.06.25 10:14:58   deal #55 buy 0.01 XAUUSD at 3981.63 done (based on order #55)
+2026.12.02 23:26:00.719	2026.06.25 10:14:58   deal performed [#55 buy 0.01 XAUUSD at 3981.63]
+2026.12.02 23:26:00.719	2026.06.25 10:14:58   order performed buy 0.01 at 3981.63 [#55 buy 0.01 XAUUSD at 3981.63]
+2026.12.02 23:26:00.847	2026.06.25 10:15:00   [TRTM][INFO ] Liveness: L1 ticket 54 SL hit @ 3981.63 - removed from sequence
+2026.12.02 23:26:00.847	2026.06.25 10:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:00.847	2026.06.25 10:15:00   [TRTM][INFO ] Confirm window canceled (CLOSE was armed): sequence already flat - nothing to close (C4)
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_SELL (event channel inactive)
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   market sell 0.01 XAUUSD (3985.10 / 3985.37 / 3985.12)
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   deal #56 sell 0.01 XAUUSD at 3985.10 done (based on order #56)
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   deal performed [#56 sell 0.01 XAUUSD at 3985.10]
+2026.12.02 23:26:01.746	2026.06.25 10:30:00   order performed sell 0.01 at 3985.10 [#56 sell 0.01 XAUUSD at 3985.10]
+2026.12.02 23:26:01.748	2026.06.25 10:30:00   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3985.10]
+2026.12.02 23:26:01.748	2026.06.25 10:30:00   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3985.10 (deal 56)
+2026.12.02 23:26:01.748	2026.06.25 10:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:01.748	2026.06.25 10:30:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 56 SELL 0.01 lots @ 3985.10. Exits apply next tick.
+2026.12.02 23:26:02.842	2026.06.25 10:45:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_CLOSE (event channel inactive)
+2026.12.02 23:26:02.842	2026.06.25 10:45:00   [TRTM][INFO ] CLOSE ARMED: floating PnL +10.31 - click CONFIRM within 10s to close the whole sequence at market
+2026.12.02 23:26:02.843	2026.06.25 10:45:00   [TRTM][INFO ] BE TRIGGERED @ 3974.79: SL -> 3983.10 (avg 3985.10 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:26:02.843	2026.06.25 10:45:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3974.79: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:26:02.843	2026.06.25 10:45:00   [TRTM][INFO ] trail ratchet SL 3978.79 is TIGHTER than the drawdown boundary 4483.01 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +6.31 USD against the $498.01 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:02.843	2026.06.25 10:45:00   position modified [#56 sell 0.01 XAUUSD 3985.10 sl: 3978.79]
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   CTrade::OrderSend: modify position #56 XAUUSD (sl: 3978.79, tp: 0.00) [done]
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   [TRTM][INFO ] Exits applied to ticket 56: TP none SL 3978.79
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   [TRTM][INFO ] Close CONFIRMED by user
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   [TRTM][INFO ] Closing sequence at market: user close button (confirmed)
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   market buy 0.01 XAUUSD, close #56 (3974.52 / 3974.79 / 3974.54)
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   deal #57 buy 0.01 XAUUSD at 3974.79 done (based on order #57)
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   deal performed [#57 buy 0.01 XAUUSD at 3974.79]
+2026.12.02 23:26:02.845	2026.06.25 10:45:00   order performed buy 0.01 at 3974.79 [#57 buy 0.01 XAUUSD at 3974.79]
+2026.12.02 23:26:02.847	2026.06.25 10:45:00   CTrade::OrderSend: market buy 0.01 position #56 XAUUSD [done at 3974.79]
+2026.12.02 23:26:02.847	2026.06.25 10:45:00   [TRTM][INFO ] Closed L1 ticket 56 @ 3974.79
+2026.12.02 23:26:03.930	2026.06.25 11:00:00   [TRTM][INFO ] Liveness: L1 ticket 56 closed by EA (market close) - removed from sequence
+2026.12.02 23:26:03.930	2026.06.25 11:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:05.006	2026.06.25 11:15:10   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:06.118	2026.06.25 11:31:17   market sell 0.01 XAUUSD (3993.67 / 3993.94 / 3993.69)
+2026.12.02 23:26:06.118	2026.06.25 11:31:17   deal #58 sell 0.01 XAUUSD at 3993.67 done (based on order #58)
+2026.12.02 23:26:06.118	2026.06.25 11:31:17   deal performed [#58 sell 0.01 XAUUSD at 3993.67]
+2026.12.02 23:26:06.118	2026.06.25 11:31:17   order performed sell 0.01 at 3993.67 [#58 sell 0.01 XAUUSD at 3993.67]
+2026.12.02 23:26:06.120	2026.06.25 11:31:17   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3993.67]
+2026.12.02 23:26:06.120	2026.06.25 11:31:17   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3993.67 (deal 58)
+2026.12.02 23:26:06.120	2026.06.25 11:31:17   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:06.120	2026.06.25 11:31:17   [TRTM][INFO ] EA L1 REGISTERED: ticket 58 SELL 0.01 lots @ 3993.67. Exits apply next tick.
+2026.12.02 23:26:07.173	2026.06.25 11:45:00   [TRTM][INFO ] computed SL 4008.67 is TIGHTER than the drawdown boundary 4492.10 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $498.52 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:07.173	2026.06.25 11:45:00   position modified [#58 sell 0.01 XAUUSD 3993.67 sl: 4008.67 tp: 3963.67]
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   CTrade::OrderSend: modify position #58 XAUUSD (sl: 4008.67, tp: 3963.67) [done]
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   [TRTM][INFO ] Exits applied to ticket 58: TP 3963.67 SL 4008.67
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 3999.59 vs trigger 3998.67 (worst entry 3993.67 + 500 pts)
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   market sell 0.02 XAUUSD (3999.55 / 3999.82 / 3999.57)
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   deal #59 sell 0.02 XAUUSD at 3999.55 done (based on order #59)
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   deal performed [#59 sell 0.02 XAUUSD at 3999.55]
+2026.12.02 23:26:07.175	2026.06.25 11:45:00   order performed sell 0.02 at 3999.55 [#59 sell 0.02 XAUUSD at 3999.55]
+2026.12.02 23:26:07.177	2026.06.25 11:45:00   CTrade::OrderSend: market sell 0.02 XAUUSD [done at 3999.55]
+2026.12.02 23:26:07.177	2026.06.25 11:45:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots SELL @ 3999.55 (deal 59)
+2026.12.02 23:26:07.177	2026.06.25 11:45:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 4163.67 - cap $498.52, realised $-0.00, remaining $498.52, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:26:07.177	2026.06.25 11:45:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 59 0.02 lots @ 3999.55
+2026.12.02 23:26:07.177	2026.06.25 11:45:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.00 | at SL -33.24
+2026.12.02 23:26:08.305	2026.06.25 12:00:00   [TRTM][INFO ] BE TRIGGERED @ 3989.41: SL -> 3995.59 (avg 3997.59 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:26:08.305	2026.06.25 12:00:00   [TRTM][INFO ] TRAILING ACTIVATED @ 3989.41: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:26:08.305	2026.06.25 12:00:00   [TRTM][INFO ] trail ratchet SL 3993.41 is TIGHTER than the drawdown boundary 4163.67 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +12.54 USD against the $498.52 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:08.305	2026.06.25 12:00:00   position modified [#58 sell 0.01 XAUUSD 3993.67 sl: 3993.41]
+2026.12.02 23:26:08.307	2026.06.25 12:00:00   CTrade::OrderSend: modify position #58 XAUUSD (sl: 3993.41, tp: 0.00) [done]
+2026.12.02 23:26:08.307	2026.06.25 12:00:00   [TRTM][INFO ] Exits applied to ticket 58: TP none SL 3993.41
+2026.12.02 23:26:08.307	2026.06.25 12:00:00   position modified [#59 sell 0.02 XAUUSD 3999.55 sl: 3993.41]
+2026.12.02 23:26:08.309	2026.06.25 12:00:00   CTrade::OrderSend: modify position #59 XAUUSD (sl: 3993.41, tp: 0.00) [done]
+2026.12.02 23:26:08.309	2026.06.25 12:00:00   [TRTM][INFO ] Exits applied to ticket 59: TP none SL 3993.41
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   stop loss triggered #58 sell 0.01 XAUUSD 3993.67 sl: 3993.41 [#60 buy 0.01 XAUUSD at 3993.41]
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   deal #60 buy 0.01 XAUUSD at 3993.41 done (based on order #60)
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   deal performed [#60 buy 0.01 XAUUSD at 3993.41]
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   order performed buy 0.01 at 3993.41 [#60 buy 0.01 XAUUSD at 3993.41]
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   stop loss triggered #59 sell 0.02 XAUUSD 3999.55 sl: 3993.41 [#61 buy 0.02 XAUUSD at 3993.41]
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   deal #61 buy 0.02 XAUUSD at 3993.41 done (based on order #61)
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   deal performed [#61 buy 0.02 XAUUSD at 3993.41]
+2026.12.02 23:26:09.274	2026.06.25 12:14:58   order performed buy 0.02 at 3993.41 [#61 buy 0.02 XAUUSD at 3993.41]
+2026.12.02 23:26:09.419	2026.06.25 12:15:00   [TRTM][INFO ] Liveness: L2 ticket 59 SL hit @ 3993.41 - removed from sequence
+2026.12.02 23:26:09.419	2026.06.25 12:15:00   [TRTM][INFO ] Liveness: L1 ticket 58 SL hit @ 3993.41 - removed from sequence
+2026.12.02 23:26:09.419	2026.06.25 12:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:25.525	2026.06.25 15:15:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_SELL (event channel inactive)
+2026.12.02 23:26:25.525	2026.06.25 15:15:00   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:25.526	2026.06.25 15:15:00   market sell 0.01 XAUUSD (3982.64 / 3982.91 / 3982.66)
+2026.12.02 23:26:25.526	2026.06.25 15:15:00   deal #62 sell 0.01 XAUUSD at 3982.64 done (based on order #62)
+2026.12.02 23:26:25.526	2026.06.25 15:15:00   deal performed [#62 sell 0.01 XAUUSD at 3982.64]
+2026.12.02 23:26:25.526	2026.06.25 15:15:00   order performed sell 0.01 at 3982.64 [#62 sell 0.01 XAUUSD at 3982.64]
+2026.12.02 23:26:25.528	2026.06.25 15:15:00   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 3982.64]
+2026.12.02 23:26:25.528	2026.06.25 15:15:00   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3982.64 (deal 62)
+2026.12.02 23:26:25.528	2026.06.25 15:15:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:25.528	2026.06.25 15:15:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 62 SELL 0.01 lots @ 3982.64. Exits apply next tick.
+2026.12.02 23:26:26.765	2026.06.25 15:30:00   [TRTM][INFO ] computed SL 3997.64 is TIGHTER than the drawdown boundary 4481.69 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $499.15 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:26.765	2026.06.25 15:30:00   position modified [#62 sell 0.01 XAUUSD 3982.64 sl: 3997.64 tp: 3952.64]
+2026.12.02 23:26:26.767	2026.06.25 15:30:00   CTrade::OrderSend: modify position #62 XAUUSD (sl: 3997.64, tp: 3952.64) [done]
+2026.12.02 23:26:26.767	2026.06.25 15:30:00   [TRTM][INFO ] Exits applied to ticket 62: TP 3952.64 SL 3997.64
+2026.12.02 23:26:27.678	2026.06.25 15:44:57   stop loss triggered #62 sell 0.01 XAUUSD 3982.64 sl: 3997.64 tp: 3952.64 [#63 buy 0.01 XAUUSD at 3997.64]
+2026.12.02 23:26:27.678	2026.06.25 15:44:57   deal #63 buy 0.01 XAUUSD at 3997.64 done (based on order #63)
+2026.12.02 23:26:27.678	2026.06.25 15:44:57   deal performed [#63 buy 0.01 XAUUSD at 3997.64]
+2026.12.02 23:26:27.678	2026.06.25 15:44:57   order performed buy 0.01 at 3997.64 [#63 buy 0.01 XAUUSD at 3997.64]
+2026.12.02 23:26:27.989	2026.06.25 15:45:00   [TRTM][INFO ] Liveness: L1 ticket 62 SL hit @ 3997.64 - removed from sequence
+2026.12.02 23:26:27.989	2026.06.25 15:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:29.827	2026.06.25 16:13:36   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:30.821	2026.06.25 16:23:54   market sell 0.01 XAUUSD (4030.94 / 4031.21 / 4030.96)
+2026.12.02 23:26:30.821	2026.06.25 16:23:54   deal #64 sell 0.01 XAUUSD at 4030.94 done (based on order #64)
+2026.12.02 23:26:30.821	2026.06.25 16:23:54   deal performed [#64 sell 0.01 XAUUSD at 4030.94]
+2026.12.02 23:26:30.821	2026.06.25 16:23:54   order performed sell 0.01 at 4030.94 [#64 sell 0.01 XAUUSD at 4030.94]
+2026.12.02 23:26:30.823	2026.06.25 16:23:54   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4030.94]
+2026.12.02 23:26:30.823	2026.06.25 16:23:54   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4030.94 (deal 64)
+2026.12.02 23:26:30.823	2026.06.25 16:23:54   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:30.823	2026.06.25 16:23:54   [TRTM][INFO ] EA L1 REGISTERED: ticket 64 SELL 0.01 lots @ 4030.94. Exits apply next tick.
+2026.12.02 23:26:31.527	2026.06.25 16:30:00   [TRTM][INFO ] BE TRIGGERED @ 4022.32: SL -> 4028.94 (avg 4030.94 - 200 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:26:31.527	2026.06.25 16:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4022.32: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:26:31.527	2026.06.25 16:30:00   [TRTM][INFO ] trail ratchet SL 4026.32 is TIGHTER than the drawdown boundary 4529.24 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +4.62 USD against the $498.40 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:31.527	2026.06.25 16:30:00   position modified [#64 sell 0.01 XAUUSD 4030.94 sl: 4026.32]
+2026.12.02 23:26:31.529	2026.06.25 16:30:00   CTrade::OrderSend: modify position #64 XAUUSD (sl: 4026.32, tp: 0.00) [done]
+2026.12.02 23:26:31.529	2026.06.25 16:30:00   [TRTM][INFO ] Exits applied to ticket 64: TP none SL 4026.32
+2026.12.02 23:26:32.413	2026.06.25 16:44:57   stop loss triggered #64 sell 0.01 XAUUSD 4030.94 sl: 4026.32 [#65 buy 0.01 XAUUSD at 4026.32]
+2026.12.02 23:26:32.413	2026.06.25 16:44:57   deal #65 buy 0.01 XAUUSD at 4026.32 done (based on order #65)
+2026.12.02 23:26:32.413	2026.06.25 16:44:57   deal performed [#65 buy 0.01 XAUUSD at 4026.32]
+2026.12.02 23:26:32.413	2026.06.25 16:44:57   order performed buy 0.01 at 4026.32 [#65 buy 0.01 XAUUSD at 4026.32]
+2026.12.02 23:26:32.727	2026.06.25 16:45:00   [TRTM][INFO ] Liveness: L1 ticket 64 SL hit @ 4026.32 - removed from sequence
+2026.12.02 23:26:32.727	2026.06.25 16:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:40.137	2026.06.25 18:21:01   [TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:40.821	2026.06.25 18:30:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_SELL (event channel inactive)
+2026.12.02 23:26:40.821	2026.06.25 18:30:00   market sell 0.01 XAUUSD (4026.95 / 4027.22 / 4026.97)
+2026.12.02 23:26:40.821	2026.06.25 18:30:00   deal #66 sell 0.01 XAUUSD at 4026.95 done (based on order #66)
+2026.12.02 23:26:40.821	2026.06.25 18:30:00   deal performed [#66 sell 0.01 XAUUSD at 4026.95]
+2026.12.02 23:26:40.821	2026.06.25 18:30:00   order performed sell 0.01 at 4026.95 [#66 sell 0.01 XAUUSD at 4026.95]
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   CTrade::OrderSend: market sell 0.01 XAUUSD [done at 4026.95]
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   [TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 4026.95 (deal 66)
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 66 SELL 0.01 lots @ 4026.95. Exits apply next tick.
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   [TRTM][INFO ] computed SL 4041.95 is TIGHTER than the drawdown boundary 4525.48 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $498.63 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:40.824	2026.06.25 18:30:00   position modified [#66 sell 0.01 XAUUSD 4026.95 sl: 4041.95 tp: 3996.95]
+2026.12.02 23:26:40.826	2026.06.25 18:30:00   CTrade::OrderSend: modify position #66 XAUUSD (sl: 4041.95, tp: 3996.95) [done]
+2026.12.02 23:26:40.826	2026.06.25 18:30:00   [TRTM][INFO ] Exits applied to ticket 66: TP 3996.95 SL 4041.95
+2026.12.02 23:26:40.826	2026.06.25 18:30:00   [TRTM][WARN ] Entry click while a sequence is live - refused
+2026.12.02 23:26:43.130	2026.06.25 18:59:58   stop loss triggered #66 sell 0.01 XAUUSD 4026.95 sl: 4041.95 tp: 3996.95 [#67 buy 0.01 XAUUSD at 4041.95]
+2026.12.02 23:26:43.130	2026.06.25 18:59:58   deal #67 buy 0.01 XAUUSD at 4041.95 done (based on order #67)
+2026.12.02 23:26:43.130	2026.06.25 18:59:58   deal performed [#67 buy 0.01 XAUUSD at 4041.95]
+2026.12.02 23:26:43.130	2026.06.25 18:59:58   order performed buy 0.01 at 4041.95 [#67 buy 0.01 XAUUSD at 4041.95]
+2026.12.02 23:26:43.432	2026.06.25 19:00:00   [TRTM][INFO ] Liveness: L1 ticket 66 SL hit @ 4041.95 - removed from sequence
+2026.12.02 23:26:43.432	2026.06.25 19:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:26:45.283	2026.06.25 19:29:20   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:26:45.973	2026.06.25 19:35:45   market buy 0.01 XAUUSD (4040.27 / 4040.54 / 4040.29)
+2026.12.02 23:26:45.973	2026.06.25 19:35:45   deal #68 buy 0.01 XAUUSD at 4040.54 done (based on order #68)
+2026.12.02 23:26:45.973	2026.06.25 19:35:45   deal performed [#68 buy 0.01 XAUUSD at 4040.54]
+2026.12.02 23:26:45.973	2026.06.25 19:35:45   order performed buy 0.01 at 4040.54 [#68 buy 0.01 XAUUSD at 4040.54]
+2026.12.02 23:26:45.975	2026.06.25 19:35:45   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4040.54]
+2026.12.02 23:26:45.975	2026.06.25 19:35:45   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4040.54 (deal 68)
+2026.12.02 23:26:45.975	2026.06.25 19:35:45   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:26:45.975	2026.06.25 19:35:45   [TRTM][INFO ] EA L1 REGISTERED: ticket 68 BUY 0.01 lots @ 4040.54. Exits apply next tick.
+2026.12.02 23:26:46.831	2026.06.25 19:45:00   [TRTM][INFO ] computed SL 4025.54 is TIGHTER than the drawdown boundary 3542.76 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $497.88 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:46.831	2026.06.25 19:45:00   position modified [#68 buy 0.01 XAUUSD 4040.54 sl: 4025.54 tp: 4070.54]
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   CTrade::OrderSend: modify position #68 XAUUSD (sl: 4025.54, tp: 4070.54) [done]
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   [TRTM][INFO ] Exits applied to ticket 68: TP 4070.54 SL 4025.54
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4031.34 vs trigger 4035.54 (worst entry 4040.54 - 500 pts)
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   market buy 0.02 XAUUSD (4031.33 / 4031.60 / 4031.35)
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   deal #69 buy 0.02 XAUUSD at 4031.60 done (based on order #69)
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   deal performed [#69 buy 0.02 XAUUSD at 4031.60]
+2026.12.02 23:26:46.833	2026.06.25 19:45:00   order performed buy 0.02 at 4031.60 [#69 buy 0.02 XAUUSD at 4031.60]
+2026.12.02 23:26:46.834	2026.06.25 19:45:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4031.60]
+2026.12.02 23:26:46.834	2026.06.25 19:45:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4031.60 (deal 69)
+2026.12.02 23:26:46.834	2026.06.25 19:45:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3868.72 - cap $497.88, realised $-0.00, remaining $497.88, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:26:46.834	2026.06.25 19:45:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 69 0.02 lots @ 4031.60
+2026.12.02 23:26:46.834	2026.06.25 19:45:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +60.00 | at SL -27.12
+2026.12.02 23:26:47.827	2026.06.25 19:59:57   stop loss triggered #68 buy 0.01 XAUUSD 4040.54 sl: 4025.54 tp: 4070.54 [#70 sell 0.01 XAUUSD at 4025.54]
+2026.12.02 23:26:47.827	2026.06.25 19:59:57   deal #70 sell 0.01 XAUUSD at 4025.54 done (based on order #70)
+2026.12.02 23:26:47.827	2026.06.25 19:59:57   deal performed [#70 sell 0.01 XAUUSD at 4025.54]
+2026.12.02 23:26:47.827	2026.06.25 19:59:57   order performed sell 0.01 at 4025.54 [#70 sell 0.01 XAUUSD at 4025.54]
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   [TRTM][INFO ] Liveness: L1 ticket 68 SL hit @ 4025.54 - removed from sequence
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   [TRTM][INFO ] DD boundary re-derived after a level closed: 3790.63 - cap $497.13, realised $15.00, remaining $482.13, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   [TRTM][INFO ] Structure: 1 level(s), 0.02 lots | projected at TP +60.00 | at SL -30.00
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   [TRTM][INFO ] computed SL 4016.60 is TIGHTER than the drawdown boundary 3790.63 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -30.00 USD against the $497.13 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   [TRTM][INFO ] SL re-anchored: L1 -> L2 (widened to 4016.60 per locked rule - boundaries move with the structure)
+2026.12.02 23:26:48.133	2026.06.25 20:00:00   position modified [#69 buy 0.02 XAUUSD 4031.60 sl: 4016.60 tp: 4061.60]
+2026.12.02 23:26:48.135	2026.06.25 20:00:00   CTrade::OrderSend: modify position #69 XAUUSD (sl: 4016.60, tp: 4061.60) [done]
+2026.12.02 23:26:48.135	2026.06.25 20:00:00   [TRTM][INFO ] Exits applied to ticket 69: TP 4061.60 SL 4016.60
+2026.12.02 23:26:56.265	2026.06.25 21:30:00   [TRTM][INFO ] BE TRIGGERED @ 4044.03: SL -> 4033.60 (avg 4031.60 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:26:56.265	2026.06.25 21:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4044.03: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:26:56.265	2026.06.25 21:30:00   [TRTM][INFO ] trail ratchet SL 4040.03 is TIGHTER than the drawdown boundary 3790.63 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +16.86 USD against the $497.13 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:26:56.265	2026.06.25 21:30:00   position modified [#69 buy 0.02 XAUUSD 4031.60 sl: 4040.03]
+2026.12.02 23:26:56.268	2026.06.25 21:30:00   CTrade::OrderSend: modify position #69 XAUUSD (sl: 4040.03, tp: 0.00) [done]
+2026.12.02 23:26:56.268	2026.06.25 21:30:00   [TRTM][INFO ] Exits applied to ticket 69: TP none SL 4040.03
+2026.12.02 23:26:57.279	2026.06.25 21:44:58   stop loss triggered #69 buy 0.02 XAUUSD 4031.60 sl: 4040.03 [#71 sell 0.02 XAUUSD at 4040.03]
+2026.12.02 23:26:57.279	2026.06.25 21:44:58   deal #71 sell 0.02 XAUUSD at 4040.03 done (based on order #71)
+2026.12.02 23:26:57.279	2026.06.25 21:44:58   deal performed [#71 sell 0.02 XAUUSD at 4040.03]
+2026.12.02 23:26:57.279	2026.06.25 21:44:58   order performed sell 0.02 at 4040.03 [#71 sell 0.02 XAUUSD at 4040.03]
+2026.12.02 23:26:57.579	2026.06.25 21:45:00   [TRTM][INFO ] Liveness: L2 ticket 69 SL hit @ 4040.03 - removed from sequence
+2026.12.02 23:26:57.579	2026.06.25 21:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:27:01.236	2026.06.25 22:35:27   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:27:01.927	2026.06.25 22:45:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_BUY (event channel inactive)
+2026.12.02 23:27:01.927	2026.06.25 22:45:00   market buy 0.01 XAUUSD (4034.42 / 4034.69 / 4034.44)
+2026.12.02 23:27:01.927	2026.06.25 22:45:00   deal #72 buy 0.01 XAUUSD at 4034.69 done (based on order #72)
+2026.12.02 23:27:01.927	2026.06.25 22:45:00   deal performed [#72 buy 0.01 XAUUSD at 4034.69]
+2026.12.02 23:27:01.927	2026.06.25 22:45:00   order performed buy 0.01 at 4034.69 [#72 buy 0.01 XAUUSD at 4034.69]
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4034.69]
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4034.69 (deal 72)
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 72 BUY 0.01 lots @ 4034.69. Exits apply next tick.
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   [TRTM][INFO ] computed SL 4019.69 is TIGHTER than the drawdown boundary 3536.81 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $497.98 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:01.929	2026.06.25 22:45:00   position modified [#72 buy 0.01 XAUUSD 4034.69 sl: 4019.69 tp: 4064.69]
+2026.12.02 23:27:01.932	2026.06.25 22:45:00   CTrade::OrderSend: modify position #72 XAUUSD (sl: 4019.69, tp: 4064.69) [done]
+2026.12.02 23:27:01.932	2026.06.25 22:45:00   [TRTM][INFO ] Exits applied to ticket 72: TP 4064.69 SL 4019.69
+2026.12.02 23:27:01.932	2026.06.25 22:45:00   [TRTM][WARN ] Entry click while a sequence is live - refused
+2026.12.02 23:27:03.327	2026.06.25 23:00:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4026.60 vs trigger 4029.69 (worst entry 4034.69 - 500 pts)
+2026.12.02 23:27:03.327	2026.06.25 23:00:00   market buy 0.02 XAUUSD (4026.73 / 4027.00 / 4026.75)
+2026.12.02 23:27:03.327	2026.06.25 23:00:00   deal #73 buy 0.02 XAUUSD at 4027.00 done (based on order #73)
+2026.12.02 23:27:03.327	2026.06.25 23:00:00   deal performed [#73 buy 0.02 XAUUSD at 4027.00]
+2026.12.02 23:27:03.327	2026.06.25 23:00:00   order performed buy 0.02 at 4027.00 [#73 buy 0.02 XAUUSD at 4027.00]
+2026.12.02 23:27:03.329	2026.06.25 23:00:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4027.00]
+2026.12.02 23:27:03.329	2026.06.25 23:00:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4027.00 (deal 73)
+2026.12.02 23:27:03.329	2026.06.25 23:00:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3863.67 - cap $497.98, realised $-0.00, remaining $497.98, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:27:03.329	2026.06.25 23:00:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 73 0.02 lots @ 4027.00
+2026.12.02 23:27:03.329	2026.06.25 23:00:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +59.99 | at SL -29.62
+2026.12.02 23:27:04.685	2026.06.25 23:15:00   position modified [#72 buy 0.01 XAUUSD 4034.69 sl: 4019.69 tp: 4049.56]
+2026.12.02 23:27:04.687	2026.06.25 23:15:00   CTrade::OrderSend: modify position #72 XAUUSD (sl: 4019.69, tp: 4049.56) [done]
+2026.12.02 23:27:04.687	2026.06.25 23:15:00   [TRTM][INFO ] Exits applied to ticket 72: TP 4049.56 SL 4019.69
+2026.12.02 23:27:04.687	2026.06.25 23:15:00   position modified [#73 buy 0.02 XAUUSD 4027.00 sl: 4019.69 tp: 4049.56]
+2026.12.02 23:27:04.689	2026.06.25 23:15:00   CTrade::OrderSend: modify position #73 XAUUSD (sl: 4019.69, tp: 4049.56) [done]
+2026.12.02 23:27:04.689	2026.06.25 23:15:00   [TRTM][INFO ] Exits applied to ticket 73: TP 4049.56 SL 4019.69
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   stop loss triggered #72 buy 0.01 XAUUSD 4034.69 sl: 4019.69 tp: 4049.56 [#74 sell 0.01 XAUUSD at 4019.69]
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   deal #74 sell 0.01 XAUUSD at 4019.69 done (based on order #74)
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   deal performed [#74 sell 0.01 XAUUSD at 4019.69]
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   order performed sell 0.01 at 4019.69 [#74 sell 0.01 XAUUSD at 4019.69]
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   stop loss triggered #73 buy 0.02 XAUUSD 4027.00 sl: 4019.69 tp: 4049.56 [#75 sell 0.02 XAUUSD at 4019.69]
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   deal #75 sell 0.02 XAUUSD at 4019.69 done (based on order #75)
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   deal performed [#75 sell 0.02 XAUUSD at 4019.69]
+2026.12.02 23:27:22.584	2026.06.26 02:59:58   order performed sell 0.02 at 4019.69 [#75 sell 0.02 XAUUSD at 4019.69]
+2026.12.02 23:27:22.880	2026.06.26 03:00:00   [TRTM][INFO ] Liveness: L2 ticket 73 SL hit @ 4019.69 - removed from sequence
+2026.12.02 23:27:22.880	2026.06.26 03:00:00   [TRTM][INFO ] Liveness: L1 ticket 72 SL hit @ 4019.69 - removed from sequence
+2026.12.02 23:27:22.880	2026.06.26 03:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:27:24.516	2026.06.26 03:22:31   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:27:25.373	2026.06.26 03:31:54   market buy 0.01 XAUUSD (4015.39 / 4015.63 / 4015.41)
+2026.12.02 23:27:25.373	2026.06.26 03:31:54   deal #76 buy 0.01 XAUUSD at 4015.63 done (based on order #76)
+2026.12.02 23:27:25.373	2026.06.26 03:31:54   deal performed [#76 buy 0.01 XAUUSD at 4015.63]
+2026.12.02 23:27:25.373	2026.06.26 03:31:54   order performed buy 0.01 at 4015.63 [#76 buy 0.01 XAUUSD at 4015.63]
+2026.12.02 23:27:25.374	2026.06.26 03:31:54   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4015.63]
+2026.12.02 23:27:25.374	2026.06.26 03:31:54   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4015.63 (deal 76)
+2026.12.02 23:27:25.374	2026.06.26 03:31:54   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:27:25.374	2026.06.26 03:31:54   [TRTM][INFO ] EA L1 REGISTERED: ticket 76 BUY 0.01 lots @ 4015.63. Exits apply next tick.
+2026.12.02 23:27:26.577	2026.06.26 03:45:00   [TRTM][INFO ] computed SL 4000.63 is TIGHTER than the drawdown boundary 3519.33 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $496.40 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:26.577	2026.06.26 03:45:00   position modified [#76 buy 0.01 XAUUSD 4015.63 sl: 4000.63 tp: 4045.63]
+2026.12.02 23:27:26.579	2026.06.26 03:45:00   CTrade::OrderSend: modify position #76 XAUUSD (sl: 4000.63, tp: 4045.63) [done]
+2026.12.02 23:27:26.579	2026.06.26 03:45:00   [TRTM][INFO ] Exits applied to ticket 76: TP 4045.63 SL 4000.63
+2026.12.02 23:27:27.874	2026.06.26 04:00:00   [TRTM][INFO ] BE TRIGGERED @ 4020.52: SL -> 4017.63 (avg 4015.63 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:27:27.874	2026.06.26 04:00:00   [TRTM][INFO ] BE floor SL 4017.63 is TIGHTER than the drawdown boundary 3519.33 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +2.00 USD against the $496.40 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:27.874	2026.06.26 04:00:00   position modified [#76 buy 0.01 XAUUSD 4015.63 sl: 4017.63 tp: 4045.63]
+2026.12.02 23:27:27.876	2026.06.26 04:00:00   CTrade::OrderSend: modify position #76 XAUUSD (sl: 4017.63, tp: 4045.63) [done]
+2026.12.02 23:27:27.876	2026.06.26 04:00:00   [TRTM][INFO ] Exits applied to ticket 76: TP 4045.63 SL 4017.63
+2026.12.02 23:27:29.014	2026.06.26 04:14:58   stop loss triggered #76 buy 0.01 XAUUSD 4015.63 sl: 4017.63 tp: 4045.63 [#77 sell 0.01 XAUUSD at 4017.63]
+2026.12.02 23:27:29.015	2026.06.26 04:14:58   deal #77 sell 0.01 XAUUSD at 4017.63 done (based on order #77)
+2026.12.02 23:27:29.015	2026.06.26 04:14:58   deal performed [#77 sell 0.01 XAUUSD at 4017.63]
+2026.12.02 23:27:29.015	2026.06.26 04:14:58   order performed sell 0.01 at 4017.63 [#77 sell 0.01 XAUUSD at 4017.63]
+2026.12.02 23:27:29.302	2026.06.26 04:15:00   [TRTM][INFO ] Liveness: L1 ticket 76 SL hit @ 4017.63 - removed from sequence
+2026.12.02 23:27:29.302	2026.06.26 04:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:27:31.281	2026.06.26 04:45:00   [TRTM][INFO ] [TESTER] Panel click via poll: TRTM_B_BUY (event channel inactive)
+2026.12.02 23:27:31.281	2026.06.26 04:45:00   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:27:31.282	2026.06.26 04:45:00   market buy 0.01 XAUUSD (4020.55 / 4020.82 / 4020.57)
+2026.12.02 23:27:31.282	2026.06.26 04:45:00   deal #78 buy 0.01 XAUUSD at 4020.82 done (based on order #78)
+2026.12.02 23:27:31.282	2026.06.26 04:45:00   deal performed [#78 buy 0.01 XAUUSD at 4020.82]
+2026.12.02 23:27:31.282	2026.06.26 04:45:00   order performed buy 0.01 at 4020.82 [#78 buy 0.01 XAUUSD at 4020.82]
+2026.12.02 23:27:31.284	2026.06.26 04:45:00   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4020.82]
+2026.12.02 23:27:31.284	2026.06.26 04:45:00   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4020.82 (deal 78)
+2026.12.02 23:27:31.284	2026.06.26 04:45:00   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:27:31.284	2026.06.26 04:45:00   [TRTM][INFO ] EA L1 REGISTERED: ticket 78 BUY 0.01 lots @ 4020.82. Exits apply next tick.
+2026.12.02 23:27:32.496	2026.06.26 05:00:00   [TRTM][INFO ] computed SL 4005.82 is TIGHTER than the drawdown boundary 3524.42 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $496.50 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:32.496	2026.06.26 05:00:00   position modified [#78 buy 0.01 XAUUSD 4020.82 sl: 4005.82 tp: 4050.82]
+2026.12.02 23:27:32.498	2026.06.26 05:00:00   CTrade::OrderSend: modify position #78 XAUUSD (sl: 4005.82, tp: 4050.82) [done]
+2026.12.02 23:27:32.498	2026.06.26 05:00:00   [TRTM][INFO ] Exits applied to ticket 78: TP 4050.82 SL 4005.82
+2026.12.02 23:27:33.868	2026.06.26 05:15:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4015.11 vs trigger 4015.82 (worst entry 4020.82 - 500 pts)
+2026.12.02 23:27:33.868	2026.06.26 05:15:00   market buy 0.02 XAUUSD (4015.08 / 4015.35 / 4015.10)
+2026.12.02 23:27:33.868	2026.06.26 05:15:00   deal #79 buy 0.02 XAUUSD at 4015.35 done (based on order #79)
+2026.12.02 23:27:33.868	2026.06.26 05:15:00   deal performed [#79 buy 0.02 XAUUSD at 4015.35]
+2026.12.02 23:27:33.868	2026.06.26 05:15:00   order performed buy 0.02 at 4015.35 [#79 buy 0.02 XAUUSD at 4015.35]
+2026.12.02 23:27:33.870	2026.06.26 05:15:00   CTrade::OrderSend: market buy 0.02 XAUUSD [done at 4015.35]
+2026.12.02 23:27:33.870	2026.06.26 05:15:00   [TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 4015.35 (deal 79)
+2026.12.02 23:27:33.870	2026.06.26 05:15:00   [TRTM][INFO ] DD boundary re-derived after L2 opened: 3851.77 - cap $496.50, realised $-0.00, remaining $496.50, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:27:33.870	2026.06.26 05:15:00   [TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 79 0.02 lots @ 4015.35
+2026.12.02 23:27:33.870	2026.06.26 05:15:00   [TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +59.99 | at SL -34.06
+2026.12.02 23:27:34.749	2026.06.26 05:29:58   stop loss triggered #78 buy 0.01 XAUUSD 4020.82 sl: 4005.82 tp: 4050.82 [#80 sell 0.01 XAUUSD at 4005.82]
+2026.12.02 23:27:34.749	2026.06.26 05:29:58   deal #80 sell 0.01 XAUUSD at 4005.82 done (based on order #80)
+2026.12.02 23:27:34.749	2026.06.26 05:29:58   deal performed [#80 sell 0.01 XAUUSD at 4005.82]
+2026.12.02 23:27:34.749	2026.06.26 05:29:58   order performed sell 0.01 at 4005.82 [#80 sell 0.01 XAUUSD at 4005.82]
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   [TRTM][INFO ] Liveness: L1 ticket 78 SL hit @ 4005.82 - removed from sequence
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   [TRTM][INFO ] DD boundary re-derived after a level closed: 3775.08 - cap $495.75, realised $15.00, remaining $480.75, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   [TRTM][INFO ] Structure: 1 level(s), 0.02 lots | projected at TP +60.00 | at SL -30.00
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   [TRTM][INFO ] computed SL 4000.35 is TIGHTER than the drawdown boundary 3775.08 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -30.00 USD against the $495.75 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   [TRTM][INFO ] SL re-anchored: L1 -> L2 (widened to 4000.35 per locked rule - boundaries move with the structure)
+2026.12.02 23:27:35.062	2026.06.26 05:30:00   position modified [#79 buy 0.02 XAUUSD 4015.35 sl: 4000.35 tp: 4045.35]
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   CTrade::OrderSend: modify position #79 XAUUSD (sl: 4000.35, tp: 4045.35) [done]
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   [TRTM][INFO ] Exits applied to ticket 79: TP 4045.35 SL 4000.35
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 4007.35 vs trigger 4010.35 (worst entry 4015.35 - 500 pts)
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   market buy 0.03 XAUUSD (4007.33 / 4007.60 / 4007.35)
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   deal #81 buy 0.03 XAUUSD at 4007.60 done (based on order #81)
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   deal performed [#81 buy 0.03 XAUUSD at 4007.60]
+2026.12.02 23:27:35.064	2026.06.26 05:30:00   order performed buy 0.03 at 4007.60 [#81 buy 0.03 XAUUSD at 4007.60]
+2026.12.02 23:27:35.066	2026.06.26 05:30:00   CTrade::OrderSend: market buy 0.03 XAUUSD [done at 4007.60]
+2026.12.02 23:27:35.066	2026.06.26 05:30:00   [TRTM][INFO ] Recovery L3 OPENED: 0.03 lots BUY @ 4007.60 (deal 81)
+2026.12.02 23:27:35.066	2026.06.26 05:30:00   [TRTM][INFO ] DD boundary re-derived after L3 opened: 3914.65 - cap $495.75, realised $15.00, remaining $480.75, 2 level(s) afforded (E9-R1 D4).
+2026.12.02 23:27:35.067	2026.06.26 05:30:00   [TRTM][INFO ] Recovery fast path: L3 REGISTERED ticket 81 0.03 lots @ 4007.60
+2026.12.02 23:27:35.067	2026.06.26 05:30:00   [TRTM][INFO ] Structure: 2 level(s), 0.05 lots | projected at TP +100.00 | at SL -51.75
+2026.12.02 23:27:36.007	2026.06.26 05:44:58   stop loss triggered #79 buy 0.02 XAUUSD 4015.35 sl: 4000.35 tp: 4045.35 [#82 sell 0.02 XAUUSD at 4000.35]
+2026.12.02 23:27:36.007	2026.06.26 05:44:58   deal #82 sell 0.02 XAUUSD at 4000.35 done (based on order #82)
+2026.12.02 23:27:36.007	2026.06.26 05:44:58   deal performed [#82 sell 0.02 XAUUSD at 4000.35]
+2026.12.02 23:27:36.007	2026.06.26 05:44:58   order performed sell 0.02 at 4000.35 [#82 sell 0.02 XAUUSD at 4000.35]
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] Liveness: L2 ticket 79 SL hit @ 4000.35 - removed from sequence
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] DD boundary re-derived after a level closed: 3857.95 - cap $494.25, realised $45.00, remaining $449.25, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] Structure: 1 level(s), 0.03 lots | projected at TP +90.00 | at SL -45.00
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] computed SL 3992.60 is TIGHTER than the drawdown boundary 3857.95 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -45.00 USD against the $494.25 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] SL re-anchored: L2 -> L3 (widened to 3992.60 per locked rule - boundaries move with the structure)
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   [TRTM][INFO ] Closing sequence at market: computed SL 3992.60 already exceeded by market (3992.25) - SL is a maximum acceptable loss
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   market sell 0.03 XAUUSD, close #81 (3992.25 / 3992.52 / 3992.27)
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   deal #83 sell 0.03 XAUUSD at 3992.25 done (based on order #83)
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   deal performed [#83 sell 0.03 XAUUSD at 3992.25]
+2026.12.02 23:27:36.314	2026.06.26 05:45:00   order performed sell 0.03 at 3992.25 [#83 sell 0.03 XAUUSD at 3992.25]
+2026.12.02 23:27:36.316	2026.06.26 05:45:00   CTrade::OrderSend: market sell 0.03 position #81 XAUUSD [done at 3992.25]
+2026.12.02 23:27:36.316	2026.06.26 05:45:00   [TRTM][INFO ] Closed L3 ticket 81 @ 3992.25
+2026.12.02 23:27:37.466	2026.06.26 06:00:00   [TRTM][INFO ] Liveness: L3 ticket 81 closed by EA (market close) - removed from sequence
+2026.12.02 23:27:37.466	2026.06.26 06:00:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:27:40.159	2026.06.26 06:42:28   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:27:40.866	2026.06.26 06:48:41   market buy 0.01 XAUUSD (4000.24 / 4000.51 / 4000.26)
+2026.12.02 23:27:40.866	2026.06.26 06:48:41   deal #84 buy 0.01 XAUUSD at 4000.51 done (based on order #84)
+2026.12.02 23:27:40.866	2026.06.26 06:48:41   deal performed [#84 buy 0.01 XAUUSD at 4000.51]
+2026.12.02 23:27:40.866	2026.06.26 06:48:41   order performed buy 0.01 at 4000.51 [#84 buy 0.01 XAUUSD at 4000.51]
+2026.12.02 23:27:40.868	2026.06.26 06:48:41   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4000.51]
+2026.12.02 23:27:40.868	2026.06.26 06:48:41   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4000.51 (deal 84)
+2026.12.02 23:27:40.868	2026.06.26 06:48:41   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:27:40.868	2026.06.26 06:48:41   [TRTM][INFO ] EA L1 REGISTERED: ticket 84 BUY 0.01 lots @ 4000.51. Exits apply next tick.
+2026.12.02 23:27:41.941	2026.06.26 07:00:00   [TRTM][INFO ] computed SL 3985.51 is TIGHTER than the drawdown boundary 3508.67 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -15.00 USD against the $491.94 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:41.941	2026.06.26 07:00:00   position modified [#84 buy 0.01 XAUUSD 4000.51 sl: 3985.51 tp: 4030.51]
+2026.12.02 23:27:41.943	2026.06.26 07:00:00   CTrade::OrderSend: modify position #84 XAUUSD (sl: 3985.51, tp: 4030.51) [done]
+2026.12.02 23:27:41.943	2026.06.26 07:00:00   [TRTM][INFO ] Exits applied to ticket 84: TP 4030.51 SL 3985.51
+2026.12.02 23:27:43.372	2026.06.26 07:15:00   [TRTM][INFO ] BE TRIGGERED @ 4008.46: SL -> 4002.51 (avg 4000.51 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:27:43.372	2026.06.26 07:15:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4008.46: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:27:43.372	2026.06.26 07:15:00   [TRTM][INFO ] trail ratchet SL 4004.46 is TIGHTER than the drawdown boundary 3508.67 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +3.95 USD against the $491.94 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:43.372	2026.06.26 07:15:00   position modified [#84 buy 0.01 XAUUSD 4000.51 sl: 4004.46]
+2026.12.02 23:27:43.374	2026.06.26 07:15:00   CTrade::OrderSend: modify position #84 XAUUSD (sl: 4004.46, tp: 0.00) [done]
+2026.12.02 23:27:43.374	2026.06.26 07:15:00   [TRTM][INFO ] Exits applied to ticket 84: TP none SL 4004.46
+2026.12.02 23:27:45.856	2026.06.26 07:44:58   stop loss triggered #84 buy 0.01 XAUUSD 4000.51 sl: 4004.46 [#85 sell 0.01 XAUUSD at 4004.46]
+2026.12.02 23:27:45.856	2026.06.26 07:44:58   deal #85 sell 0.01 XAUUSD at 4004.46 done (based on order #85)
+2026.12.02 23:27:45.856	2026.06.26 07:44:58   deal performed [#85 sell 0.01 XAUUSD at 4004.46]
+2026.12.02 23:27:45.856	2026.06.26 07:44:58   order performed sell 0.01 at 4004.46 [#85 sell 0.01 XAUUSD at 4004.46]
+2026.12.02 23:27:46.150	2026.06.26 07:45:00   [TRTM][INFO ] Liveness: L1 ticket 84 SL hit @ 4004.46 - removed from sequence
+2026.12.02 23:27:46.150	2026.06.26 07:45:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.02 23:27:52.597	2026.06.26 09:08:55   [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:27:53.276	2026.06.26 09:15:25   market buy 0.01 XAUUSD (4009.49 / 4009.76 / 4009.51)
+2026.12.02 23:27:53.276	2026.06.26 09:15:25   deal #86 buy 0.01 XAUUSD at 4009.76 done (based on order #86)
+2026.12.02 23:27:53.276	2026.06.26 09:15:25   deal performed [#86 buy 0.01 XAUUSD at 4009.76]
+2026.12.02 23:27:53.276	2026.06.26 09:15:25   order performed buy 0.01 at 4009.76 [#86 buy 0.01 XAUUSD at 4009.76]
+2026.12.02 23:27:53.278	2026.06.26 09:15:25   CTrade::OrderSend: market buy 0.01 XAUUSD [done at 4009.76]
+2026.12.02 23:27:53.278	2026.06.26 09:15:25   [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 4009.76 (deal 86)
+2026.12.02 23:27:53.278	2026.06.26 09:15:25   [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +30.00 | at SL -15.00
+2026.12.02 23:27:53.278	2026.06.26 09:15:25   [TRTM][INFO ] EA L1 REGISTERED: ticket 86 BUY 0.01 lots @ 4009.76. Exits apply next tick.
+2026.12.02 23:27:54.439	2026.06.26 09:30:00   [TRTM][INFO ] BE TRIGGERED @ 4024.22: SL -> 4011.76 (avg 4009.76 + 200 pts offset + 0 pts cost cover, profit side)
+2026.12.02 23:27:54.439	2026.06.26 09:30:00   [TRTM][INFO ] TRAILING ACTIVATED @ 4024.22: TP removed, recovery gated, SL trails 400 pts behind (tick mode)
+2026.12.02 23:27:54.439	2026.06.26 09:30:00   [TRTM][INFO ] trail ratchet SL 4020.22 is TIGHTER than the drawdown boundary 3517.72 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +10.46 USD against the $492.14 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:54.439	2026.06.26 09:30:00   position modified [#86 buy 0.01 XAUUSD 4009.76 sl: 4020.22]
+2026.12.02 23:27:54.441	2026.06.26 09:30:00   CTrade::OrderSend: modify position #86 XAUUSD (sl: 4020.22, tp: 0.00) [done]
+2026.12.02 23:27:54.441	2026.06.26 09:30:00   [TRTM][INFO ] Exits applied to ticket 86: TP none SL 4020.22
+2026.12.02 23:27:55.376	2026.06.26 09:45:00   [TRTM][INFO ] trail ratchet SL 4021.23 is TIGHTER than the drawdown boundary 3517.72 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +11.47 USD against the $492.14 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:55.376	2026.06.26 09:45:00   position modified [#86 buy 0.01 XAUUSD 4009.76 sl: 4021.23]
+2026.12.02 23:27:55.378	2026.06.26 09:45:00   CTrade::OrderSend: modify position #86 XAUUSD (sl: 4021.23, tp: 0.00) [done]
+2026.12.02 23:27:55.378	2026.06.26 09:45:00   [TRTM][INFO ] Exits applied to ticket 86: TP none SL 4021.23
+2026.12.02 23:27:56.652	2026.06.26 10:00:00   [TRTM][INFO ] trail ratchet SL 4028.09 is TIGHTER than the drawdown boundary 3517.72 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +18.33 USD against the $492.14 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:27:56.652	2026.06.26 10:00:00   position modified [#86 buy 0.01 XAUUSD 4009.76 sl: 4028.09]
+2026.12.02 23:27:56.653	2026.06.26 10:00:00   CTrade::OrderSend: modify position #86 XAUUSD (sl: 4028.09, tp: 0.00) [done]
+2026.12.02 23:27:56.653	2026.06.26 10:00:00   [TRTM][INFO ] Exits applied to ticket 86: TP none SL 4028.09
+2026.12.02 23:27:57.754	2026.06.26 10:14:58   stop loss triggered #86 buy 0.01 XAUUSD 4009.76 sl: 4028.09 [#87 sell 0.01 XAUUSD at 4028.09]
+2026.12.02 23:27:57.754	2026.06.26 10:14:58   deal #87 sell 0.01 XAUUSD at 4028.09 done (based on order #87)
+2026.12.02 23:27:57.754	2026.06.26 10:14:58   deal performed [#87 sell 0.01 XAUUSD at 4028.09]
+2026.12.02 23:27:57.754	2026.06.26 10:14:58   order performed sell 0.01 at 4028.09 [#87 sell 0.01 XAUUSD at 4028.09]
+2026.12.02 23:27:58.045	2026.06.26 10:15:00   [TRTM][INFO ] Liveness: L1 ticket 86 SL hit @ 4028.09 - removed from sequence
+2026.12.02 23:27:58.045	2026.06.26 10:15:00   [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved

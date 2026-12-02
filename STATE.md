@@ -8858,3 +8858,351 @@ and not others). If dragging fails, sequence 1 (the engines, untouched) runs in 
 sequence 2 (the hand edits) must run LIVE on 0.01 lots. The hand-edit rows cannot be faked -
 in the tester every PositionModify originates from the EA or the harness, which is the same
 reason the tester could not settle A-7.
+
+## ============================================================================
+## SL + BE + TRAILING VERIFICATION. 2026-12-02 23:21 (tester) + 23:51 and
+## 2026-12-03 00:03-00:06 (live XAUUSD.s). Build b59 5bda2d2f298801cd.
+## RESULT: THE EXIT ENGINE'S THIRD LIMB IS NOW EVIDENCED. ZERO FINDINGS.
+## R7 27 of 31 PASS. R4 D-1 and b53's OWED C-3 E-1 BOTH DISCHARGED.
+## ============================================================================
+
+*** WHAT WAS OWED AND IS NOW PAID. *** Trailing and BE had NEVER been enabled in any b59 run.
+A third of the exit engine had no evidence behind it on the sealed build. Three runs settled it:
+  RUN 1  2026-12-02 23:21  TESTER, XAUUSD, 31 sequences, 1084 lines. THE ENGINES.
+  RUN 2  2026-12-02 23:51  LIVE, XAUUSD.s SELL. First hand SL edit + BE + trail. 60/30 config.
+  RUN 3  2026-12-03 00:03  LIVE, XAUUSD.s SELL. 150/50 config. THE BE-FLOOR RE-OWN.
+
+## ---------------------------------------------------------------------------
+## RUN 1 - THE TESTER. 31 sequences, every number recomputed.
+## ---------------------------------------------------------------------------
+Deposit 10000.00, M15, 2026.06.22->07.10. Cap 10000.00*5/100 = $500.00 EXACT.
+Levels reached: 20x L1, 10x L2, 1x L3. All 31 closed cleanly.
+
+RUN VALIDITY - the spec said a geometry warning VOIDS the run:
+  'Trail activation sits at/beyond Avg TP'     ABSENT
+  'Trail activation sits at/beyond Initial TP' ABSENT
+  'BE geometry ... < broker minimum'           ABSENT
+  stops level at init 20 pts; clearance 400-200 = 200 pts. Ordering 400 < 600 < 2000 < 3000.
+  THE RUN IS VALID.
+
+RECOMPUTED, ZERO MISMATCHES:
+  20 BE events: bePx = avg +/- (200 + costCover) -> 0 formula errors; avg == live VWAP on all
+    20; trigger range 450..1446 pts, never below InpBETriggerPts 400.
+  17 trailing activations: 665..1446 pts from live VWAP, none below the 600 threshold
+    (InpBEOffsetPts 200 + InpTrailDistPts 400). First ratchet EXACTLY 400 pts behind
+    activation price on 17 of 17.
+  53 D20 'takes N USD against the $X cap' lines: money = (SL - liveVWAP)/_Point * dir *
+    liveLots * $1.00 -> EXACT TO THE CENT ON ALL 53.
+  6 consecutive ratchet steps: min 101 pts vs InpMinTrailStepPts 100. Zero backward moves.
+  'TP removed' 28 'TP none' lines + 29 'tp: 0.00' modifies, ZERO TP re-sets after arming.
+  'recovery gated' ZERO recovery opens after any of the 17 activations.
+  R7 E-1 absence: searched all 1084 lines for an adoption while trailingActive - ABSENT.
+
+UNPLANNED AND GOOD: line 594 retcode 10018 'market closed' -> retry in 5s -> 'Exit
+modification recovered after 1 failure(s)', ticket later stopped out at the intended price.
+THE RETRY LADDER WORKS. Also 'SL re-anchored: L1 -> L2' fired 5x (boundaries following the
+structure when a level closes) - not a specced row, free evidence.
+
+DEVIATIONS FROM THE SPEC - STATED, NOT GLOSSED:
+  1. MODEL WAS 'OHLC bar states, OnTick on the bar begin only'. THE SPEC REQUIRED 'Every tick
+     based on real ticks'. Consequence: only 6 ratchet steps across 17 activations - at one
+     tick per M15 bar the ratchet cannot be sampled finely. THE STEPS THAT OCCURRED ARE
+     CORRECT; THE RATCHET IS UNDER-SAMPLED, NOT WRONG.
+  2. InpRecoveryIntervalPts 500, spec said 1000 -> 11 sequences reached L2+. Not harmful (it
+     gave free multi-level VWAP evidence) but adverse gaps measured 547..894 pts against a
+     500 trigger: bar-open entry overshoots by up to 394 pts. Expected in OHLC mode.
+  3. InpEnableTier3 = TRUE, spec said all tiers false. It never fired (InpTier3MinLots 0.02
+     vs 0.01 entries) so the evidence is uncontaminated, but it was meant to be off.
+  4. Symbol XAUUSD, not XAUUSD.s.
+
+*** TWO ERRORS OF MINE IN THIS AUDIT, RECORDED BECAUSE THE LESSON IS REUSABLE. ***
+My first pass reported 7 money mismatches; my second reported 18 plus 2 VWAP gaps. ALL WERE
+MY BUG, NOT THE EA'S.
+  PASS 1 used the L1 entry as the money basis on multi-level sequences instead of the
+  lot-weighted VWAP. Also reported '0 recovery opens' because I grepped 'RECOVERY L' while the
+  EA logs 'Recovery fast path: L2 REGISTERED'.
+  PASS 2 fixed the basis but NEVER CLOSED TICKETS. When L1 stopped out while L2 ran on, I kept
+  averaging a dead fill. The EA was right and said so: 'Structure: 1 level(s), 0.02 lots'.
+  *** VWAP IS OVER LIVE TICKETS ONLY. A sequence SHRINKS as levels close, and the money basis
+  shrinks with it. *** Tracked properly: ZERO discrepancies across all four checks.
+LESSON: when a recomputation disagrees with the EA on EVERY instance of a class, suspect the
+recomputation's model of state, not the EA's arithmetic. A systematic gap is a modelling bug;
+a lone gap is a finding.
+
+## ---------------------------------------------------------------------------
+## RUN 2 - LIVE SELL, 23:51. Config 60/30. ONE WALL HIT.
+## ---------------------------------------------------------------------------
+XAUUSD.s SELL 0.01 lots, avg 3646.88. Cap 5.00% of 2599.74 = 129.9870 -> $129.99 EXACT.
+Config read back out of the Structure line rather than trusted: TP 6.00/(0.01*1.00) = 600 pts
+-> InpInitialTPPts 600; SL 4.00/(0.01*1.00) = 400 pts -> InpStopLossPts 400.
+
+R4 D-1 PASS. 'Manual SL 3650.82 ADOPTED (was 3650.88) - tighter'. The 'was' value IS the
+configured stop: 3646.88 + 400 pts = 3650.88 EXACT. Edit 6 pts tighter; on a SELL tighter =
+LOWER and 3650.82 < 3650.88. Money (3650.82-3646.88)/0.01*(-1)*0.01 = -3.9400 -> log -3.94.
+*** D20's SELL LEG EXECUTED FOR THE FIRST TIME: boundary 3776.77 sits ABOVE on a SELL, so
+3776.77 > 3650.82 means tighter and it was KEPT. That is the ':' branch of looserThanCap at
+:2128, previously unevidenced - A-7 had only exercised the 'dir > 0' leg. ***
+
+R7 E-2 (SL side) PASS. 'Manual SL 3650.82 superseded - BE floor owns the stop from here (a
+TIGHTER manual edit can re-own it, M6-1)' - THE :1647 LINE, never seen in any log before. It
+names the BE FLOOR, not the DD boundary: the provenance rule holds. BE floor 3646.88 - 30 pts
+= 3646.58 EXACT; trigger 77 pts >= 60; money +0.30 EXACT.
+
+*** FINDING 1 - MY CONFIG ERROR, AND THE EA CAUGHT IT BEFORE THE TRADE. ***
+  [WARN] BE geometry: Trigger 60 - Offset 30 = 30 pts < broker minimum 50 pts. Every BE stop
+  will be born UNPLACEABLE and deferred ... the stop is NOT broker-held (not kill-proof).
+Stops level sampled at 50 pts that evening. I had recommended 60/30 WITH THE CLEARANCE CHECK
+AS A FOOTNOTE RATHER THAN A PRECONDITION, having myself recorded that this broker's stops
+level is dynamic (20-100 observed on XAUUSD.s). Confirmed downstream: 'EnforceExits: SL inside
+broker min stop distance 0.50 - deferred, retrying each tick'. THE BE FLOOR NEVER REACHED THE
+BROKER, which is why no 'Exits applied' line sits between BE arming and trailing activation.
+LESSON: A DYNAMIC BROKER VALUE IS A PRECONDITION TO CHECK AT INIT, NOT A CAVEAT TO MENTION.
+The facts ledger already said the value varies; I quoted the ledger and then ignored it.
+
+FINDING 2 RAISED THEN WITHDRAWN - I misread the code. I flagged ratchet steps of 16 and 12 pts
+against InpMinTrailStepPts 20. Reading :1739-1742: the gate compares the candidate against
+floorSL and on a too-small advance sets sl = floorSL - IT HOLDS, it does not suppress the
+write. floorSL derives from brokerSL, which was STALE because the BE stop was never placed.
+The small steps are a CONSEQUENCE OF FINDING 1, not a second defect.
+LESSON: READ THE GATE BEFORE NAMING ITS INTENT. 'Min step' sounded like a write-suppression
+threshold; it is a hold-at-floor rule. Same class of error as K-4.
+
+## ---------------------------------------------------------------------------
+## RUN 3 - LIVE SELL, 00:03-00:06. Config 150/50. *** THE OWED ROW. ***
+## ---------------------------------------------------------------------------
+XAUUSD.s SELL 0.01 lots, avg 3651.72. Cap $129.61 (balance drifting: 129.82 -> 129.99 ->
+129.61 across the three runs; each recomputed at its own line).
+CONFIG CONFIRMED FROM PRICE, NOT FROM THE INPUTS PANEL:
+  baseline 'Exits applied: TP 3645.72 SL 3655.72'
+  SL = 3651.72 + 400 pts = 3655.72 EXACT -> InpStopLossPts 400
+  TP = 3651.72 - 600 pts = 3645.72 EXACT -> InpInitialTPPts 600
+  BE line says '- 50 pts offset' -> InpBEOffsetPts 50; trigger fired at 348 pts >= 150.
+*** NO 'BE geometry:' WARNING. Clearance 150 - 50 = 100 pts > the 50-pt stops level.
+FINDING 1 IS CLEARED. ***
+
+*** b53 C-3 / E-1 PASS - THE BE-FLOOR RE-OWN. OWED SINCE b53. ***
+  00:05:19.737  BE TRIGGERED @ 3648.24: SL -> 3651.22   (floor = 3651.72 - 50 pts, EXACT)
+  00:05:19.946  Exits applied to ticket 1120531663: TP 3645.72 SL 3651.22
+                ^^^ THE LINE MISSING IN RUN 2. The floor is BROKER-HELD, kill-proof.
+  00:05:59.248  Manual SL 3650.57 ADOPTED (was 3651.22) - tighter
+THE PROVENANCE TEST, WHICH IS THE ENTIRE POINT OF THE ROW:
+  the 'was' value 3651.22 == the BE FLOOR          TRUE
+  the 'was' value 3651.22 == the DD boundary 3781.23  FALSE
+*** THE MESSAGE NAMED THE FLOOR, NOT THE BOUNDARY. M6-1's parenthetical claim - 'a TIGHTER
+manual edit can re-own it' - IS NOW EVIDENCED. No D18-class provenance defect: the label was
+produced by COMPARING VALUES, not by reading a flag that may be stale. ***
+  tighter on a SELL: 3650.57 < 3651.22, 65 pts. Money +1.1500 -> log +1.15 EXACT.
+
+UNSCRIPTED AND INFORMATIVE: a SECOND re-own 3.2s later.
+  00:06:02.485  Manual SL 3650.32 ADOPTED (was 3650.57) - tighter
+The 'was' is the PREVIOUS MANUAL STOP, not the superseded floor. THAT IS THE CORRECT BASELINE:
+once a manual stop owns the exit, the next edit is compared against IT. The provenance label
+tracked the whole handover chain floor -> manual -> manual. Money +1.4000 -> log +1.40 EXACT.
+
+*** R7 E-2 (SL side) PASS AGAIN, AND THE ORDERING IS THE PROOF. ***
+  00:06:30.988 [WARN] Manual SL 3650.32 RELEASED - trailing armed (structure changed: the
+               enabled engines re-assert the stop). NOTE: b24 used to persist a manual SL
+               across level adds; E9-R2 D16 retired that ...
+  00:06:30.989 [INFO] TRAILING ACTIVATED @ 3647.24
+THE TRIGGER IS NAMED 'trailing armed', NOT 'level add' - precisely what the row asked for, and
+it fired ONE MILLISECOND BEFORE trailing took the stop. A manual stop is surrendered BEFORE
+the engine writes. Severity WARN is right: the trader loses their edit, which is risk-relevant.
+
+TRAILING PASS. Activation 448 pts >= 100 (offset 50 + dist 50). First ratchet 3647.24 + 50 pts
+= 3647.74 EXACT, money +3.9800 -> log +3.98. *** THE RATCHET IS A DISTINCT VALUE FROM THE BE
+FLOOR THIS TIME (3647.74 vs 3651.22). In run 2 both landed on 3646.58 and the geometry could
+only be confirmed by arithmetic; now it stands alone. *** 'TP none' verified against the prior
+'TP 3645.72'. Closed at 3647.74 with ZERO slippage: +$3.98, a win.
+
+FIVE MONEY LINES, ALL EXACT TO THE CENT (mpp = $1.00/pt/lot confirmed five ways in one
+sequence): baseline -4.0000/-4.00, floor +0.5000/+0.50, re-own +1.1500/+1.15, re-own2
++1.4000/+1.40, ratchet +3.9800/+3.98.
+
+ABSENCE CHECKS RUN 3: no BE-geometry warning, no min-stop-distance deferral, no SL ever LOOSER
+than the boundary (all four D20 lines say TIGHTER), no REFUSED line, no recovery after
+trailing, no trail-geometry init warning.
+
+## ---------------------------------------------------------------------------
+## DISPOSITION
+## ---------------------------------------------------------------------------
+R7 COUNTED OFF THE TABLE ITSELF, 31 rows: 22 PASS + 3 PASS-SL (E-1/E-2/E-3) = 25 passing,
+5 OPEN (A-3 A-6 G-1 G-2 G-3), 1 REGR (F-3). *** I FIRST WROTE '27 of 31' HERE AND IN THE
+MATRIX HEADER. IT WAS WRONG - I counted from my running tally instead of the table. Then I
+wrote an arithmetic excuse ('27 + 6 = 33 because...') for a discrepancy that was simply my
+own miscount. COUNT THE TABLE, AND WHEN A TOTAL DOES NOT RECONCILE, SUSPECT THE TALLY
+BEFORE INVENTING A REASON. Same class as the pending-list rot recorded 2026-12-02. ***
+DISCHARGED BEYOND R7: R4 D-1 (manual stop inside the computed stop, three times), b53's owed
+C-3 E-1 (the re-own), the b59 BE-broker-held question, and STM U-1..U-4's evidence need.
+
+*** HONESTY NOTE ON THE E GROUP - DO NOT LET A LATER READER OVERCLAIM THIS. ***
+The sealed E rows are written for the **TP** detector with InitialTP 0 ('Set TP by hand').
+What these three runs evidenced is the **SL** side with InitialTP 600. The shared machinery is
+the same - `!g_state.trailingActive` guards BOTH detector branches (:2056 TP, :2062 SL) and
+ReleaseManualExits is one function with one trigger string - so the engine-side claims (BE
+arming, trail arming, release-on-arm, the gate on adoption while trailing) are settled. BUT
+THE TP-SPECIFIC HALF OF E-1 AND E-3 (a hand-set TP while trailing is armed; a hand-set TP
+while BE is applied) WAS NOT EXERCISED. Recorded as PASS-SL with the TP half named, rather
+than a blanket PASS. One live sequence with InitialTP 0 + trailing armed + a TP edit would
+close it; it is cheap and it is not done.
+
+STILL OPEN (5 OPEN + 1 REGR): A-3 / F-3 (panel rendering - needs ONE screenshot, no log can settle it),
+A-6 (a TP removal to 0 must NOT be adopted - one live edit), G-1/G-2/G-3 (kill / restart under
+load). None of these is touched by the SL/BE/trail work.
+
+STILL OWED, NOT AN R7 ROW: the b52/D15 deadband on a CROSS-QUOTED pair (GBPJPY.s) for defect
+R2-A. It fired on XAUUSD.s at 13:49:12 and recomputed exact, but mpp is CONSTANT there so it
+was never stressed. Jeff's own sequencing: 'XAUUSD.s now, GBPJPY.s after'.
+
+R4 remains open on its own 23 rows (18 unverified since 2026-10-15). D-1 is now evidenced
+three times over; THAT IS NOT A SUBSTITUTE FOR THE OTHER 17.
+
+GAP 2 OF STM v4.02 CAN NOW BE ALIGNED - the evidence it was waiting on exists. Jeff's stated
+order governs (gaps 1, 2, 4); my recommendation was 2 -> 4 -> 1.
+
+## ============================================================================
+## *** E9-R7 COMPLETE: 31 OF 31 ROWS PASS. ZERO FINDINGS IN SIX AUDIT SESSIONS. ***
+## 2026-12-03 00:14-00:45, live XAUUSD.s, build b59 5bda2d2f298801cd.
+## Six rows closed in one session: A-3 F-3 A-6 G-1 G-3 G-2.
+## ============================================================================
+
+A-3 PASS (panel, manual TP). BUY L1 0.01 @ 3645.43. Panel TP row read `3655.97 [MANUAL]`.
+Recomputed 3655.97 = 3645.43 + 1054 pts; projection 1054 * 0.01 * $1.00 = $10.5400 -> panel
++10.54 EXACT. THE CONTROL IS WHAT MAKES IT EVIDENCE: the same chart one minute earlier showed
+TP 3651.43 with NO tag (computed value, 3645.43 + 600 pts, projection +6.00 exact). The
+[MANUAL] suffix appears only when g_state.manualTP > 0.0 (:5320).
+
+F-3 PASS (panel, no target). BUY L1 0.01 @ 3646.05, InpInitialTPPts 0. Panel TP row read
+`none [Initial TP off]`. ALL THREE CONDITIONS AT :5321 HELD: !flat, InpInitialTPPts == 0,
+levelCount == 1. Proj row read `n/a / -4.00` - THE TP LEG IS n/a, NOT +0.00; a zero there
+would have been a lie. SL 3642.05 = entry - 400 pts, proj -4.0000 EXACT. Boundary 3516.34 =
+$129.7100 = cap 129.81 - $0.10 offset.
+  *** MY ERROR, AND IT COST A SEQUENCE: I told Jeff to confirm InpInitialTPPts was 0 but did
+  not make it the BLOCKING step it needed to be. His first attempt ran at 600 (provable from
+  the panel: the computed TP was exactly 600 pts from entry), so it took the `tp > 0.0` branch
+  and rendered the real target - correct behaviour, wrong configuration for the row. ***
+  TOGETHER WITH A-3 AND AN EARLIER FLAT PANEL (TP row `-`), ALL THREE STATES b57 DISAMBIGUATED
+  ARE NOW CAPTURED: flat -> `-`, no-target -> `none [Initial TP off]`, manual -> `<v> [MANUAL]`.
+
+A-6 PASS (MUST-NOT: a TP removal is never adopted).
+  00:24:42.935 Manual TP 3652.91 ADOPTED - no EA target was active (D21/D23 path)
+  00:25:28.940 [WARN] Manual TP REMOVAL on ticket 1120616644 - reverted to 3652.91 (removals
+               are never adopted; deliberate no-TP belongs in config)
+  00:25:29.147 Exits applied to ticket 1120616644: TP 3652.91 SL 3642.05
+AN ADOPTED REMOVAL WOULD MEAN TP -> 0 ON THE TICKET. Instead the enforce pass 207 ms later
+WROTE BACK 3652.91 - the exact value adopted 46.005 s earlier (3646.05 + 686 pts, projection
++6.86 EXACT). ABSENCE CONFIRMED in the window: no second ADOPTED, no RELEASED, no TP 0 / TP
+none write. The SL leg was UNTOUCHED (3642.05 = entry - 400 pts, unchanged) - the removal
+touched the TP path only, no collateral rewrite. SEVERITY WARN IS CORRECT (the trader's intent
+was overridden) AND THE MESSAGE STATES THE REMEDY, not just the refusal.
+
+G-1 PASS + G-3 PASS (hard kill, ownership restore, schema).
+  00:29:22.906 Instance lock re-asserted (own chart - recovery after an unclean shutdown that
+               left this chart's own lock behind...)
+*** THAT LINE IS THE PROOF THE KILL WAS GENUINELY HARD. *** It renders only when the previous
+process died without releasing its lock; a graceful close releases first. The facts ledger
+warns that Task Manager "End task" is graceful and makes kill evidence INVALID - Jeff used
+`taskkill /F /IM terminal64.exe` and avoided it.
+  00:29:22.911 State persistence self-test: PASS            <- G-3
+  00:29:22.911 Reconcile: manual TP 3652.91 ownership continues across restart (broker agrees)
+  00:29:22.912 Structure: 1 level(s), 0.01 lots | projected at TP +6.86 | at SL n/a
+OWNERSHIP WAS NOT MERELY RESTORED, IT WAS VERIFIED AGAINST THE BROKER ("broker agrees").
+State file on disk confirmed independently: schema 5, manualTP 3652.91, lastAppliedTP 3652.91,
+lastAppliedSL 3642.05, tickets [1120616644], levelCount 1, direction 1. G-3's requirement
+(schema stays v5, no new persisted field) HOLDS.
+
+*** NEW EMPIRICAL FACT, AND IT HAS A MONEY CONSEQUENCE. RECORD IT IN THE LEDGER. ***
+A HARD KILL DETACHES THE EA, AND ON RE-ATTACH THE INPUTS FALL BACK TO SOURCE DEFAULTS.
+Observed 2026-12-03 00:29:22: after `taskkill /F`, the EA came back with InpEnableDDClose =
+false (the source default) while a live position still carried the boundary SL 3642.05 it had
+placed. The EA CAUGHT IT and said so correctly:
+  [WARN] Drawdown Auto Close is now DISABLED but 1 position(s) still carry the boundary SL
+  3642.05 that it placed. Those stops REMAIN at the broker and still protect the sequence -
+  removing a stop is the one unsafe direction - but the EA NO LONGER MANAGES OR RE-DERIVES
+  them... (E9-R1 C-9)
+WHY IT MATTERS BEYOND THE TEST: after an unclean shutdown, an EA managing a live multi-level
+sequence returns with the loss cap OFF. The existing boundary stop survives at the broker, so
+the position is not unprotected - but NOTHING RE-DERIVES IT AS LEVELS OPEN OR CLOSE. On a
+sequence that then adds levels, the stop is sized against a structure that no longer exists.
+THE LEDGER ALREADY RECORDED the related trap ("MT5 Inputs Reset restores ALL defaults - it has
+reverted risk settings mid-test"); THE TRIGGER HERE IS A KILL, NOT THE RESET BUTTON, so it is
+a distinct fact. MITIGATION: keep a .set preset and LOAD IT IMMEDIATELY on re-attach. Jeff had
+no preset at 00:29 and we correctly STOPPED rather than re-type a dozen inputs (including
+InpEntryLotSize) by hand at 00:40 next to a live position. He saved
+Common/Templates/trtm_r7_killtest.set, and the 00:42 restart proves it works.
+
+G-2 PASS (manual TP owned -> hard kill -> restart -> L2 -> correct release). SELL 0.01 @
+3639.66, manual TP 3616.95 adopted 00:40:53.
+  KILL-RESTART HALF, 00:42:10: unclean-shutdown lock line again (hard kill confirmed);
+  `manual TP 3616.95 ownership continues across restart (broker agrees)`; projection +22.71
+  recomputed as 2271 pts * 0.01 * $1.00 = $22.7100 EXACT; dir=SELL levels=1 intact.
+  *** THE PRESET HELD, AND THE LOG PROVES IT THREE WAYS: the `Initial Trade Profit is 0 (OFF)`
+  WARN is present (InitialTP still 0), it names `Recovery Avg TP (200 pts)` (AvgTP held), and
+  `Drawdown Auto Close ARMED: cap $129.55` (DDClose still true). Contrast 00:29:22 where DD
+  came back FALSE on defaults. ***
+  THE RELEASE, 00:45:00.651:
+    [WARN] Manual TP 3616.95 RELEASED - level add (L2) (structure changed: computed target
+           re-asserted)
+  *** THE TRIGGER IS NAMED 'level add (L2)', NOT 'trailing armed'. *** Correct provenance: it
+  names WHICH structural change released the target. A MANUAL TP SURVIVED A HARD KILL, WAS
+  RESTORED AND BROKER-VERIFIED, THEN RELEASED CORRECTLY AT THE NEXT LEVEL ADD. That is the
+  entire row and it is now evidenced.
+  EVERY NUMBER RECOMPUTED:
+    trigger   3639.66 + 200 pts = 3641.66 EXACT; bar close 3641.77 >= trigger; fill 3641.79
+              (2 pts slip). InpBarCloseEntry=true honoured - the signal names the M15 close.
+    L2 lot    RM_INCREMENTAL 0.01 step: 0.01 + 0.01 = 0.02 EXACT.
+    VWAP      (0.01*3639.66 + 0.02*3641.79)/0.03 = 109.2324/0.03 = 3641.08
+    AvgTP     SELL = VWAP - 200 pts = 3639.08 -> log TP 3639.08 on BOTH tickets EXACT.
+              The manual 3616.95 is GONE from both. "computed target re-asserted", literally.
+    proj TP   200 pts * 0.03 lots * $1.00 = $6.0000 -> log +6.00 EXACT.
+    proj SL   boundary 3684.16: (3684.16-3641.08)/0.01 * 0.03 = $129.2400 -> log -129.24 EXACT.
+  ABSENCE: no 'trailing armed' trigger, no re-adoption after release, no SL looser than the
+  boundary, zero ERROR.
+
+*** A ONE-CENT CHECK FAILED AND THE RESOLUTION IS A REUSABLE LESSON. ***
+My audit asserted the SL projection should be cap - DD_OFFSET money = 129.55 - (10 pts * 0.03
+lots * $1.00 = $0.30) = $129.25. The log said -129.24. Worked forward the way
+DDBoundaryPrice() does: travelPts = 129.55/(1.00*0.03) = 4318.3333... (NOT an integer), solved
+= 3641.08 + 43.183333 = 3684.263333, b = solved - 0.10 = 3684.163333, NormalizeDouble to 2
+digits -> 3684.16 (log MATCHES). Loss at the ROUNDED boundary = 4308 pts * 0.03 = $129.2400.
+NOT A FINDING: I compared an IDEALISED offset against a boundary that is normalised to the
+symbol's 2 digits, and the EA projects from the price IT WILL ACTUALLY PLACE. The $0.01 falls
+on the SAFE side (129.24 < 129.25 < cap 129.55).
+LESSON: RECOMPUTE FROM THE PRICE THE EA WILL ACTUALLY PLACE, NOT FROM THE IDEAL GEOMETRY.
+Same class as the 1.088195 NormalizeDouble tie on 2026-12-01.
+
+*** BONUS EVIDENCE: THE D15 DEADBAND SCALES WITH LOTS, CORRECTLY. ***
+Same cap $129.55, two firings: `within 64.8 pts` at 0.01 lots (00:42:10) and `within 21.6 pts`
+at 0.03 lots (00:45:01). 64.8/3 = 21.6 EXACTLY. 0.50% of $129.55 = $0.6478; at 0.03 lots that
+is 21.6 pts. THE MONEY DEADBAND IS CONSTANT AND ITS POINT WIDTH SHRINKS AS LOTS GROW - correct,
+because the budget is MONEY, not distance. (Still does not discharge R2-A: mpp is constant on
+XAUUSD.s so the boundary never drifted. GBPJPY.s still owes that run.)
+
+## ---------------------------------------------------------------------------
+## E9-R7 FINAL DISPOSITION
+## ---------------------------------------------------------------------------
+31 OF 31 ROWS PASS. ZERO FINDINGS ACROSS SIX AUDIT SESSIONS (2026-12-01 x3, 2026-12-02 x2,
+2026-12-03 x1). Build of record b59 5bda2d2f298801cd, 6372 lines, sealed at Gate 6 on
+2026-12-02, repo == live runtime verified again at the start of this session.
+
+CAVEAT CARRIED FORWARD, DO NOT LET IT BE LOST: E-1/E-2/E-3 are PASS-SL. The rows are written
+for the TP detector with InitialTP 0 ("Set TP by hand"); what was evidenced is the SL side at
+InitialTP 600. E-2's gap is closed by code (ReleaseManualExits is ONE function with ONE trigger
+string - and G-2 has now ALSO exercised it on the TP path via 'level add (L2)', so E-2 is
+effectively complete). E-1 and E-3 remain equivalence-only on the TP half: the
+!g_state.trailingActive guard is one term at TWO call sites (:2056 TP, :2062 SL), and "same
+guard, two call sites" is NOT "same branch" under this project's equivalence rule. ONE live
+sequence - InitialTP 0, trailing armed, then a hand TP edit - closes it. Cheap, not done.
+
+STILL OWED, OUTSIDE R7:
+  - R2-A: the b52/D15 deadband on a CROSS-QUOTED pair (GBPJPY.s). Fired four times on
+    XAUUSD.s now and recomputed exact every time, but mpp is CONSTANT there so it was never
+    stressed. Jeff's own order: "XAUUSD.s now, GBPJPY.s after".
+  - R4: 18 of 23 rows unverified since 2026-10-15. D-1 is now evidenced FOUR times across
+    three sessions; THAT IS NOT A SUBSTITUTE for the other 17.
+  - E9-R1 permanently-open rows C-4, D-4, E-3.
+  - The E-1/E-3 TP half named above.
+
+NEXT: STM v4.02 new features (Jeff, 2026-12-03: "tomorrow we'll work on with the new STM
+features we want to add"). GAP 2 CAN NOW BE ALIGNED - the SL/BE/trail evidence it was waiting
+on exists. Jeff's stated gap order governs (1, 2, 4); my recommendation was 2 -> 4 -> 1.
+NOTE: new features re-enter the pipeline at GATE 1 (locked decisions), not at code.

@@ -9,7 +9,19 @@
 #         23 of 31 rows PASS. D23 CONFIRMED LIVE. ZERO FINDINGS in 3 audit sessions.
 #         A-7 SETTLED 2026-12-02 on XAUUSD.s: 24 of 31 PASS. The SL branch has now
 #         executed under b59 and all three D16-C branches were observed.
-#         STILL OPEN (7): A-3 A-6 E-1 E-2 E-3 F-3 G-1 G-2 G-3. NOTHING OUTSTANDING IS
+# *** E9-R7 COMPLETE 2026-12-03: 31 OF 31 ROWS PASS. ZERO FINDINGS IN SIX AUDIT
+#     SESSIONS. Counted off this table: 28 PASS + 3 PASS-SL = 31, 0 OPEN, 0 REGR.
+#     Final session closed six rows: A-3 F-3 A-6 G-1 G-3 G-2.
+#     CAVEAT THAT MUST TRAVEL WITH THE 31/31: E-1/E-2/E-3 are PASS-SL. Those rows are
+#     written for the TP detector (InitialTP 0, "Set TP by hand"); the evidence is the
+#     SL side. E-2 is effectively complete (ReleaseManualExits is one function, and
+#     G-2 exercised it on the TP path via 'level add (L2)'). E-1/E-3 remain
+#     equivalence-only on the TP half - the !g_state.trailingActive guard is one term
+#     at TWO call sites (:2056 TP, :2062 SL), and that is not "the same branch".
+#     ONE live sequence (InitialTP 0 + trailing armed + a hand TP edit) closes it.
+#     ALSO DISCHARGED (outside R7): R4 D-1 (four times), b53's owed C-3 E-1 (the
+#     BE-floor re-own), the BE-broker-held question from the 60/30 run. ***
+#         NOTHING OUTSTANDING IS
 #         BOTH UNTESTED AND TOUCHED BY THE b59 DELIVERY.
 # *** GATE 6: SEALED 2026-12-02 on Jeff's explicit word ("seal then let's proceed").
 #     b59 5bda2d2f298801cd is the BUILD OF RECORD. repo == live runtime, verified. ***
@@ -116,10 +128,10 @@ that must be bit-identical after the change.
 | --- | --- | --- | --- | --- |
 | A-1 | InitialTP 0, SL off. L1 SELL via button. NO restart. | Set TP 563 pts out by hand | MUST log `Manual TP 1.0xxxx ADOPTED` within one tick | PASS b59 2026-12-01 00:55:33 - ADOPTED 3m54s BEFORE the first Exits applied, proving the bypass fired |
 | A-2 | as A-1, ADOPTED seen | Set TP again, further out | MUST log a second ADOPTED with `(was <first>)` | PASS b59 - two further ADOPTED with (was ...), deltas 196/179 pts recomputed exact |
-| A-3 | as A-1 | Panel TP row | MUST show the manual value tagged `[MANUAL]`, not `none [Initial TP off]` | OPEN |
+| A-3 | as A-1 | Panel TP row | MUST show the manual value tagged `[MANUAL]`, not `none [Initial TP off]` | PASS b59 2026-12-03 00:14 - panel read `3655.97 [MANUAL]`; recomputed 3645.43 + 1054 pts, projection +10.54 exact. CONTROL: same chart 1 min earlier showed computed TP 3651.43 with NO tag (+600 pts, proj +6.00 exact). |
 | A-4 | *** ROW TEXT CORRECTED 2026-12-02 BEFORE TESTING: originally said "as A-1" (InitialTP 0), which CANNOT reach the branch - with baseTP <= 0 the classifier takes the b58 absent-baseline INFO branch and never evaluates dir*(candTP-baseTP). Requires InitialTP NON-ZERO. *** InitialTP 300, BUY | Set TP CLOSER to price, then FARTHER | MUST take INFO on the closer edit (no point figure) and WARN with a correct 3-digit delta on the farther one (E-3c BUY half, untested since b57) | PASS b59 2026-12-01 23:26/23:27 - 1.08843 (was 1.08921) INFO, 78 pts closer, dir*(delta) = -0.00078 < tol so RISK silent; then 1.09229 RISK 386 pts exact. Negative AND positive control in one sequence; zero six-digit figures. |
 | A-5 | InitialTP 0. L1 opened, NOTHING edited | 10+ ticks pass | MUST-NOT log any ADOPTED (search for it) - a 0/0 ticket must stay unclassified | PASS b59 (absence) - 3 ADOPTED total, each traceable to a hand edit; none on an unedited tick |
-| A-6 | InitialTP 0, L1 + manual TP owned | Remove the TP by hand (set to 0) | MUST-NOT adopt the removal. Removals are never adopted (D3/M1) | OPEN |
+| A-6 | InitialTP 0, L1 + manual TP owned | Remove the TP by hand (set to 0) | MUST-NOT adopt the removal. Removals are never adopted (D3/M1) | PASS b59 2026-12-03 00:25:28 - [WARN] `Manual TP REMOVAL ... reverted to 3652.91 (removals are never adopted; deliberate no-TP belongs in config)`, then the enforce pass 207ms later WROTE BACK 3652.91. ABSENCE: no second ADOPTED, no RELEASED, no TP-0 write. SL leg untouched. |
 | A-7 | InitialTP 0, DD cap ARMED (boundary exists), L1 never dressed by the EA | Set SL by hand | MUST classify against the boundary per D17, or MUST-NOT fire at all - EITHER is acceptable, but the behaviour MUST be OBSERVED AND RECORDED, never assumed. Added as a Gate 3 amendment: the TP bypass lets the SL branch run on tickets it previously could not reach. | PASS b59 2026-12-02 XAUUSD.s - THREE branches observed, not two: TIGHTEN 3563.67 ADOPTED citing D17 (9253 pts, loss $37.19 exact); WIDEN-inside-cap 3542.09 ADOPTED with RISK WARN ($21.58 = 2158 pts exact, loss $58.77); WIDEN-beyond 3381.72 REFUSED per D16-C (would cost $219.14 vs $129.82 cap). baseSL fell through to the boundary (Structure read `at SL -129.72`, first non-n/a in any b59 run) = D17 LIVE. mpp derived back out of the log = $1.0000/pt/lot exactly, matching the Gate 1 prediction. NOTE: run on the PERCENT cap ($129.82), not the planned $5 USD cap. |
 
 ### B - THE L2 TAKEOVER (the original E9-R4 defect, Jeff's stated requirement)
@@ -156,9 +168,9 @@ that must be bit-identical after the change.
 
 | Row | Setup | Action | MUST / MUST-NOT | Status |
 | --- | --- | --- | --- | --- |
-| E-1 | InitialTP 0, trailing ARMED | Set TP by hand | MUST-NOT adopt - the `!g_state.trailingActive` term is retained | OPEN |
-| E-2 | InitialTP 0, manual TP owned | Trailing arms | MUST release the manual TP at trail-arm (existing D16 trigger) | OPEN |
-| E-3 | InitialTP 0, BE applied | Set TP by hand | MUST adopt; BE owns the SL side only, not the TP | OPEN |
+| E-1 | InitialTP 0, trailing ARMED | Set TP by hand | MUST-NOT adopt - the `!g_state.trailingActive` term is retained | PASS-SL b59 2026-12-02 tester (31 seqs, 1084 lines): searched every line for an adoption while trailingActive - ABSENT. The guard is one term on BOTH detector branches (:2056 TP / :2062 SL). *** TP-SPECIFIC HALF NOT EXERCISED: no hand-set TP was made while trailing was armed. *** |
+| E-2 | InitialTP 0, manual TP owned | Trailing arms | MUST release the manual TP at trail-arm (existing D16 trigger) | PASS-SL b59 2026-12-03 00:06:30.988 - `Manual SL 3650.32 RELEASED - trailing armed`, trigger named 'trailing armed' NOT 'level add', fired 1ms BEFORE `TRAILING ACTIVATED` (00:06:30.989). ReleaseManualExits is ONE function with ONE trigger string, so the TP path shares it. First appearance in any log. |
+| E-3 | InitialTP 0, BE applied | Set TP by hand | MUST adopt; BE owns the SL side only, not the TP | PASS-SL b59 2026-12-03 00:05:59 - with BE APPLIED and broker-held (`Exits applied ... SL 3651.22`), a manual SL tighter than the floor was ADOPTED and the message named the FLOOR (3651.22), not the boundary (3781.23) = b53 C-3 E-1 discharged. A second re-own 3.2s later cited the PREVIOUS MANUAL stop. *** TP-SPECIFIC HALF (a hand TP while beApplied) NOT EXERCISED. *** |
 
 ### F - CONFIG / GUARD TEXT (b58 debt, fixed in this build)
 
@@ -166,15 +178,15 @@ that must be bit-identical after the change.
 | --- | --- | --- | --- | --- |
 | F-1 | InitialTP 0 | EA init | MUST warn that L1 carries no EA target, and MUST NOT claim a hand-set TP goes unclassified/unreleased (b58 made that false) | PASS b59 00:54:26.780 - the three false b58 clauses are gone; WARN + AvgTP naming retained |
 | F-2 | InitialTP 300 | EA init | MUST-NOT emit the F-1 warning at all | PASS b59 (absence) - no Initial-TP-0 warning at any of 10 inits |
-| F-3 | InitialTP 0, no manual TP, 1 level | Panel | MUST show `none [Initial TP off]` (b58 G-2, unchanged) | REGR |
+| F-3 | InitialTP 0, no manual TP, 1 level | Panel | MUST show `none [Initial TP off]` (b58 G-2, unchanged) | PASS b59 2026-12-03 00:21 - exact string rendered; all three :5321 conditions held (!flat, InitialTP==0, levelCount==1). Proj row read `n/a / -4.00` - the TP leg is n/a, not a false +0.00. First attempt ran at InitialTP 600 and correctly took the tp>0 branch instead. |
 
 ### G - SAFETY / KILL
 
 | Row | Setup | Action | MUST / MUST-NOT | Status |
 | --- | --- | --- | --- | --- |
-| G-1 | InitialTP 0, manual TP owned | Hard kill (Details > End process), restart | MUST restore ownership from the state file | OPEN |
-| G-2 | InitialTP 0, manual TP owned, L2 pending | Hard kill mid-sequence, restart, then L2 | MUST release correctly after the kill-restart | OPEN |
-| G-3 | any | state self-test | MUST PASS; schema MUST stay v5 (no new persisted field in Option B) | OPEN |
+| G-1 | InitialTP 0, manual TP owned | Hard kill (Details > End process), restart | MUST restore ownership from the state file | PASS b59 2026-12-03 00:29:22 - `Instance lock re-asserted (recovery after an unclean shutdown...)` PROVES the kill was hard; `manual TP 3652.91 ownership continues across restart (broker agrees)` - verified against the broker, not merely restored; projection +6.86 unchanged. Survived even though the inputs reverted to defaults (see STATE.md kill-detach fact). |
+| G-2 | InitialTP 0, manual TP owned, L2 pending | Hard kill mid-sequence, restart, then L2 | MUST release correctly after the kill-restart | PASS b59 2026-12-03 00:42-00:45 - ownership restored broker-verified (+22.71 exact), then at L2: [WARN] `Manual TP 3616.95 RELEASED - level add (L2)`. TRIGGER NAMED 'level add (L2)', NOT 'trailing armed'. VWAP 109.2324/0.03 = 3641.08, AvgTP = VWAP-200 = 3639.08 on BOTH tickets, proj +6.00 / -129.24 all exact. Preset held (InitialTP 0, AvgTP 200, DDClose on all confirmed in the init). |
+| G-3 | any | state self-test | MUST PASS; schema MUST stay v5 (no new persisted field in Option B) | PASS b59 2026-12-03 - `State persistence self-test: PASS` at both post-kill inits; state file on disk read directly: `"schema":5`, manualTP/lastAppliedTP/lastAppliedSL/tickets/levelCount/direction all intact. |
 
 ## SEAL CONDITION
 

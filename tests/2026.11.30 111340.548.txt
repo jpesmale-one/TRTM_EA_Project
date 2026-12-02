@@ -380,3 +380,179 @@
 2026.12.02 13:50:12.182	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Manual SL 3381.72 REFUSED - it is LOOSER than the drawdown boundary 3471.14, so honouring it would breach the $129.82 cap (E9-R2 D16-C: the cap is sacred; a manual stop may only TIGHTEN inside it). Reverting. Tighten the stop, or raise the cap if more room is genuinely wanted.
 2026.12.02 13:50:12.387	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1117635638: TP 3603.86 SL 3542.09
 
+
+
+2026.12.02 23:50:51.526	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.02 23:50:51.531	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.02 23:50:51.531	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $129.99 (percent limit only: 5.00% of balance 2599.74). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.02 23:50:51.538	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.02 23:50:51.538	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.12.02 23:50:51.538	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.00 | at SL -4.00
+2026.12.02 23:50:51.538	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1
+2026.12.02 23:50:51.541	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.02 23:50:51.541	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.02 23:50:51.541	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] BE geometry: Trigger 60 - Offset 30 = 30 pts < broker minimum 50 pts. Every BE stop will be born UNPLACEABLE and deferred; the SL-exceeded backstop still closes at the BE price, but the stop is NOT broker-held (not kill-proof). For a broker-held BE stop set Trigger >= Offset + 50 pts (+ spread margin).
+2026.12.02 23:50:51.541	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] DD boundary re-derived after init (restart re-derive): 3776.77 - cap $129.99, realised $-0.00, remaining $129.99, 1 level(s) afforded (E9-R1 D4).
+2026.12.02 23:50:51.541	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.02 23:51:22.164	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] BE override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.02 23:51:23.279	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] Trailing override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.02 23:51:23.554	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Manual SL 3650.82 ADOPTED (was 3650.88) - tighter; note it also caps recovery depth (level budget). RELEASES at the next structural change (E9-R2 D16).
+2026.12.02 23:51:23.554	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] manual SL 3650.82 is TIGHTER than the drawdown boundary 3776.77 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -3.94 USD against the $129.99 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:51:25.289	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Manual SL 3650.82 superseded - BE floor owns the stop from here (a TIGHTER manual edit can re-own it, M6-1)
+2026.12.02 23:51:25.289	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] BE TRIGGERED @ 3646.11: SL -> 3646.58 (avg 3646.88 - 30 pts offset - 0 pts cost cover, profit side)
+2026.12.02 23:51:25.289	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] BE floor SL 3646.58 is TIGHTER than the drawdown boundary 3776.77 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +0.30 USD against the $129.99 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:51:25.289	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] EnforceExits: SL inside broker min stop distance 0.50 - deferred, retrying each tick
+2026.12.02 23:51:34.306	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] TRAILING ACTIVATED @ 3646.08: TP removed, recovery gated, SL trails 50 pts behind (tick mode)
+2026.12.02 23:51:34.306	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] trail ratchet SL 3646.58 is TIGHTER than the drawdown boundary 3776.77 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +0.30 USD against the $129.99 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:51:34.515	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120486749: TP none SL 3646.58
+2026.12.02 23:51:35.047	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] trail ratchet SL 3646.42 is TIGHTER than the drawdown boundary 3776.77 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +0.46 USD against the $129.99 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:51:35.256	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120486749: TP none SL 3646.42
+2026.12.02 23:51:35.797	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] trail ratchet SL 3646.30 is TIGHTER than the drawdown boundary 3776.77 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +0.58 USD against the $129.99 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:51:36.006	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120486749: TP none SL 3646.30
+2026.12.02 23:51:42.041	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1120486749 SL hit @ 3646.31 - removed from sequence
+2026.12.02 23:51:42.041	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+
+
+2026.12.02 23:55:25.604	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.02 23:55:25.609	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.02 23:55:25.609	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $130.02 (percent limit only: 5.00% of balance 2600.31). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.02 23:55:25.614	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.02 23:55:25.614	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.12.02 23:55:25.617	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.02 23:55:25.617	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.02 23:55:25.617	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.02 23:55:54.695	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.02 23:55:55.831	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3645.86 (deal 750417012)
+2026.12.02 23:55:55.831	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.00 | at SL -4.00
+2026.12.02 23:55:55.831	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1120498187 SELL 0.01 lots @ 3645.86. Exits apply next tick.
+2026.12.02 23:55:55.837	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] computed SL 3649.86 is TIGHTER than the drawdown boundary 3775.78 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -4.00 USD against the $130.02 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.02 23:55:56.044	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120498187: TP 3639.86 SL 3649.86
+2026.12.02 23:56:54.800	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] BE override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.03 00:00:11.271	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1120498187 SL hit @ 3649.97 - removed from sequence
+2026.12.03 00:00:11.271	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.03 00:02:14.279	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.03 00:02:15.514	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3648.52 (deal 750439041)
+2026.12.03 00:02:15.515	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.00 | at SL -4.00
+2026.12.03 00:02:15.515	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1120522113 SELL 0.01 lots @ 3648.52. Exits apply next tick.
+2026.12.03 00:02:15.521	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] computed SL 3652.52 is TIGHTER than the drawdown boundary 3778.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -4.00 USD against the $129.81 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:02:15.735	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120522113: TP 3642.52 SL 3652.52
+2026.12.03 00:02:21.221	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] BE override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.03 00:02:53.251	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1120522113 SL hit @ 3652.55 - removed from sequence
+2026.12.03 00:02:53.251	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.03 00:03:00.216	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.03 00:03:01.081	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3651.72 (deal 750447481)
+2026.12.03 00:03:01.081	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.00 | at SL -4.00
+2026.12.03 00:03:01.081	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1120531663 SELL 0.01 lots @ 3651.72. Exits apply next tick.
+2026.12.03 00:03:01.090	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] computed SL 3655.72 is TIGHTER than the drawdown boundary 3781.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes -4.00 USD against the $129.61 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:03:01.298	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120531663: TP 3645.72 SL 3655.72
+2026.12.03 00:05:19.630	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] BE override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.03 00:05:19.737	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] BE TRIGGERED @ 3648.24: SL -> 3651.22 (avg 3651.72 - 50 pts offset - 0 pts cost cover, profit side)
+2026.12.03 00:05:19.737	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] BE floor SL 3651.22 is TIGHTER than the drawdown boundary 3781.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +0.50 USD against the $129.61 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:05:19.946	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120531663: TP 3645.72 SL 3651.22
+2026.12.03 00:05:59.248	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Manual SL 3650.57 ADOPTED (was 3651.22) - tighter; note it also caps recovery depth (level budget). RELEASES at the next structural change (E9-R2 D16).
+2026.12.03 00:05:59.248	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] manual SL 3650.57 is TIGHTER than the drawdown boundary 3781.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +1.15 USD against the $129.61 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:06:02.485	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Manual SL 3650.32 ADOPTED (was 3650.57) - tighter; note it also caps recovery depth (level budget). RELEASES at the next structural change (E9-R2 D16).
+2026.12.03 00:06:02.486	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] manual SL 3650.32 is TIGHTER than the drawdown boundary 3781.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +1.40 USD against the $129.61 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:06:30.820	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] Trailing override flipped for this sequence: effective ON - engine evaluates from the next tick (fires immediately if the trigger is already met)
+2026.12.03 00:06:30.988	TRTM (XAUUSD.s,M1)	[TRTM][WARN ] Manual SL 3650.32 RELEASED - trailing armed (structure changed: the enabled engines re-assert the stop). NOTE: b24 used to persist a manual SL across level adds; E9-R2 D16 retired that - a stop sized against the old structure is as stale as a target sized against it.
+2026.12.03 00:06:30.989	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] TRAILING ACTIVATED @ 3647.24: TP removed, recovery gated, SL trails 50 pts behind (tick mode)
+2026.12.03 00:06:30.989	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] trail ratchet SL 3647.74 is TIGHTER than the drawdown boundary 3781.23 - KEPT (E9-R3 D20: the cap is a CEILING on risk, not a floor). At this stop the sequence takes +3.98 USD against the $129.61 cap, so the cap is UNREACHABLE rather than under-enforced. The boundary re-asserts the moment it becomes the tighter of the two.
+2026.12.03 00:06:31.196	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Exits applied to ticket 1120531663: TP none SL 3647.74
+2026.12.03 00:06:50.493	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Liveness: L1 ticket 1120531663 SL hit @ 3647.74 - removed from sequence
+2026.12.03 00:06:50.493	TRTM (XAUUSD.s,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+
+
+
+2026.12.03 00:29:06.717	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.12.03 00:29:06.717	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.03 00:29:06.723	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:29:06.734	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.03 00:29:22.906	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.03 00:29:22.906	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Instance lock re-asserted (own chart - recovery after an unclean shutdown that left this chart's own lock behind; a clean re-init releases the lock first, so it cannot reach this branch)
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=T beOverride=F trailingActive=F beApplied=F)
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: manual TP 3652.91 ownership continues across restart (broker agrees)
+2026.12.03 00:29:22.912	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.86 | at SL n/a
+2026.12.03 00:29:22.912	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile complete: dir=BUY levels=1
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Drawdown Auto Close is now DISABLED but 1 position(s) still carry the boundary SL 3642.05 that it placed. Those stops REMAIN at the broker and still protect the sequence - removing a stop is the one unsafe direction - but the EA NO LONGER MANAGES OR RE-DERIVES them: the price will NOT move as levels open or close. Adjust or remove them by hand if that is not what you want. (E9-R1 C-9)
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.03 00:29:06.717	TRTM (EURUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=EURUSDS (raw EURUSD.s) magic=779340 stateFile=TRTM\state_EURUSDS_779340.json
+2026.12.03 00:29:06.717	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.03 00:29:06.723	TRTM (EURUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:29:06.734	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 25 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 25 pts to price are DEFERRED until placeable
+2026.12.03 00:29:06.770	TRTM (EURUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.03 00:29:22.906	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.03 00:29:22.906	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Instance lock re-asserted (own chart - recovery after an unclean shutdown that left this chart's own lock behind; a clean re-init releases the lock first, so it cannot reach this branch)
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=T beOverride=F trailingActive=F beApplied=F)
+2026.12.03 00:29:22.911	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: manual TP 3652.91 ownership continues across restart (broker agrees)
+2026.12.03 00:29:22.912	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.86 | at SL n/a
+2026.12.03 00:29:22.912	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile complete: dir=BUY levels=1
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Drawdown Auto Close is now DISABLED but 1 position(s) still carry the boundary SL 3642.05 that it placed. Those stops REMAIN at the broker and still protect the sequence - removing a stop is the one unsafe direction - but the EA NO LONGER MANAGES OR RE-DERIVES them: the price will NOT move as levels open or close. Adjust or remove them by hand if that is not what you want. (E9-R1 C-9)
+2026.12.03 00:29:22.913	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+
+
+
+Before the Kill
+2026.12.03 00:36:14.656	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.03 00:36:14.661	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.03 00:36:14.661	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 IS adopted as yours (shown [MANUAL] on the panel) and is RELEASED to the EA at the next structural change - at L2 the computed Recovery Avg TP replaces it. Set Initial Trade Profit to a non-zero value unless you intend to run L1 with no EA target.
+2026.12.03 00:36:14.661	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $129.81 (percent limit only: 5.00% of balance 2596.24). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.03 00:36:14.665	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:36:14.665	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=T beOverride=F trailingActive=F beApplied=F)
+2026.12.03 00:36:14.665	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: manual TP 3652.91 ownership continues across restart (broker agrees)
+2026.12.03 00:36:14.666	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +6.86 | at SL -129.71
+2026.12.03 00:36:14.666	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile complete: dir=BUY levels=1
+2026.12.03 00:36:14.669	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:36:14.669	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.03 00:36:14.669	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary re-derived after init (restart re-derive): 3516.34 - cap $129.81, realised $-0.00, remaining $129.81, 1 level(s) afforded (E9-R1 D4).
+2026.12.03 00:36:14.669	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.03 00:36:14.883	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1120616644: TP 3652.91 SL 3516.34
+2026.12.03 00:36:14.921	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary 3516.34 is within 64.9 pts of the stop already held (3516.34) - HOLDING, no rewrite (E9-R2 D15: 0.50% of the remaining budget). The cap is honoured to within that distance.
+2026.12.03 00:39:45.012	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] CLOSE ARMED: floating PnL -5.27 - click CONFIRM within 10s to close the whole sequence at market
+2026.12.03 00:39:45.481	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Close CONFIRMED by user
+2026.12.03 00:39:45.481	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Closing sequence at market: user close button (confirmed)
+2026.12.03 00:39:45.692	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Closed L1 ticket 1120616644 @ 3640.76
+2026.12.03 00:39:45.698	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Liveness: L1 ticket 1120616644 closed by EA (market close) - removed from sequence
+2026.12.03 00:39:45.698	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.03 00:40:45.429	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.03 00:40:46.552	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 3639.66 (deal 750582965)
+2026.12.03 00:40:46.553	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP n/a | at SL -129.45
+2026.12.03 00:40:46.553	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1120677679 SELL 0.01 lots @ 3639.66. Exits apply next tick.
+2026.12.03 00:40:46.765	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1120677679: TP none SL 3769.11
+2026.12.03 00:40:46.918	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary 3769.11 is within 64.8 pts of the stop already held (3769.11) - HOLDING, no rewrite (E9-R2 D15: 0.50% of the remaining budget). The cap is honoured to within that distance.
+2026.12.03 00:40:53.681	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Manual TP 3616.95 ADOPTED - no EA target was active at this moment, so there was nothing to compare against; propagating to all 1 position(s). Releases on the next level add/close or trail-arm, after which the computed target takes over.
+
+After the Kill
+2026.12.03 00:42:10.683	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] === TRTM b59 init === symbol=XAUUSDS (raw XAUUSD.s) magic=715358 stateFile=TRTM\state_XAUUSDS_715358.json
+2026.12.03 00:42:10.683	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Instance lock re-asserted (own chart - recovery after an unclean shutdown that left this chart's own lock behind; a clean re-init releases the lock first, so it cannot reach this branch)
+2026.12.03 00:42:10.683	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Initial Trade Profit is 0 (OFF): an L1 trade will carry NO EA target until L2, where Recovery Avg TP (200 pts) takes over. A TP set BY HAND at L1 IS adopted as yours (shown [MANUAL] on the panel) and is RELEASED to the EA at the next structural change - at L2 the computed Recovery Avg TP replaces it. Set Initial Trade Profit to a non-zero value unless you intend to run L1 with no EA target.
+2026.12.03 00:42:10.684	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $129.55 (percent limit only: 5.00% of balance 2590.95). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.03 00:42:10.689	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.03 00:42:10.689	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.12.03 00:42:10.689	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile: manual TP 3616.95 ownership continues across restart (broker agrees)
+2026.12.03 00:42:10.690	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +22.71 | at SL -129.45
+2026.12.03 00:42:10.690	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Reconcile complete: dir=SELL levels=1
+2026.12.03 00:42:10.696	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.03 00:42:10.696	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Broker exit geometry (at init): stops level 50 pts, freeze level 0 pts (dynamic on this broker) - TP/SL closer than 50 pts to price are DEFERRED until placeable
+2026.12.03 00:42:10.697	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary re-derived after init (restart re-derive): 3769.11 - cap $129.55, realised $-0.00, remaining $129.55, 1 level(s) afforded (E9-R1 D4).
+2026.12.03 00:42:10.697	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Init complete - b59 (adoption, exits, recovery active)
+2026.12.03 00:42:10.697	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary 3769.11 is within 64.8 pts of the stop already held (3769.11) - HOLDING, no rewrite (E9-R2 D15: 0.50% of the remaining budget). The cap is honoured to within that distance.
+2026.12.03 00:45:00.428	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 3641.77 vs trigger 3641.66 (worst entry 3639.66 + 200 pts)
+2026.12.03 00:45:00.651	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Recovery L2 OPENED: 0.02 lots SELL @ 3641.79 (deal 750590760)
+2026.12.03 00:45:00.651	TRTM (XAUUSD.s,M15)	[TRTM][WARN ] Manual TP 3616.95 RELEASED - level add (L2) (structure changed: computed target re-asserted)
+2026.12.03 00:45:00.651	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary re-derived after L2 opened: 3684.16 - cap $129.55, realised $-0.00, remaining $129.55, 2 level(s) afforded (E9-R1 D4).
+2026.12.03 00:45:00.651	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 1120686141 0.02 lots @ 3641.79
+2026.12.03 00:45:00.651	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +6.00 | at SL -129.24
+2026.12.03 00:45:00.903	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1120677679: TP 3639.08 SL 3684.16
+2026.12.03 00:45:01.125	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] Exits applied to ticket 1120686141: TP 3639.08 SL 3684.16
+2026.12.03 00:45:01.175	TRTM (XAUUSD.s,M15)	[TRTM][INFO ] DD boundary 3684.16 is within 21.6 pts of the stop already held (3684.16) - HOLDING, no rewrite (E9-R2 D15: 0.50% of the remaining budget). The cap is honoured to within that distance.
