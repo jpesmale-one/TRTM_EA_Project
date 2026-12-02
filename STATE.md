@@ -8778,3 +8778,83 @@ LESSONS CARRIED OUT OF THIS CYCLE - the ones that cost something:
     planned, +60 delivered. Third build running. The code count has been right every time.
 
 GATE 6 COMPLETE. E9-R7 CLOSED.
+
+## ============================================================================
+## DEPLOY-STATE AUDIT 2026-12-02, post-seal. ITEM 5 OF THE PENDING LIST
+## RESOLVED - and it was overstated, not understated.
+## ============================================================================
+
+The pending list warned: "DEPLOY STATE UNVERIFIED: some instances may still be on b44, WHICH
+HAS NO LOSS CAP. Only the EURUSD instance is confirmed on b56."
+AUDITED by walking every terminal rather than trusting the note. *** NO b44 IS DEPLOYED
+ANYWHERE. *** Full census, every TRTM*.ex5 on this machine:
+
+  terminal                          build   .ex5 compiled        loss cap
+  D0E8209F77C8CF37AD8BF550E51FF075  b59     2026-12-01 00:54     yes  <- LIVE, build of record
+  55DBD2FC8CD1E66E27FFA0EC4DDFAAEB  b51     2026-10-06 14:27     yes  (cap landed b45)
+  725B72F25E46C780EF59F57016D58156  ?       2026-07-30 01:11     PROBABLY NOT
+
+The third has NO SIBLING .mq5, so its build tag cannot be read - only the compile date, which
+PREDATES b45 and therefore predates the loss cap. JEFF CONFIRMED 2026-12-02: that terminal is
+DORMANT / UNUSED, no chart runs TRTM there. Recorded as a known-stale artifact rather than a
+live risk. *** IF IT IS EVER REATTACHED, RECOMPILE FIRST - it is a pre-cap build. ***
+Item 5 is CLOSED.
+
+TWO MORE PENDING ITEMS WERE ALREADY STALE WHEN RE-READ:
+  ITEM 1 (R6 matrix rev 3 needs Jeff's re-seal) - MOOT. b57 shipped and R7 has superseded that
+  scope twice over. Dropping it from the live list.
+  ITEM 2 (R4/D-1: "with D6's blanket overwrite removed, D16-C is the sole barrier against a
+  hand-widened cap") - PARTLY DISCHARGED BY A-7, which exercised exactly that barrier live on
+  2026-12-02 13:50:12: a hand-widened stop was REFUSED, and the breach it would have caused
+  recomputes to $89.32 over a $129.82 cap. THAT IS REAL COMFORT ON THE SAFETY CONCERN AND IT IS
+  NOT A SUBSTITUTE for R4's own 23 rows, 18 of which remain unverified since 2026-10-15.
+
+*** LESSON, AND IT IS A PROCESS ONE: A PENDING LIST ROTS. *** Three of six items were stale or
+wrong on re-reading, in both directions - one overstated a risk, two had been overtaken by
+work. The deploy entry was the dangerous kind: it would have had a future session hunting a
+capless b44 that does not exist, while the genuinely unreadable artifact (725B72F2, no .mq5)
+was not named at all. RECONCILE THE PENDING LIST AGAINST THE DISK, NOT AGAINST ITS OWN MEMORY.
+
+## ============================================================================
+## NEXT ITEM OWED BY JEFF: THE SL + BE + TRAILING TESTER RUN.
+## Spec written 2026-12-02: docs/TESTER_SPEC_2026-12-02_sl_be_trail.md
+## ============================================================================
+
+Jeff's own sequencing decision (2026-11-30, verbatim): "lets address 1 and 2 first then another
+tester logs for SL, BE, Trail then 1 sell sequence. Then we'll take a look at Gap 1, 2, 4" -
+and the note recorded that GAP 2 CANNOT BE PROPERLY ALIGNED WITHOUT IT. Steps 1 and 2 are now
+done (b57/b58/b59 shipped and sealed; R4's D-1 partly discharged via A-7), so this run is next
+and it is work only Jeff can do.
+
+*** TRAILING AND BE HAVE NEVER BEEN ENABLED IN ANY b59 RUN. NOT ONCE. *** Every sequence to
+date had InpEnableBE = false and InpEnableTrailing = false, so a third of the exit engine has
+no evidence behind it on the sealed build.
+
+ONE correctly-configured run discharges FOUR debts: R7 E-1/E-2/E-3, R4 D-1, b53's owed C-3 E-1
+(a manual SL tighter than the BE floor must be ADOPTED and the message must name the FLOOR, not
+the boundary), and STM U-1..U-4.
+
+THE CONSTRAINT THE SPEC IS BUILT AROUND, taken from ValidateInputs :5890-5899 rather than from
+memory: trailing arms at InpBEOffsetPts + InpTrailDistPts points of profit. IF THAT SUM >= THE
+TP, THE BROKER TP FILLS FIRST AND TRAILING NEVER ARMS - the EA warns twice at init, once
+against Avg TP and once against Initial TP. A run that emits either warning is VOID, and that
+is the single most likely way to waste the session. The spec therefore states the ordering that
+must hold: BE trigger < trail activation < TP, and (BE trigger - BE offset) > broker stops
+level, with the arithmetic for every number.
+
+DELIBERATE CHOICE IN THE SPEC, FLAGGED TO JEFF AS A CHOICE: InpBETriggerPts 600 with activation
+also 600 makes both engines reach threshold on the SAME tick (BE arms first in code order,
+:1639 before :1685, then the ratchet takes the BE price as its floor). Offered 400 as the
+separated alternative. The expected log differs, so Jeff must say which he used.
+
+ALSO IN THE SPEC: InpStopLossPts = 1500, NON-ZERO ON PURPOSE. A-7 tested the
+InpStopLossPts = 0 path where the DD boundary IS the baseline; this tests the OTHER path, where
+a configured stop is in charge and D20 says the boundary takes the SL only when TIGHTER. They
+are different rows and the distinction is why R4 is still open.
+
+HONEST CAVEAT CARRIED INTO THE SPEC: the Strategy Tester HAS NO POSITION DIALOG, so a trader SL
+edit may not be possible there at all (visual mode allows dragging the SL line on some builds
+and not others). If dragging fails, sequence 1 (the engines, untouched) runs in the tester and
+sequence 2 (the hand edits) must run LIVE on 0.01 lots. The hand-edit rows cannot be faked -
+in the tester every PositionModify originates from the EA or the harness, which is the same
+reason the tester could not settle A-7.
