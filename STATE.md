@@ -8152,7 +8152,7 @@ but its consequence list must be rewritten. NOT changed in b58 because editing i
 would invalidate the G-1 evidence just captured. FIX IN b59.
 
 ## ============================================================================
-## BUILD OF RECORD: b59, 5bda2d2f298801cd, 6372 lines. *** GATE ZERO PASSED 2026-12-01. ***
+## BUILD OF RECORD: b59, 5bda2d2f298801cd, 6372 lines. *** SEALED 2026-12-02 (GATE 6). ***
 ## Built 2026-12-01. +28 lines vs b58 (28 comment, 3 code). D23 BUILT.
 ## Matrix docs/R7_MATRIX.md rev 1 (sealed + A-7). Plan docs/R7_PLAN_2026-12-01_gate3.md.
 ## ============================================================================
@@ -8694,3 +8694,87 @@ ROW ASKED FOR. *** Nothing outstanding is both untested and touched by the b59 d
 The seal remains Jeff's word to give.
 
 SEPARATELY OWED, NOT AN R7 ROW: the GBPJPY.s deadband run (defect R2-A verification).
+
+## ============================================================================
+## *** GATE 6: E9-R7 SEALED. b59, 5bda2d2f298801cd, 6372 lines. ***
+## Sealed 2026-12-02 on Jeff's explicit word: "seal then let's proceed with
+## the next items". BUILD OF RECORD.
+## ============================================================================
+
+FINGERPRINT AT SEAL, VERIFIED BOTH SIDES IN THE SAME BREATH:
+  repo   src/TRTM.mq5                              sha256_16 5bda2d2f298801cd
+  live   D0E8209F.../MQL5/Experts/TRTM.mq5         sha256_16 5bda2d2f298801cd
+  6372 lines, CR 6372 / LF 6372, 0 non-ASCII, build tag "b59", hygiene exit 0.
+  REPO == RUNTIME. The seal is on a build that is actually deployed, not on a file.
+
+WHAT WAS DELIVERED: LOCKED DECISION D23. Three code lines.
+When the EA holds NO TP opinion at all (compTP == 0 AND no manual TP owned), the detector's
+per-ticket freshness guard has nothing to protect, because there is no EA-written TP a trader
+edit could be confused with. In that state ONLY, the guard is bypassed:
+    if(!baseTPabsent && !HasAppliedExits(g_state.tickets[i]))
+`!baseTPabsent &&` is PREPENDED, so whenever the EA has an opinion the condition is
+BYTE-IDENTICAL to b58 and the regression surface cannot move. Plus the stale b58 warning text
+and the build tag. +28 lines (28 comment, 3 code).
+
+EVIDENCE AT SEAL: 24 of 31 R7 ROWS PASS. ZERO FINDINGS ACROSS FOUR AUDIT SESSIONS.
+  A-1 A-2 A-4 A-5 A-7 | B-1 B-2 B-3 B-4 B-5 B-6(equiv) | C-1 C-2 C-3 C-4
+  D-1 D-2 D-3 D-4 D-5 | E-3c(BUY half) | F-1 F-2
+
+THE FOUR PIECES OF EVIDENCE THE SEAL ACTUALLY RESTS ON:
+ 1. A-1, 2026-12-01 00:55:33. `Manual TP 1.08462 ADOPTED` landed 3m54s BEFORE the first
+    `Exits applied`. MarkExitsApplied had NOT run, so HasAppliedExits was false and the ticket
+    was still behind lock 2. *** b58 COULD NOT HAVE PRODUCED THAT LINE. *** On the identical
+    setup the day before it produced nothing at all. The ordering is the proof.
+ 2. D-4, 10m52s of live ticks with the detector FULLY ARMED and zero ADOPTED. The b2 defect's
+    own test case. The short-circuit claim was that the InitialTP > 0 path cannot move; this is
+    the evidence, not the argument.
+ 3. A-4, 2026-12-01 23:26/23:27. A negative AND a positive control 51 seconds apart on one
+    ticket: 78 pts closer -> INFO silent; 386 pts farther -> WARN with a correct 3-digit figure.
+    The b57 sign fix, confirmed on the BUY side for the first time.
+ 4. A-7, 2026-12-02 13:49/13:50. The SL branch EXECUTED under b59 for the first time (D17 live,
+    `at SL -129.72`), and all THREE D16-C branches were observed - including a widen-inside-cap
+    adoption that was not in my test script.
+
+MY CONDITION FOR RECOMMENDING THE SEAL, AND WHY IT IS MET:
+*** NOTHING OUTSTANDING IS BOTH UNTESTED AND TOUCHED BY THIS DELIVERY. *** A-7 was the last row
+in that intersection and it is now observed and recorded, which is literally what the row asked
+for. The seven open rows are: panel rendering (A-3/F-3 - needs a screenshot, no log can settle
+it), one unexercised MUST-NOT (A-6), and two groups covering features b59 did not touch
+(E = trailing/BE, G = kill). They are owed, but they are not b59 risk.
+
+THINGS THIS SEAL DOES NOT COVER - RECORDED SO THEY ARE NOT LOST:
+  - A-3, F-3  panel rendering. NO PANEL CAPTURE EXISTS IN ANY LOG, EVER. One screenshot.
+  - A-6       a TP removal (set to 0) MUST NOT be adopted. One edit on any live sequence.
+  - E-1 E-2 E-3   trailing / BE interaction with manual exits. Never enabled in a b59 run.
+  - G-1 G-2 G-3   kill / restart-under-load.
+  - R2-A      the b52/D15 deadband on a CROSS-QUOTED pair (GBPJPY.s). It fired on XAUUSD.s at
+              13:49:12 and recomputed exact (64.9 pts = 0.50% of $129.82), but mpp is CONSTANT
+              there so it was never stressed. THE REAL TEST IS STILL OWED. Not an R7 row.
+  - R4        b54/D20: 18 of 23 rows never verified, outstanding since 2026-10-15. D-1 there is
+              SAFETY-CRITICAL - with D6 gone, D16-C is the only barrier between a hand edit and
+              a widened loss cap. A-7 has now exercised D16-C live, which is a partial comfort
+              and NOT a substitute for R4's own rows.
+  - STM v4.02 gaps 1, 2, 4 in Jeff's stated order.
+
+LESSONS CARRIED OUT OF THIS CYCLE - the ones that cost something:
+ 1. *** WHEN A FIX TARGETS A GATE, TRACE WHAT ARMS THE GATE'S PRECONDITION, NOT JUST THE
+    GATE. *** b58 opened the inner door and left the outer one bolted. That is now TWICE in
+    this project (b52/C-8 was the first). It is the single most expensive recurring mistake
+    here.
+ 2. THE BROKER JOURNAL OUTRANKS THE EA LOG when the question is whether an edit LANDED. The EA
+    log can only show what the EA SAW. My first diagnosis (dead chart / broker rejection) was
+    wrong and Jeff's journal paste disproved it in one message.
+ 3. READ THE CODE BEFORE SENDING A LIVE TRADE AT A MATRIX ROW. A-4 as sealed specified
+    InitialTP 0, which cannot reach the branch it tests at all. Reading :2094 first caught it.
+    Same rule that was written down after K-4, applied to a row instead of a library call.
+ 4. ON A HALFWAY VALUE, PRINT EXACT DECIMALS BEFORE CALLING A MISMATCH. I nearly raised a
+    finding on 1.08819 vs 1.08820; the true value is 1.088195, a dead tie, and NormalizeDouble
+    rounds half away from zero. The money line ($7.98 vs $8.02) settled it independently.
+ 5. A TIMEFRAME CLICK IS A FULL DEINIT/INIT CYCLE and re-arms every ticket via reconcile. It
+    masked the b58 defect for a day and invalidated the first D-1 attempt. Nine of them in one
+    afternoon, all REASON_CHARTCHANGE, all harmless - and all evidence-destroying if they land
+    mid-test.
+ 6. I CONSISTENTLY UNDER-COUNT COMMENT VOLUME. Planned +17, delivered +28. b57 was +28-34
+    planned, +60 delivered. Third build running. The code count has been right every time.
+
+GATE 6 COMPLETE. E9-R7 CLOSED.

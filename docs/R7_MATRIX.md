@@ -10,7 +10,9 @@
 #         A-7 SETTLED 2026-12-02 on XAUUSD.s: 24 of 31 PASS. The SL branch has now
 #         executed under b59 and all three D16-C branches were observed.
 #         STILL OPEN (7): A-3 A-6 E-1 E-2 E-3 F-3 G-1 G-2 G-3. NOTHING OUTSTANDING IS
-#         BOTH UNTESTED AND TOUCHED BY THE b59 DELIVERY. Seal is Jeff's word.
+#         BOTH UNTESTED AND TOUCHED BY THE b59 DELIVERY.
+# *** GATE 6: SEALED 2026-12-02 on Jeff's explicit word ("seal then let's proceed").
+#     b59 5bda2d2f298801cd is the BUILD OF RECORD. repo == live runtime, verified. ***
 # Raised: 2026-11-30, live EURUSD.s ticket 1106917358 (journal evidence).
 # Build under test when the defect was found: b58, 81491bf1831dcd4f, 6344 lines.
 
