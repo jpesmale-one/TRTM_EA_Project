@@ -8583,3 +8583,114 @@ STILL OPEN - 8 ROWS, NONE CLAIMED, NONE INFERRED:
   G-1 G-2 G-3  kill / restart-under-load.
 I AM NOT RECOMMENDING THE SEAL UNTIL A-7 IS OBSERVED. Everything else outstanding is either
 cosmetic (A-3/F-3), a one-edit check (A-6), or a feature b59 did not touch (E/G group).
+
+## ============================================================================
+## A-7 EVIDENCE AUDIT - THE SL SIDE OF b59. 2026-12-02 13:48-13:50.
+## XAUUSD.s, build b59 5bda2d2f298801cd. Log lines 359-382.
+## RESULT: A-7 PASS. THE SL BRANCH HAS NOW EXECUTED UNDER b59.
+## 24 of 31 R7 rows PASS. ZERO FINDINGS in four audit sessions.
+## ============================================================================
+
+*** THE ROW'S PREMISE, ESTABLISHED BY THE FIRST TWO LINES OF THE SEQUENCE. ***
+  13:49:12.045  Structure: 1 level(s), 0.01 lots | projected at TP +3.00 | at SL -129.72
+  13:49:12.276  Exits applied to ticket 1117635638: TP 3603.86 SL 3471.14
+EVERY PRIOR b59 RUN READ `at SL n/a` AND `SL none`. Here the Structure line carries a REAL
+money figure and the enforce pass WROTE a stop. With InpStopLossPts = 0, compSL is 0 and
+manualSL is 0, so baseSL fell through to ddBC via the b53/D17 THIRD FALLBACK. The SL branch of
+DetectManualExitEdits - the branch b59 changed reachability for and which had never once
+executed - is now evidenced.
+
+CONFIG AS RUN (NOT AS PLANNED - STATED, NOT GLOSSED):
+  PLANNED  InpMaxDDUSD = 5.00, InpMaxDDPercent = 0, InpInitialTPPts = 0
+  ACTUAL   percent cap only: 5.00% of balance 2596.44 -> $129.82. InitialTP 300.
+  Recomputed: 2596.44 * 5.00 / 100 = 129.8220 -> $129.82 EXACT. EffectiveDDCap() took the
+  pctCap branch (usdCap 0, so no MathMin) - CONSISTENT with :4528.
+  *** JEFF'S ACTUAL RISK BOUND ON THAT TRADE WAS ~$130, NOT ~$5. *** The row passes regardless
+  because the classification logic is scale-free, but the deviation is recorded rather than
+  absorbed: a reader of this manifest must not infer the test was run at $5.
+
+mpp DERIVED FROM THE LOG, NOT ASSUMED (the Gate 1 plan required this):
+  boundary = vwap - travelPts*_Point + DD_OFFSET_PTS*_Point  (BUY, offset on the safe side)
+  travelPts = (3600.86 - 3471.14)/0.01 + 10 = 12972 + 10 = 12982
+  mpp = 129.82 / (12982 * 0.01) = $1.0000 per point per lot EXACT.
+  CONFIRMS the recorded XAUUSD.s fact (constant tick value on a USD account) and the Gate 1
+  prediction. The prediction was written down BEFORE the trade; it held.
+
+THE $0.10 GAP IN `at SL -129.72` IS THE OFFSET, AND IT IS CORRECT BY DESIGN:
+  loss at the boundary = 12972 pts * 0.01 lots * $1.00 = $129.7200 (log -129.72 EXACT)
+  cap 129.82 - DD_OFFSET_PTS(10) * 0.01 * 1.00 = 129.82 - 0.10 = 129.72
+  The stop fires JUST BEFORE the cap is reached rather than just after - precisely what b45
+  built DD_OFFSET_PTS for. The projection is honest about the stop it will actually use.
+
+*** A-7 PASS - THREE BRANCHES, WHERE THE PLAN SCRIPTED TWO. ***
+
+ (1) TIGHTEN -> ADOPT.  13:49:53.183 [INFO]
+     "Manual SL 3563.67 ADOPTED - 9253 pts TIGHTER than the drawdown boundary 3471.14, so it
+      sits INSIDE the $129.82 cap (E9-R2-C D17: with Stop Loss (points) at 0 the boundary is
+      the baseline). RELEASES at the next structural change (D16)."
+     Recomputed |3563.67 - 3471.14| = 9253 pts EXACT.
+     Loss at that stop: 3719 pts * 0.01 = $37.19, log "takes -37.19 USD" EXACT.
+     *** THE EA NAMED THE ROW'S OWN PREMISE: "with Stop Loss (points) at 0 the boundary is the
+     baseline". That is D17 stating itself in the log. ***
+     Paired D20 line at 13:49:53.184 confirmed the cap is a CEILING not a floor, and called the
+     cap "UNREACHABLE rather than under-enforced" - the correct characterisation.
+
+ (2) WIDEN BUT STILL INSIDE THE CAP -> ADOPT, WITH A RISK WARN. 13:50:06.434 [WARN]
+     "Manual SL 3542.09 ADOPTED (was 3563.67) - RISK: max loss widened ~21.58 USD (+2158 pts
+      on 0.01 lots); more recovery levels can open before the stop (trader is responsible)."
+     Recomputed |3563.67 - 3542.09| = 2158 pts EXACT; 2158 * 0.01 * $1.00 = $21.5800 EXACT.
+     Loss at that stop: 5877 pts * 0.01 = $58.77, log -58.77 EXACT.
+     *** THIS CASE WAS NOT IN MY TEST SCRIPT AND IT IS THE MOST INFORMATIVE OF THE THREE. ***
+     A WIDENING WAS ADOPTED - correctly. D16-C refuses what is looser than the CAP, not what is
+     looser than the previous MANUAL stop. The trader is allowed to give back ground they
+     themselves took, inside the cap. AND THE EA STILL WARNED WITH THE MONEY DELTA, so the risk
+     increase was ANNOUNCED without being BLOCKED. That is the observability rule and the D16-C
+     rule doing different jobs on the same edit.
+
+ (3) WIDEN BEYOND THE BOUNDARY -> REFUSE. 13:50:12.182 [WARN]
+     "Manual SL 3381.72 REFUSED - it is LOOSER than the drawdown boundary 3471.14, so honouring
+      it would breach the $129.82 cap (E9-R2 D16-C: the cap is sacred; a manual stop may only
+      TIGHTEN inside it). Reverting. Tighten the stop, or raise the cap if more room is
+      genuinely wanted."
+     Verified looser on a BUY (3381.72 < 3471.14): TRUE. 8942 pts beyond the boundary.
+     Had it been honoured: 21914 pts * 0.01 = $219.14 against a $129.82 cap - A BREACH OF
+     $89.32. REFUSED, and the refusal names the cap, the boundary, the decision and the remedy.
+
+ FINAL STATE PROVES THE REVERT: 13:50:12.387 Exits applied: TP 3603.86 SL 3542.09.
+ The stop written is the last ADOPTED value. The REFUSED 3381.72 never reached the ticket.
+ TP 3603.86 = 3600.86 + 300 pts, consistent with InitialTP 300 as actually run.
+
+*** THE b52/D15 DEADBAND FIRED, UNPLANNED, AND IT IS THE DEFECT R2-A FIX. ***
+  13:49:12.436  "DD boundary 3471.14 is within 64.9 pts of the stop already held (3471.14) -
+                 HOLDING, no rewrite (E9-R2 D15: 0.50% of the remaining budget)."
+  Recomputed: 0.50% of $129.82 = $0.6491; at 0.01 lots and $1.00/pt that is 64.9 pts EXACT.
+  FIRST LIVE EVIDENCE OF THE DEADBAND. It HELD instead of rewriting - the exact behaviour whose
+  absence produced 1123 `Exits applied` lines on one GBPJPY ticket and then EVICTED THE
+  DIAGNOSTIC HISTORY THAT WOULD HAVE EXPLAINED IT.
+  *** BUT THIS DOES NOT DISCHARGE THE R2-A VERIFICATION, AND MUST NOT BE READ AS DOING SO. ***
+  On XAUUSD.s mpp is CONSTANT (USD account, USD-quoted), so the boundary had no reason to drift
+  and the deadband was never actually stressed. The real test is a cross-quoted pair where the
+  broker recomputes SYMBOL_TRADE_TICK_VALUE continuously. GBPJPY.s STILL OWES THAT RUN -
+  Jeff chose "XAUUSD.s now, GBPJPY.s after" precisely so the two would not be confused.
+
+ALSO IN THIS INIT, NOTED NOT INVESTIGATED:
+  13:48:39.372 [WARN] "Reconcile: file claims 1 level(s) and the broker reads EMPTY, but 1
+  ticket(s) #2080281507 have NO closing deal in history - MT5 has NOT confirmed they closed.
+  The record is KEPT and NOTHING is written (E9-Q2 A-1). No cause is asserted. Record age 64 of
+  90 days." That is the E9-Q2 orphan-record guard behaving as sealed, on a 64-day-old record
+  from a different sequence. It asserted no cause and wrote nothing - correct. Out of scope for
+  A-7; flagged so it is not mistaken for a new defect later.
+
+R7 RUNNING TOTAL: 24 of 31 rows PASS. ZERO FINDINGS across four audit sessions.
+  A-1 A-2 A-4 A-5 A-7 | B-1 B-2 B-3 B-4 B-5 B-6(equiv) | C-1 C-2 C-3 C-4
+  D-1 D-2 D-3 D-4 D-5 | E-3c(BUY half) | F-1 F-2
+STILL OPEN (7): A-3 A-6 E-1 E-2 E-3 F-3 G-1 G-2 G-3
+  A-3/F-3  panel rendering - needs ONE SCREENSHOT. No log can settle it. Cheapest open row.
+  A-6      TP removal (set to 0) must NOT be adopted. One edit on any live sequence.
+  E group  trailing / BE interaction - never enabled in any b59 run.
+  G group  kill / restart-under-load.
+*** A-7 WAS THE ROW BLOCKING THE SEAL AND IT IS NOW OBSERVED AND RECORDED, WHICH IS WHAT THE
+ROW ASKED FOR. *** Nothing outstanding is both untested and touched by the b59 delivery.
+The seal remains Jeff's word to give.
+
+SEPARATELY OWED, NOT AN R7 ROW: the GBPJPY.s deadband run (defect R2-A verification).

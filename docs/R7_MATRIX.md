@@ -7,8 +7,10 @@
 #         GATE 4 PART 3 2026-12-02: THE BUY SEQUENCE. A-4 PASS - the b57 sign fix
 #         confirmed on the BUY side, negative AND positive control in one sequence.
 #         23 of 31 rows PASS. D23 CONFIRMED LIVE. ZERO FINDINGS in 3 audit sessions.
-#         STILL OPEN (8): A-3 A-6 A-7 E-1 E-2 E-3 F-3 G-1 G-2 G-3 -> A-7 IS THE ONE
-#         THAT BLOCKS THE SEAL (the SL branch has never executed under b59).
+#         A-7 SETTLED 2026-12-02 on XAUUSD.s: 24 of 31 PASS. The SL branch has now
+#         executed under b59 and all three D16-C branches were observed.
+#         STILL OPEN (7): A-3 A-6 E-1 E-2 E-3 F-3 G-1 G-2 G-3. NOTHING OUTSTANDING IS
+#         BOTH UNTESTED AND TOUCHED BY THE b59 DELIVERY. Seal is Jeff's word.
 # Raised: 2026-11-30, live EURUSD.s ticket 1106917358 (journal evidence).
 # Build under test when the defect was found: b58, 81491bf1831dcd4f, 6344 lines.
 
@@ -116,7 +118,7 @@ that must be bit-identical after the change.
 | A-4 | *** ROW TEXT CORRECTED 2026-12-02 BEFORE TESTING: originally said "as A-1" (InitialTP 0), which CANNOT reach the branch - with baseTP <= 0 the classifier takes the b58 absent-baseline INFO branch and never evaluates dir*(candTP-baseTP). Requires InitialTP NON-ZERO. *** InitialTP 300, BUY | Set TP CLOSER to price, then FARTHER | MUST take INFO on the closer edit (no point figure) and WARN with a correct 3-digit delta on the farther one (E-3c BUY half, untested since b57) | PASS b59 2026-12-01 23:26/23:27 - 1.08843 (was 1.08921) INFO, 78 pts closer, dir*(delta) = -0.00078 < tol so RISK silent; then 1.09229 RISK 386 pts exact. Negative AND positive control in one sequence; zero six-digit figures. |
 | A-5 | InitialTP 0. L1 opened, NOTHING edited | 10+ ticks pass | MUST-NOT log any ADOPTED (search for it) - a 0/0 ticket must stay unclassified | PASS b59 (absence) - 3 ADOPTED total, each traceable to a hand edit; none on an unedited tick |
 | A-6 | InitialTP 0, L1 + manual TP owned | Remove the TP by hand (set to 0) | MUST-NOT adopt the removal. Removals are never adopted (D3/M1) | OPEN |
-| A-7 | InitialTP 0, DD cap ARMED (boundary exists), L1 never dressed by the EA | Set SL by hand | MUST classify against the boundary per D17, or MUST-NOT fire at all - EITHER is acceptable, but the behaviour MUST be OBSERVED AND RECORDED, never assumed. Added as a Gate 3 amendment: the TP bypass lets the SL branch run on tickets it previously could not reach. | OPEN |
+| A-7 | InitialTP 0, DD cap ARMED (boundary exists), L1 never dressed by the EA | Set SL by hand | MUST classify against the boundary per D17, or MUST-NOT fire at all - EITHER is acceptable, but the behaviour MUST be OBSERVED AND RECORDED, never assumed. Added as a Gate 3 amendment: the TP bypass lets the SL branch run on tickets it previously could not reach. | PASS b59 2026-12-02 XAUUSD.s - THREE branches observed, not two: TIGHTEN 3563.67 ADOPTED citing D17 (9253 pts, loss $37.19 exact); WIDEN-inside-cap 3542.09 ADOPTED with RISK WARN ($21.58 = 2158 pts exact, loss $58.77); WIDEN-beyond 3381.72 REFUSED per D16-C (would cost $219.14 vs $129.82 cap). baseSL fell through to the boundary (Structure read `at SL -129.72`, first non-n/a in any b59 run) = D17 LIVE. mpp derived back out of the log = $1.0000/pt/lot exactly, matching the Gate 1 prediction. NOTE: run on the PERCENT cap ($129.82), not the planned $5 USD cap. |
 
 ### B - THE L2 TAKEOVER (the original E9-R4 defect, Jeff's stated requirement)
 
