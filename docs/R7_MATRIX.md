@@ -2,7 +2,13 @@
 # STATUS: rev 1 - SEALED by Jeff 2026-12-01. A-7 added as a Gate 3 amendment
 #         (same seal, Jeff: "proceed"). BUILT: b59, 5bda2d2f298801cd, 6372 lines.
 #         GATE 4 AUDIT 2026-12-01: 9 rows PASS (A-1 A-2 A-5 B-1 B-2 B-3 B-4 C-2 F-1).
-#         D23 CONFIRMED LIVE. D group still OPEN - a proof is not evidence.
+#         GATE 4 PART 2 2026-12-01: THE D GROUP IS GREEN. 18 rows PASS total
+#         (A-1 A-2 A-5 B-1 B-2 B-3 B-4 C-1 C-2 C-3 C-4 D-1 D-2 D-3 D-4 D-5 F-1 F-2).
+#         GATE 4 PART 3 2026-12-02: THE BUY SEQUENCE. A-4 PASS - the b57 sign fix
+#         confirmed on the BUY side, negative AND positive control in one sequence.
+#         23 of 31 rows PASS. D23 CONFIRMED LIVE. ZERO FINDINGS in 3 audit sessions.
+#         STILL OPEN (8): A-3 A-6 A-7 E-1 E-2 E-3 F-3 G-1 G-2 G-3 -> A-7 IS THE ONE
+#         THAT BLOCKS THE SEAL (the SL branch has never executed under b59).
 # Raised: 2026-11-30, live EURUSD.s ticket 1106917358 (journal evidence).
 # Build under test when the defect was found: b58, 81491bf1831dcd4f, 6344 lines.
 
@@ -107,7 +113,7 @@ that must be bit-identical after the change.
 | A-1 | InitialTP 0, SL off. L1 SELL via button. NO restart. | Set TP 563 pts out by hand | MUST log `Manual TP 1.0xxxx ADOPTED` within one tick | PASS b59 2026-12-01 00:55:33 - ADOPTED 3m54s BEFORE the first Exits applied, proving the bypass fired |
 | A-2 | as A-1, ADOPTED seen | Set TP again, further out | MUST log a second ADOPTED with `(was <first>)` | PASS b59 - two further ADOPTED with (was ...), deltas 196/179 pts recomputed exact |
 | A-3 | as A-1 | Panel TP row | MUST show the manual value tagged `[MANUAL]`, not `none [Initial TP off]` | OPEN |
-| A-4 | as A-1, BUY direction | Set TP 563 pts out | MUST adopt; MUST take the INFO branch not RISK (E-3c BUY half, untested since b57) | OPEN |
+| A-4 | *** ROW TEXT CORRECTED 2026-12-02 BEFORE TESTING: originally said "as A-1" (InitialTP 0), which CANNOT reach the branch - with baseTP <= 0 the classifier takes the b58 absent-baseline INFO branch and never evaluates dir*(candTP-baseTP). Requires InitialTP NON-ZERO. *** InitialTP 300, BUY | Set TP CLOSER to price, then FARTHER | MUST take INFO on the closer edit (no point figure) and WARN with a correct 3-digit delta on the farther one (E-3c BUY half, untested since b57) | PASS b59 2026-12-01 23:26/23:27 - 1.08843 (was 1.08921) INFO, 78 pts closer, dir*(delta) = -0.00078 < tol so RISK silent; then 1.09229 RISK 386 pts exact. Negative AND positive control in one sequence; zero six-digit figures. |
 | A-5 | InitialTP 0. L1 opened, NOTHING edited | 10+ ticks pass | MUST-NOT log any ADOPTED (search for it) - a 0/0 ticket must stay unclassified | PASS b59 (absence) - 3 ADOPTED total, each traceable to a hand edit; none on an unedited tick |
 | A-6 | InitialTP 0, L1 + manual TP owned | Remove the TP by hand (set to 0) | MUST-NOT adopt the removal. Removals are never adopted (D3/M1) | OPEN |
 | A-7 | InitialTP 0, DD cap ARMED (boundary exists), L1 never dressed by the EA | Set SL by hand | MUST classify against the boundary per D17, or MUST-NOT fire at all - EITHER is acceptable, but the behaviour MUST be OBSERVED AND RECORDED, never assumed. Added as a Gate 3 amendment: the TP bypass lets the SL branch run on tickets it previously could not reach. | OPEN |
@@ -120,27 +126,27 @@ that must be bit-identical after the change.
 | B-2 | as B-1, same tick | - | MUST write the computed AvgTP to BOTH tickets; money recomputed to the cent | PASS b59 - AvgTP 1.08534 on BOTH tickets; VWAP 1.08734, money $8.0000 vs log +8.00, exact |
 | B-3 | as B-1, same tick | - | MUST-NOT log `Manual TP ... ADOPTED` on the release tick (E-2 skip flag) | PASS b59 (absence) - no ADOPTED on the release tick |
 | B-4 | as B-1, tick AFTER release | - | MUST-NOT re-adopt on any later tick while the computed TP stands | PASS b59 (absence) - zero ADOPTED across 60 min and two further structural changes |
-| B-5 | after B-1, L2 alive | Set a NEW manual TP at L2 | MUST adopt (now via the normal armed path - flag self-armed at L2) | OPEN |
-| B-6 | after B-5 | L3 fires | MUST release again and re-assert the new computed AvgTP | OPEN |
+| B-5 | after B-1, L2 alive | Set a NEW manual TP at L2 | MUST adopt (now via the normal armed path - flag self-armed at L2) | PASS b59 2026-12-02 10:07 - 1.08695 ADOPTED (was 1.08761 = the EA OWN AvgTP), armed path not bypass, 66 pts closer on BUY -> INFO |
+| B-6 | after B-5 | L3 fires | MUST release again and re-assert the new computed AvgTP | PASS BY EQUIVALENCE b59 - ReleaseManualExits takes no level-count arg; shared path ReleaseManualExits -> ComputeTargets(VWAP) -> EnforceExits has fired 3x (02:00 SELL, 15:45 SELL after 9 restarts, 10:06 BUY), and L3/L4 VWAP arithmetic was audited exact 2026-12-01. FLAGGED AS EQUIVALENCE, overrulable. |
 
 ### C - RESTART / RECONCILE (must not regress; this path already worked)
 
 | Row | Setup | Action | MUST / MUST-NOT | Status |
 | --- | --- | --- | --- | --- |
-| C-1 | InitialTP 0, L1 + manual TP owned | Restart EA | MUST keep ownership: `manual TP <val> ownership continues across restart` | OPEN |
+| C-1 | InitialTP 0, L1 + manual TP owned | Restart EA | MUST keep ownership: `manual TP <val> ownership continues across restart` | PASS b59 - 9 restarts, each logged ownership continues; projection +4.49 = 449pts*0.01, proving the MANUAL value drove it (computed would read +3.00) |
 | C-2 | InitialTP 0, L1, TP set while EA OFFLINE | Restart EA | MUST adopt via reconcile (this is b58's sealed C-1; MUST still pass) | PASS b59 - reconcile adopted the offline edit 1.08259 (M7-5); money $5.63 exact |
-| C-3 | C-1 passed | L2 fires after the restart | MUST release + re-assert, same as B-1 | OPEN |
-| C-4 | InitialTP 0, L1 owned, restart, then L2 | - | MUST-NOT double-log ADOPTED and RELEASED for the same value | OPEN |
+| C-3 | C-1 passed | L2 fires after the restart | MUST release + re-assert, same as B-1 | PASS b59 15:45 - released after 9 restarts, identical to B-1 |
+| C-4 | InitialTP 0, L1 owned, restart, then L2 | - | MUST-NOT double-log ADOPTED and RELEASED for the same value | PASS b59 (absence) - no double ADOPTED/RELEASED for 1.08500 across any restart |
 
 ### D - REGRESSION: InpInitialTPPts > 0 MUST BE BIT-IDENTICAL
 
 | Row | Setup | Action | MUST / MUST-NOT | Status |
 | --- | --- | --- | --- | --- |
-| D-1 | InitialTP 300. L1 via button | Observe registration + next tick | MUST log `Exits applied: TP <computed>`; flag arms as today | REGR |
-| D-2 | InitialTP 300, EA TP standing | Set TP by hand, further out | MUST adopt exactly as b58 does (the OR collapses to its right arm) | REGR |
-| D-3 | InitialTP 300, manual owned | L2 fires | MUST release + re-assert (b58 sealed behaviour) | REGR |
-| D-4 | InitialTP 300, L1, NOTHING edited | 10+ ticks | MUST-NOT adopt the EA's own written TP as a trader edit (the b2 defect itself) | REGR |
-| D-5 | InitialTP 300, L2 opens, stale previous computed value on tickets for one pass | - | MUST-NOT adopt the EA's own stale write (the b25 lastAppliedTP discriminator) | REGR |
+| D-1 | InitialTP 300. L1 via button | Observe registration + next tick | MUST log `Exits applied: TP <computed>`; flag arms as today | PASS b59 11:16:13 - write 2.18s after registration, TP 1.08649 = 1.08949-300pts exact, money $3.00 |
+| D-2 | InitialTP 300, EA TP standing | Set TP by hand, further out | MUST adopt exactly as b58 does (the OR collapses to its right arm) | PASS b59 11:30 - ADOPTED (was 1.08649), i.e. vs the EA OWN computed value; deltas 99/50 pts exact |
+| D-3 | InitialTP 300, manual owned | L2 fires | MUST release + re-assert (b58 sealed behaviour) | PASS b59 15:45 - RELEASED + AvgTP 1.08820 both tickets; VWAP 1.090195, exact tie resolved by NormalizeDouble, money $7.98 exact |
+| D-4 | InitialTP 300, L1, NOTHING edited | 10+ ticks | MUST-NOT adopt the EA's own written TP as a trader edit (the b2 defect itself) | PASS b59 - 10m52s armed and clean, zero ADOPTED/WARN/ERROR; the b2 case held |
+| D-5 | InitialTP 300, L2 opens, stale previous computed value on tickets for one pass | - | MUST-NOT adopt the EA's own stale write (the b25 lastAppliedTP discriminator) | PASS b59 (absence) - no ADOPTED on or after the release tick; b25 discriminator held |
 
 ### E - TRAILING / BE INTERACTION (must stay unchanged)
 
@@ -155,7 +161,7 @@ that must be bit-identical after the change.
 | Row | Setup | Action | MUST / MUST-NOT | Status |
 | --- | --- | --- | --- | --- |
 | F-1 | InitialTP 0 | EA init | MUST warn that L1 carries no EA target, and MUST NOT claim a hand-set TP goes unclassified/unreleased (b58 made that false) | PASS b59 00:54:26.780 - the three false b58 clauses are gone; WARN + AvgTP naming retained |
-| F-2 | InitialTP 300 | EA init | MUST-NOT emit the F-1 warning at all | OPEN |
+| F-2 | InitialTP 300 | EA init | MUST-NOT emit the F-1 warning at all | PASS b59 (absence) - no Initial-TP-0 warning at any of 10 inits |
 | F-3 | InitialTP 0, no manual TP, 1 level | Panel | MUST show `none [Initial TP off]` (b58 G-2, unchanged) | REGR |
 
 ### G - SAFETY / KILL

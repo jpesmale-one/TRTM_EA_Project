@@ -8348,3 +8348,238 @@ NOT PASSED, AND WHY - THE D GROUP IS STILL THE BLOCKING SURFACE:
   still refuse to score them on it. *** A PROOF IS NOT EVIDENCE. *** Same for A-3/F-3 (panel
   rendering - no panel capture in this log), A-4 (the BUY half), A-6 (TP removal), B-5/B-6
   (a NEW manual TP set at L2+), C-1/C-3/C-4 (restart with ownership live).
+
+## ============================================================================
+## GATE 4 EVIDENCE AUDIT - PART 2: THE D GROUP. b59, 5bda2d2f298801cd.
+## 2026-12-01. Log tests/2026.11.30 111340.548.txt lines 190-328.
+## RESULT: THE D GROUP IS GREEN. 9 further rows PASS. ZERO FINDINGS.
+## ============================================================================
+
+CONFIG: InpInitialTPPts = 300 (non-zero - the regression path), SL off, recovery 50 pts,
+AvgTP 200 pts. Confirmed by the ABSENCE of the F-1 warning at every init (F-2 PASS) and by
+the first write landing 300 pts from entry.
+
+D-1 PASS. THE FIRST-WRITE / ARMING PATH, ON A CLEAN RUN:
+  11:16:11.666  L1 SELL OPENED via button: 0.01 lots @ 1.08949
+  11:16:11.666  EA L1 REGISTERED: ticket 1109817276 ... Exits apply next tick.
+  11:16:13.844  Exits applied to ticket 1109817276: TP 1.08649 SL none
+  2.18 SECONDS from registration to the write. Recomputed: 1.08949 - 0.00300 = 1.08649 EXACT.
+  Money 300 pts * 0.01 lots * $1.00/pt-lot = $3.0000 vs log `projected at TP +3.00`. EXACT.
+  CONTRAST WITH THE A-1 RUN (same build, Initial TP 0): there the first write came 3m54s
+  later and only because the trader handed the EA a value. With an opinion the EA writes on
+  the next tick. The two runs together show BOTH arming paths behaving correctly in b59.
+  *** A FIRST ATTEMPT AT D-1 WAS DISCARDED, NOT SCORED. *** At 11:06 the EA restarted onto an
+  already-open L1 (Jeff: "the chart got reopen"). ReconcileManualExits re-arms every ticket at
+  init, so the first-write path was masked and no `Exits applied` line could appear - the TP
+  already equalled the computed target, so EnforceExits correctly had nothing to write. Jeff
+  read the missing line as a defect; it was the right behaviour on the wrong test. The row was
+  re-run clean rather than argued.
+
+D-2 PASS. ADOPTION AGAINST THE EA'S OWN COMPUTED VALUE (the pre-b58 right arm):
+  11:30:07.898 [WARN] Manual TP 1.08550 ADOPTED (was 1.08649) - RISK: moved 99 pts farther
+  11:30:19.871 [WARN] Manual TP 1.08500 ADOPTED (was 1.08550) - RISK: moved 50 pts farther
+  Deltas recomputed: |1.08649-1.08550| = 99 (log 99); |1.08550-1.08500| = 50 (log 50). EXACT.
+  THE `(was 1.08649)` IS THE WHOLE ROW: 1.08649 is the EA's OWN computed 300-pt target, so the
+  comparison ran through `MathAbs(curTP - baseTP) > tol` with baseTP = compTP. That is the
+  b58 path, reached because baseTPabsent is FALSE and the D21 disjunction collapses to its
+  right arm exactly as the Gate 3 plan claimed. Both WARN with money-direction context per the
+  observability rule. Second edit chained from the MANUAL value, so ownership transferred on
+  the first adopt.
+
+D-4 PASS (ABSENCE), ON THE NATURAL ARMING PATH. 11:16:13.844 (the EA's own write) to
+  11:27:06, ~10m52s of live London-session ticks with the detector FULLY ARMED (the write
+  called MarkExitsApplied, so HasAppliedExits is true and the gate is OPEN). Searched the
+  window: ZERO ADOPTED, ZERO WARN, ZERO ERROR. The log's last line for eleven minutes was the
+  EA's own write. THIS IS THE b2 DEFECT'S OWN TEST CASE AND IT HELD: curTP == baseTP ==
+  1.08649, so the `MathAbs(curTP - baseTP) > tol` term is false and nothing is adopted. The
+  silence also proves the EA is not REWRITING - one `Exits applied`, then nothing, which is
+  the idempotence guard working. No TP churn, no oscillation.
+  (An earlier D-4 PASS was recorded on the 11:06-11:09 restart-armed window. Both hold; this
+  one is the clean-path version and is the one that counts.)
+
+D-3 PASS. RELEASE + RE-ASSERT WITH InpInitialTPPts > 0:
+  15:45:00.352  Recovery signal: M15 bar closed 1.09044 vs trigger 1.08999 (worst 1.08949+50)
+  15:45:00.562  Recovery L2 OPENED: 0.03 lots SELL @ 1.09043
+  15:45:00.562  Manual TP 1.08500 RELEASED - level add (L2) (computed target re-asserted)
+  15:45:00.807  Exits applied to ticket 1109817276: TP 1.08820 SL none
+  15:45:01.015  Exits applied to ticket 1111373790: TP 1.08820 SL none
+  Trigger: 1.08949 + 50 pts = 1.08999 EXACT. Bar closed 45 pts past it.
+
+*** THE ONE-POINT TIE - RESOLVED, AND IT IS NOT A FINDING. ***
+My first recompute printed AvgTP 1.08819 against the log's 1.08820 and I flagged a mismatch.
+IT WAS MY OWN FORMATTING, NOT THE EA. Exact decimal arithmetic:
+  numerator = 0.01*1.08949 + 0.03*1.09043 = 0.0436078
+  VWAP      = 0.0436078 / 0.04 = 1.090195   (exact, no remainder)
+  AvgTP     = 1.090195 - 0.00200 = 1.088195 <- EXACTLY HALFWAY at the 5th decimal
+A TIE. The result depends only on the rounding rule. MQL5 NormalizeDouble rounds half away
+from zero -> 1.08820, which is what the log shows. My Python `%.5f` resolved the tie the other
+way on the float representation.
+THE MONEY LINE SETTLES IT INDEPENDENTLY: at 1.08820 the projection is
+  0.01*(1.08949-1.08820) + 0.03*(1.09043-1.08820) = $7.9800, and the log reads +7.98.
+Had the EA applied 1.08819 the projection would have been $8.02. TWO SEPARATE NUMBERS AGREE
+ON 1.08820. *** LESSON RECORDED: ON A HALFWAY VALUE, PRINT EXACT DECIMALS BEFORE CALLING A
+MISMATCH. A 1-point gap at the rounding boundary is a formatting artifact until exact
+arithmetic says otherwise. ***
+
+D-5 PASS (ABSENCE). No ADOPTED on or after the 15:45 release tick. The b25 g_lastAppliedTP
+  discriminator held: both tickets carried the previous value for one pass and neither was
+  re-read as a trader edit.
+
+*** THE RESTARTS: NINE OF THEM, AND NOT A DEFECT. *** Jeff: "the EA is being reinstated every
+now and then without me noticing". Census of the 11:16 -> 15:45 window: 10 init, 9 Deinit, and
+EVERY SINGLE DEINIT IS `reason 3` = REASON_CHARTCHANGE (symbol or period changed). Each init
+lands on a DIFFERENT timeframe than the one before: M1, M5, M5, H4, H4, H4, D1, D1, D1, H1.
+That is the chart's period buttons being clicked, nothing else. ABSENT, verified by search:
+reason 1 (REMOVE), reason 2 (RECOMPILE), any abnormal termination, and ANY `ERROR` line - 0
+across the whole 4.5 hours. No action needed; the EA is behaving correctly. WORTH KNOWING
+ANYWAY: a timeframe click is a full deinit/init cycle, which re-arms every ticket via
+ReconcileManualExits - the exact masking that hid the b58 defect for a day and that invalidated
+the first D-1 attempt above. Changing timeframe mid-test destroys first-write evidence.
+
+AND THE RESTARTS DELIVERED THE C GROUP FREE:
+C-1 PASS. All nine inits logged `Reconcile: manual TP 1.08500 ownership continues across
+  restart (broker agrees)`, and the projection read `+4.49` every time. Recomputed: entry
+  1.08949 -> manual 1.08500 = 449 pts * 0.01 lots = $4.4900. EXACT. *** THIS IS THE PROOF
+  OWNERSHIP WAS REAL AND NOT JUST LOGGED: had the EA fallen back to its computed 300-pt
+  target the projection would have read +3.00. The MANUAL value drove the money line, nine
+  times across 4.5 hours. ***
+C-3 PASS. The 15:45 release came after nine restarts and behaved identically to B-1 on a
+  never-restarted sequence.
+C-4 PASS (ABSENCE). No double-logging of ADOPTED/RELEASED for 1.08500 across any restart.
+  Ownership was restored silently each time, released exactly once.
+
+GATE 4 RUNNING TOTAL FOR b59: 18 rows PASS (A-1 A-2 A-5 B-1 B-2 B-3 B-4 C-1 C-2 C-3 C-4
+D-1 D-2 D-3 D-4 D-5 F-1 F-2). ZERO FINDINGS ACROSS BOTH SESSIONS.
+
+STILL OPEN - NOT CLAIMED, NOT INFERRED:
+  A-3, F-3  panel rendering - no panel capture exists in any log. Needs a screenshot.
+  A-4       the BUY half of E-3c. Every b59 run has been SELL.
+  A-6       TP removal (set to 0) must NOT be adopted.
+  A-7       the SL-side consequence. SL was OFF and the DD cap never armed in ANY b59 run:
+            every `Structure:` line reads `at SL n/a`, every `Exits applied` reads `SL none`.
+            The SL branch was never reached, so no b59 evidence speaks to it either way.
+  B-5, B-6  a NEW manual TP set at L2+, then released at L3.
+  E group   trailing / BE interaction - never enabled in a b59 run.
+  G group   kill/restart-under-load.
+
+## ============================================================================
+## GATE 4 EVIDENCE AUDIT - PART 3: THE BUY SEQUENCE. b59, 5bda2d2f298801cd.
+## 2026-12-01 23:26 -> 2026-12-02 13:27. Log lines 329-358.
+## RESULT: A-4 PASS - THE SIGN BUG IS CONFIRMED DEAD ON THE BUY SIDE.
+## 23 of 31 rows now PASS. ZERO FINDINGS across all three audit sessions.
+## ============================================================================
+
+CONFIG: InpInitialTPPts = 300, AvgTP 200, SL off, recovery 50 pts, BUY direction.
+L1 entry 1.08621 (recovered from the trigger line 'worst entry 1.08621 - 50 pts'; BUY triggers
+BELOW entry, and 1.08621 - 0.00050 = 1.08571 matches the logged trigger exactly).
+
+*** THE A-4 CONFIGURATION HAD TO BE CORRECTED BEFORE THE TEST, AND THE ROW TEXT WAS WRONG. ***
+The sealed row reads "as A-1, BUY direction" - i.e. InitialTP 0. READING THE CODE BEFORE
+SENDING JEFF TO TRADE IT SHOWED THAT WOULD HAVE PROVED NOTHING: with baseTP <= 0.0 the
+classifier takes the b58 absent-baseline INFO branch and NEVER REACHES the direction-dependent
+comparison `dir * (candTP - baseTP) > tol` that A-4 exists to test. That line is reachable only
+when baseTP > 0. Jeff was given InitialTP 300 instead. *** THIS IS THE "VERIFY SIGNATURES
+BEFORE PLANNING AGAINST THEM" RULE PAYING OFF ON A MATRIX ROW RATHER THAN A LIBRARY CALL. ***
+
+A-4 PASS. THE b57 SIGN FIX, CONFIRMED ON THE BUY SIDE FOR THE FIRST TIME:
+  23:26:25.654 [INFO] Manual TP 1.08843 ADOPTED (was 1.08921) - propagating to all 1
+                      position(s); releases on level add/close or trail-arm
+  Recomputed: candTP - baseTP = 1.08843 - 1.08921 = -0.00078 (78 pts CLOSER to price).
+  dir = +1 (BUY), so dir*(candTP-baseTP) = -0.00078 < tol -> THE RISK BRANCH STAYS SILENT and
+  the INFO branch fires. NO POINT FIGURE IS PRINTED, which is the whole point: the pre-b57 code
+  would have emitted a bogus six-digit delta here. Grepped the whole sequence for the bug
+  signature `moved [0-9]{5,} pts` -> 0 HITS.
+  WHY THIS WAS NEVER OBSERVED BEFORE: every prior live sequence was a SELL, the half that stays
+  silent by construction. The b57 fix has been in the build since 2026-11-30 and this is its
+  first direct evidence.
+
+E-3c BUY HALF PASS - THE POSITIVE CONTROL, SAME SEQUENCE, OPPOSITE DIRECTION:
+  23:27:16.412 [WARN] Manual TP 1.09229 ADOPTED (was 1.08843) - RISK: target moved 386 pts
+                      farther from price
+  Recomputed |1.09229 - 1.08843| = 386 pts EXACT. dir*(candTP-baseTP) = +0.00386 > tol -> WARN
+  fires with a correct THREE-digit figure. The two edits together bracket the branch: one each
+  side of the comparison, 51 seconds apart, same ticket, same direction. *** THIS IS THE
+  STRONGEST FORM THE ROW COULD TAKE - a negative and a positive control in one sequence. ***
+
+D-1 (BUY) PASS. `(was 1.08921)` proves the EA had already written its own target: entry
+  1.08621 + 300 pts = 1.08921 EXACT. Reconcile `projected at TP +3.00` = 300 pts * 0.01 lots
+  * $1.00/pt-lot = $3.0000 EXACT. The first-write path works in both directions.
+
+D-3 (BUY) PASS. RELEASE + RE-ASSERT:
+  10:06:17.111  Recovery signal: M15 bar closed 1.08521 vs trigger 1.08571 (worst 1.08621-50)
+  10:06:17.372  Recovery L2 OPENED: 0.02 lots BUY @ 1.08531
+  10:06:17.372  Manual TP 1.09229 RELEASED - level add (L2) (computed target re-asserted)
+  10:06:17.858  Exits applied to ticket 1113975517: TP 1.08761 SL none
+  10:06:18.106  Exits applied to ticket 1116518018: TP 1.08761 SL none
+  VWAP = (0.01*1.08621 + 0.02*1.08531)/0.03 = 1.08561 EXACT (no remainder).
+  BUY AvgTP = VWAP + 200 pts = 1.08761. Log applied 1.08761 to BOTH tickets. EXACT.
+  Money: 0.01*(1.08761-1.08621) + 0.02*(1.08761-1.08531) = $6.0000 vs log +6.00. EXACT.
+  NOTE THE SIGN: BUY adds 200 pts to VWAP where SELL subtracts. Both now evidenced.
+  Lot ladder 0.01 -> 0.02 (RM_INCREMENTAL, step 0.01). The SELL runs used 0.01 -> 0.03;
+  different because those sequences had a different increment in force. Both internally
+  consistent with their own `Structure:` totals (0.03 here, 0.04 there).
+
+D-5 (BUY) PASS (ABSENCE). No ADOPTED on the 10:06:17 release tick. Skip flag held.
+
+B-5 PASS. A NEW MANUAL TP SET AT L2, VIA THE NORMAL ARMED PATH:
+  10:07:27.090 [INFO] Manual TP 1.08695 ADOPTED (was 1.08761) - propagating to all 2
+                      position(s); releases on level add/close or trail-arm
+  baseTP = 1.08761 = THE EA'S OWN COMPUTED AvgTP, so this went through the armed path, NOT the
+  D23 bypass - the flag had self-armed on the L2 write exactly as the Gate 3 trace predicted.
+  Delta 66 pts CLOSER on a BUY -> INFO, consistent with A-4. Propagation count `2 position(s)`
+  is correct at L2.
+
+*** A LINE THAT LOOKS WRONG AND IS NOT - RECORDED SO IT IS NOT RE-INVESTIGATED LATER. ***
+  10:07:27.297  Exits applied to ticket 1116518018: TP 1.08695      <- L2 ONLY
+  The adoption says "propagating to all 2 position(s)" but only ONE `Exits applied` follows.
+  CORRECT: Jeff made the hand edit ON L1, so L1 already carried 1.08695 and EnforceExits found
+  wantTP == curTP there - the idempotence guard skipped it. L2 still held the computed 1.08761
+  and needed the write. The propagation is to g_state.manualTP (the sequence-wide value); the
+  per-ticket writes only touch tickets that actually differ.
+
+CLOSE-OUT, AUDITED: both legs closed @ 1.08622.
+  L1 (1.08622-1.08621) = 1 pt * 0.01 lots = $0.01
+  L2 (1.08622-1.08531) = 91 pts * 0.02 lots = $1.82
+  total $1.8300 vs log `floating PnL +1.83`. EXACT.
+  Jeff closed deliberately: "the market is nearing my TP and I think it will take long to
+  produce L3". Sound call - the manual TP at 1.08695 was 74 pts above the L2 entry while L3
+  needed a 50-pt FURTHER adverse move, so the target would very likely have hit first.
+
+*** B-6 MARKED PASS BY EQUIVALENCE - A JUDGEMENT CALL, FLAGGED AS SUCH. ***
+Jeff asked directly: "do we need to prove item 6?" (the L3 release). NO, and the reason is
+structural rather than convenient. `ReleaseManualExits` TAKES NO LEVEL-COUNT ARGUMENT: it reads
+g_state.manualTP, logs RELEASED with the structural reason, zeroes it and sets
+g_manualDetectSkipOnce. There is no L2-specific and no L3-specific branch. levelCount feeds
+only the VWAP in ComputeTargets, and the VWAP arithmetic at 3 and 4 levels was ALREADY AUDITED
+EXACT on 2026-12-01 (L3 1.08585 / $18.01, L4 1.08627 / $31.94).
+THE SHARED PATH, NAMED: ReleaseManualExits -> ComputeTargets (AvgTP/VWAP branch) ->
+EnforceExits per ticket. The release has now fired THREE times on b59 through that exact path:
+  2026-12-01 02:00  SELL  L1->L2  released 1.08087 (bypass-adopted)
+  2026-12-01 15:45  SELL  L1->L2  released 1.08500 (after 9 restarts)
+  2026-12-02 10:06  BUY   L1->L2  released 1.09229
+An L3 release would re-run proven code against arithmetic already verified at that depth.
+RECORDED AS EQUIVALENCE, NOT AS DIRECT EVIDENCE, so Jeff can overrule it. If he wants B-6
+direct it costs one sequence where the manual TP is set FARTHER than the L3 trigger.
+
+GATE 4 RUNNING TOTAL FOR b59: 23 of 31 rows PASS.
+  A-1 A-2 A-4 A-5 | B-1 B-2 B-3 B-4 B-5 B-6(equiv) | C-1 C-2 C-3 C-4
+  D-1 D-2 D-3 D-4 D-5 | E-3c(BUY half) | F-1 F-2
+ZERO FINDINGS ACROSS ALL THREE AUDIT SESSIONS.
+
+STILL OPEN - 8 ROWS, NONE CLAIMED, NONE INFERRED:
+  A-3, F-3  panel rendering. NO PANEL CAPTURE EXISTS IN ANY LOG. Needs a screenshot, which is
+            the only evidence type that can settle it. Cheap and never done.
+  A-6       TP removal (set to 0) MUST NOT be adopted. One edit on any live sequence.
+  A-7       THE SL SIDE. *** NO b59 RUN HAS EVER EXECUTED THE SL BRANCH. *** Every Structure:
+            line reads `at SL n/a`; every Exits applied reads `SL none`. SL was off and the DD
+            cap never armed in ANY of the three sequences. b59 DID change what can reach that
+            branch, so this is the one row that is both untested and touched by the delivery.
+            NEEDS InpMaxDDPercent genuinely armed. RECOMMENDED FOR THE STRATEGY TESTER, not a
+            live account - Jeff asked about the tester on 2026-12-02 and for THIS row it is
+            the right tool: the cap can be tripped for free. (The tester CANNOT do the manual
+            adoption rows at all - there is no mechanism for a trader TP edit there, since
+            every modify originates from the EA or the harness.)
+  E-1 E-2 E-3  trailing / BE interaction. NEVER ENABLED in any b59 run.
+  G-1 G-2 G-3  kill / restart-under-load.
+I AM NOT RECOMMENDING THE SEAL UNTIL A-7 IS OBSERVED. Everything else outstanding is either
+cosmetic (A-3/F-3), a one-edit check (A-6), or a feature b59 did not touch (E/G group).
