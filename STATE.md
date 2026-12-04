@@ -9391,3 +9391,232 @@ so appends use CRLF. Not normalising a 677 KB record file as a side effect of an
   - The E-1/E-3 TP half (one live sequence: InitialTP 0 + trailing armed + a hand TP edit).
   - STM v4.02 gaps 1, 2, 4 in Jeff's stated order. THIS FEATURE IS THE PICKUP WORK; the
     numbered gaps remain separate.
+
+## ============================================================================
+## *** GATE 1 SEALED 2026-12-04: MULTI-LEVEL ENTRY STACK (feature STACK-1). ***
+## A SECOND, SEPARATE FEATURE - NOT part of MMT-2. Same end state (a multi-level
+## sequence from one action), different code site, different failure modes.
+## Build of record b59 5bda2d2f298801cd UNCHANGED. No code written.
+## ============================================================================
+
+FEATURE INTENT, JEFF VERBATIM (2026-12-04):
+  "can we also add an option in the EA itself to place multiple levels on 1 go? for example,
+  I can decide how many levels will be opened when I press Buy or Sell. If I input for example
+  3 then when I press Buy or Sell it will Open L1, L2, L3 with the same lot as the initial lot
+  entry. basically I'm trying to replicate what the mobile adoption can do in the UI in MT5"
+
+CONFIG IN THE SCREENSHOT THAT DROVE THE QUESTIONS (panel, XAUUSD.sc, TRTM b59):
+  Magic 725639 | Risk mode Fixed 0.05 | L1 lot 0.05 | Recovery ON - Def-Incr +0.02 /2
+  Interval 500 pts - max | DD Reduce T1 150pts + T2 1.0% + T3 200pts | FLAT
+  *** NOTE the magic is 725639 here, NOT the 715358 of the XAUUSD.s killtest preset, and the
+  symbol is XAUUSD.sc not XAUUSD.s. Different chart/symbol - do not conflate the two when
+  reading evidence. ***
+
+## ---------------------------------------------------------------------------
+## WHY THIS IS A SEPARATE FEATURE FROM MMT-2, AND WHY THAT IS GOOD NEWS
+## ---------------------------------------------------------------------------
+Jeff framed it as replicating mobile adoption in the MT5 UI. The END STATE is the same
+(a multi-level sequence opened in one action), but the MECHANISM is the opposite:
+  MMT-2  absorbs EXTERNAL magic-0 UNTAGGED positions the EA did not open.
+  STACK-1 opens the EA's OWN positions, carrying g_magic and real _lN_ tags.
+*** CONSEQUENCE: STACK-1 DOES NOT INHERIT MMT-2's SINGLE-WITNESS EXPOSURE. *** Stack levels
+have TWO witnesses (their _lN_ tag AND the state file), exactly like any EA-opened recovery
+level, so the "absorbed levels exist only in the state file" risk recorded for MMT-2 does not
+apply here. Reconcile can rebuild a stack from tags alone.
+
+## ---------------------------------------------------------------------------
+## THE FOUR LOCKED DECISIONS (ALL FOUR ARE JEFF'S EXPLICIT CHOICES)
+## ---------------------------------------------------------------------------
+S1  *** LOTS: ALL LEVELS AT THE L1 ENTRY LOT. *** A stack of 3 at Entry Lot 0.05 opens
+    0.05 / 0.05 / 0.05, NOT the ladder's 0.05 / 0.07 / 0.09. This is what Jeff asked for
+    verbatim ("with the same lot as the initial lot entry"). It DIVERGES from the recovery
+    ladder by design - see the non-decreasing check below, which is why it is safe.
+S2  *** SPACING: NONE. ALL LEVELS AT MARKET. *** All N fill immediately at the current price;
+    no interval test, no pending orders. This mirrors STM's absorb semantics as Jeff
+    described them ("STM does not check spacing before absorbing it as a respective level").
+    Rejected: interval-spaced pending orders - a materially bigger feature that collides with
+    the sealed P7 rule (one entry path at a time; CountOwnPendingOrders() > 0 refuses a
+    market entry at :5651 and again at ExecuteMarketEntry).
+S3  *** PARTIAL FILL: KEEP WHAT FILLED, LOG ERROR, MANAGE WHAT OPENED. *** If L1-L2 fill and
+    L3 fails, the sequence continues as a 2-level sequence and the ERROR names which level
+    failed. NO ROLLBACK (never auto-close a filled position to undo a stack) and NO RETRY -
+    consistent with the sealed E7 rule already in ExecuteMarketEntry: "no retry, re-arm to
+    try again". The EA opens the missing level later on its own recovery trigger.
+S4  *** CONTROL: AN EA INPUT, NOT A PANEL CONTROL. *** One new input (working name
+    InpEntryStackLevels, default 1 = today's behaviour exactly). Applies to every BUY/SELL
+    press. Rejected: a panel stepper (new persisted panel state, more rows, and the panel is
+    already dense) and input+panel override (largest surface for least gain).
+    *** S4 HAS A SAFETY RATIONALE BEYOND SIMPLICITY: an input PERSISTS IN A .set PRESET.
+    The 2026-12-03 kill-detach fact proved a hard kill detaches the EA and the inputs fall
+    back to SOURCE DEFAULTS on re-attach. A default of 1 means a post-kill re-attach degrades
+    to single-level entry - the SAFE direction. Panel state would have needed its own
+    persistence and its own kill row. ***
+
+## ---------------------------------------------------------------------------
+## VERIFIED AGAINST THE CODE BEFORE SEALING - THE S1 INTERACTION
+## ---------------------------------------------------------------------------
+THE QUESTION S1 RAISES: does a flat-lot stack corrupt the ladder or trip Guard C?
+ANSWER: NO, ON BOTH COUNTS, AND THE REASONS ARE DIFFERENT.
+
+(a) baseLot is NOT disturbed by the stack.
+    RegisterButtonL1 (:5700-ish) sets g_state.baseLot = PositionGetDouble(POSITION_VOLUME)
+    for the FIRST ticket only. AdoptUntrackedLevel - which is how L2/L3 of the stack would
+    register - NEVER writes baseLot (verified: no assignment anywhere in that function).
+    So baseLot stays 0.05, which is exactly MMT-2's D2/Option A property reused here.
+
+(b) Guard C does not fire on Jeff's config, and would not be violated anyway.
+    EntryLotRecoveryConsistent returns true immediately unless InpRecoveryMultMode ==
+    RM_FIXED. The screenshot shows DEFERRED_INCREMENTAL, so the guard is inert.
+    ITS INTENT still matters: it exists so "recovery levels could never be non-decreasing".
+    RECOMPUTED FOR THE SCREENSHOT'S CONFIG (Def-Incr, base 0.05, step +0.02, deferred /2):
+      ComputeLevelLot(4) = base + floor((4-1)/2) * step = 0.05 + 1 * 0.02 = 0.07
+      ComputeLevelLot(5) = 0.05 + floor(4/2) * 0.02     = 0.05 + 2 * 0.02 = 0.09
+    Stack L1-L3 = 0.05 each, then L4 = 0.07, L5 = 0.09. NON-DECREASING. Guard C's intent is
+    satisfied even though the guard itself never runs.
+    *** NOT GENERALISED: this is verified for Def-Incr. RM_MARTINGALE multiplies baseLot and
+    RM_MANUAL indexes a multiplier list; neither was checked against a flat stack. Those are
+    GATE 2 ROWS. A stack under RM_FIXED is the one case where Guard C ACTIVELY fires, and it
+    compares the ENTRY lot against InpFixedRecoveryLot - unchanged by stacking, but it must
+    be evidenced, not assumed. ***
+
+## ---------------------------------------------------------------------------
+## THE SITE THAT CHANGES - FOR GATE 3, NOT NOW
+## ---------------------------------------------------------------------------
+ExecuteMarketEntry (:5700-ish) today:
+  - re-checks levelCount and CountOwnPendingOrders at CONFIRM time (E2/E6)
+  - builds the comment HARD-CODED as "<sym>_l1_<dir>" - this is the ONLY place in the
+    codebase that WRITES a tag (there is no BuildTag function; ParseTag only reads)
+  - one PositionOpen, retcode gate, then FindUntrackedOurL1 -> RegisterButtonL1
+  - on an asynchronous-fill broker it logs INFO and lets the flat-state watcher register
+A stack version loops N times, tagging _l1_ / _l2_ / _l3_, registering the first via
+RegisterButtonL1 and the rest via AdoptUntrackedLevel (which assigns maxLvl+1 anyway).
+HandleEntryClick's two-click ARM/CONFIRM gate (ARM_WINDOW_MS, 10s) and Guards A/B/C are
+reused UNCHANGED - a stack must not bypass the confirm step.
+
+## ---------------------------------------------------------------------------
+## NOT CLAIMED AS SETTLED - GATE 2 ROWS, NOT BLOCKERS
+## ---------------------------------------------------------------------------
+1. A flat stack under RM_MARTINGALE and RM_MANUAL (b above). UNVERIFIED.
+2. A stack under RM_FIXED, where Guard C actively fires. UNVERIFIED.
+3. ASYNCHRONOUS FILL MID-STACK - the subtlest row. ExecuteMarketEntry already handles an
+   async L1 by deferring to the flat-state watcher. With a stack, L1 may still be
+   unregistered when the L2 send fires, so levelCount is 0 and the code's own re-check
+   ("sequence live at confirm time") no longer describes reality. MUST be specced.
+4. Guard B (EntrySLRealizable) is re-checked at the EXECUTION price for L1. Whether it is
+   re-checked per level, and what happens if it passes for L1 but fails for L3.
+5. Stack size vs TRTM_MAX_LEVELS (64) and vs InpMaxLevels, if one exists.
+6. Partial-fill ERROR wording and the resulting LogStructure line (S3).
+7. Interaction with the DD boundary: AnnounceDDBoundary fires per level add, so a stack of 3
+   announces 3 times in rapid succession. Noise, correctness, or both.
+
+## ---------------------------------------------------------------------------
+## DISPOSITION - TWO FEATURES NOW AT GATE 1 SEALED
+## ---------------------------------------------------------------------------
+  MMT-2   STM mobile trade pickup      Gate 1 SEALED 2026-12-04 (7 decisions)
+  STACK-1 Multi-level entry stack      Gate 1 SEALED 2026-12-04 (4 decisions)
+They share the absorb-into-a-live-sequence machinery (AdoptUntrackedLevel) and should share
+one Gate 2 matrix section for the rows that overlap, but they are DISTINCT features with
+distinct risk: MMT-2 absorbs untagged external trades (single witness); STACK-1 opens tagged
+EA-owned ones (two witnesses). Do not let a later reader merge them.
+NO CODE. Gate 2 (sealed scenario matrix) is next for both.
+
+## ============================================================================
+## *** GATE 2 SEALED 2026-12-04: docs/E10_MATRIX.md, 54 ROWS, 0 PASS. ***
+## Jeff's word: "confirmed and sealed. we continue tomorrow for the rest".
+## SESSION END. Build of record b59 5bda2d2f298801cd UNCHANGED. NO CODE WRITTEN.
+## ============================================================================
+
+THE MATRIX. docs/E10_MATRIX.md, 161 lines, 0 non-ASCII. COUNTED OFF THE TABLE ITSELF at
+seal time with a regex over the row markers, not from a running tally:
+    A 9 | B 6 | C 4 | D 4 | E 7 | F 11 | G 7 | H 6  =  54 rows, 0 PASS, 54 OPEN
+  (I count programmatically now because on 2026-12-02 I miscounted the R7 matrix, then
+   wrote an arithmetic justification for the discrepancy instead of recounting. The
+   lesson stands: COUNT THE TABLE, AND WHEN A TOTAL DOES NOT RECONCILE, SUSPECT THE
+   TALLY BEFORE INVENTING A REASON.)
+OWNERSHIP:  MMT-2 owns A B C D E (30 rows). STACK-1 owns F G (18). Shared H (6).
+NINE MUST-NOT ROWS are listed together at the foot of the matrix so none is skipped:
+A-2 A-6 A-7 A-8 A-9 B-5 C-2 E-2 G-2. Each must be proven by SEARCHING the evidence for
+the event and stating the line range searched.
+
+## ---------------------------------------------------------------------------
+## WHAT THE MATRIX DELIBERATELY REFUSES TO ASSUME
+## ---------------------------------------------------------------------------
+Five rows are marked UNVERIFIED rather than carried as settled, because Gate 1's lot
+arithmetic was recomputed ONLY for the config in Jeff's screenshot (Def-Incr +0.02 /2,
+base 0.05 -> L4 0.07, L5 0.09, non-decreasing):
+    F-5  a flat stack under RM_MARTINGALE   (multiplies baseLot)
+    F-6  a flat stack under RM_MANUAL       (indexes a multiplier list BY LEVEL, and a
+                                             stack skips entries 2-3 of that list)
+    F-7  a flat stack under RM_FIXED        (the ONE mode where Guard C actively fires)
+    E-3  Tier 3 InpTier3MinLots against an absorbed lot the ladder never computed
+    E-4  Tier 3's anchorVol >= 2.0 * unit floor, same reason
+GENERALISING THE DEF-INCR RESULT TO THE OTHER FOUR MODES WOULD HAVE BEEN EXACTLY THE
+EQUIVALENCE ERROR THIS PROJECT ALREADY PAID FOR (E-1/E-3: "same guard, two call sites"
+is not "the same branch").
+
+## ---------------------------------------------------------------------------
+## G-4 - THE SHARPEST ROW, AND IT NARROWED ONCE I READ THE CODE
+## ---------------------------------------------------------------------------
+I had told Jeff async-fill-mid-stack "needs specifying". Having read it, the RECOVERY
+PATH ALREADY EXISTS and the gap is narrower than I implied:
+    L1 async   -> CheckOwnPendingFillWhenFlat -> FindUntrackedOurL1 (:4347)
+                  which filters `lvl != 1` (:4355) - it finds ONLY L1, by design.
+    L2/L3 async-> WatchUntrackedLevels (:3518) -> AdoptUntrackedLevel (any level)
+THE ACTUAL GAP: WatchUntrackedLevels returns immediately at :3520 when levelCount == 0.
+So in the window where L1 has not yet registered, a stack's L2/L3 are OPEN BUT
+UNTRACKED - not lost (L1 registers on a later tick, then the watcher sweeps them up),
+but UNMANAGED in between. G-4 must BOUND that window; G-5 must prove the handoff.
+LESSON REPEATED FROM THIS SESSION: find the function before declaring the gap.
+
+## ---------------------------------------------------------------------------
+## C-2 EXISTS BECAUSE I WAS WRONG, AND THE ROW PROVES THE CORRECTION
+## ---------------------------------------------------------------------------
+I listed as a proposed Gate 1 decision that the next recovery level would be "measured
+from the ABSORBED trade". ComputeRecoveryTrigger measures from `worst`, the WORST
+SURVIVING ENTRY (:2971-2976). Identical for an adverse trade; for a mobile trade opened
+IN PROFIT the trigger DOES NOT MOVE. C-2 is written to prove the corrected behaviour,
+not my original claim. C-1 covers the adverse case, C-3 the gateTime advance.
+
+## ---------------------------------------------------------------------------
+## CONFIRMED WHILE DRAFTING - FACTS THE ROWS NOW REST ON
+## ---------------------------------------------------------------------------
+  - THERE IS NO InpMaxLevels ANYWHERE IN THE SOURCE. TRTM_MAX_LEVELS (64, :210) is the
+    ONLY ceiling. That is why C-4 (absorb at L63/L64) and F-9 (stack size 70) exist.
+  - Guard C (EntryLotRecoveryConsistent) returns true immediately unless
+    InpRecoveryMultMode == RM_FIXED, so it is INERT on Jeff's Def-Incr config. Its
+    INTENT (recovery levels non-decreasing) is satisfied anyway - verified by hand.
+  - RegisterButtonL1 sets baseLot from the FIRST ticket only; AdoptUntrackedLevel never
+    writes baseLot. That is why Option A (D2) and the flat stack (S1) both hold with no
+    new code touching the ladder.
+
+## ---------------------------------------------------------------------------
+## STATE AT SESSION END 2026-12-04
+## ---------------------------------------------------------------------------
+BUILD OF RECORD   b59 5bda2d2f298801cd, 6372 lines, 0 non-ASCII. UNCHANGED ALL SESSION.
+                  Zero probes in the live tree. No code written for either feature.
+BACKUP            baselines/TRTM_b59_5bda2d2f298801cd.mq5 (cmp-verified) + git tag
+                  sealed-b59 -> 4334718. Both routes verified to yield the CRLF sealed
+                  sha. Commit c1650bf, pushed.
+GATES             MMT-2   Gate 1 SEALED (D1-D7), Gate 2 SEALED (A B C D E + H)
+                  STACK-1 Gate 1 SEALED (S1-S4), Gate 2 SEALED (F G + H)
+NEXT              *** GATE 3: THE CODE PLAN. NO CODE UNTIL JEFF CONFIRMS IT. ***
+                  Jeff 2026-12-04: "we continue tomorrow for the rest".
+                  The plan must name, per feature, the exact sites and the exact edits:
+                    MMT-2    the routing change at :1227-1236 (the UNMANAGED MANUAL
+                             TRADE branch) so a magic-0 mid-sequence trade reaches
+                             AdoptUntrackedLevel instead of the warn. The caller gate
+                             at :3440 (POSITION_MAGIC == g_magic) is THE blocker.
+                             AdoptPosition and its StateReset stay UNTOUCHED.
+                    STACK-1  a new input (working name InpEntryStackLevels, default 1)
+                             plus a loop in ExecuteMarketEntry (:5700-ish), which today
+                             hard-codes the "<sym>_l1_<dir>" comment - the ONLY place in
+                             the codebase that WRITES a tag.
+                  F-3 is the regression row that keeps default 1 byte-identical to b59.
+
+STILL OWED, UNCHANGED BY THIS SESSION:
+  - R2-A: the b52/D15 deadband on a CROSS-QUOTED pair (GBPJPY.s).
+  - R4: 18 of 23 rows unverified since 2026-10-15.
+  - E9-R1 permanently-open rows C-4, D-4, E-3.
+  - The E-1/E-3 TP half (one live sequence: InitialTP 0 + trailing armed + a hand TP edit).
+  - STM v4.02 gaps 1, 2, 4 in Jeff's stated order. MMT-2 and STACK-1 are the pickup
+    work; the numbered gaps remain separate.
