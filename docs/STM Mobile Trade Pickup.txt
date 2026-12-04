@@ -1,0 +1,30 @@
+2026.12.04 18:26:39.226	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Auto-Adjust: Symbol profile loaded for AUDUSD.sc. Interval set to 200 pts.
+2026.12.04 18:26:39.238	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Magic ID assigned: 100012
+2026.12.04 18:26:39.806	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] License verified successfully. EA is active.
+2026.12.04 18:26:39.806	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Initializing Shadow Trade Manager PRO v4.02 for AUDUSD.sc...
+2026.12.04 18:26:39.806	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Mobile Trade Pickup is ACTIVE.
+2026.12.04 18:26:39.807	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] System ready.
+2026.12.04 18:29:32.894	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Active SELL position detected. Managing trade sequence.
+2026.12.04 18:29:32.894	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Mobile SELL trade #815550184 detected. Continuous Scalp Loop armed.
+2026.12.04 18:29:32.894	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Applying target TP/SL to trade #815550184 (TP: 0.64619, SL: 0.00000)
+2026.12.04 18:29:32.923	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Target TP/SL successfully applied to trade #815550184
+2026.12.04 18:29:33.091	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Recovery trade #710710071 confirmed (Basket size: 2). Synchronizing basket TP and Average SL...
+2026.12.04 18:29:33.223	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Average TP synchronized across 2/2 positions (TP: 0.65420)
+2026.12.04 18:29:33.257	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Recovery trade #710710072 confirmed (Basket size: 3). Synchronizing basket TP and Average SL...
+2026.12.04 18:29:33.346	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Average TP synchronized across 1/3 positions (TP: 0.65420)
+
+
+2026.12.04 19:00:36.149	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Auto-Adjust: Symbol profile loaded for AUDUSD.sc. Interval set to 200 pts.
+2026.12.04 19:00:36.150	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Magic ID assigned: 100012
+2026.12.04 19:00:36.864	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] License verified successfully. EA is active.
+2026.12.04 19:00:36.864	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Initializing Shadow Trade Manager PRO v4.02 for AUDUSD.sc...
+2026.12.04 19:00:36.864	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Mobile Trade Pickup is ACTIVE.
+2026.12.04 19:00:36.864	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] System ready.
+2026.12.04 19:00:55.026	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Active SELL position detected. Managing trade sequence.
+2026.12.04 19:00:55.026	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Mobile SELL trade #815592958 detected. Continuous Scalp Loop armed.
+2026.12.04 19:00:55.026	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Applying target TP/SL to trade #815592958 (TP: 0.64604, SL: 0.00000)
+2026.12.04 19:00:55.056	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Target TP/SL successfully applied to trade #815592958
+2026.12.04 19:00:55.265	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Recovery trade #710743783 confirmed (Basket size: 2). Synchronizing basket TP and Average SL...
+2026.12.04 19:00:55.443	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Average TP synchronized across 2/2 positions (TP: 0.65405)
+2026.12.04 19:00:55.486	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Recovery trade #710743785 confirmed (Basket size: 3). Synchronizing basket TP and Average SL...
+2026.12.04 19:00:55.567	Shadow Trade Manager (AUDUSD.sc,M15)	[STM PRO] Average TP synchronized across 1/3 positions (TP: 0.65405)
