@@ -9206,3 +9206,188 @@ NEXT: STM v4.02 new features (Jeff, 2026-12-03: "tomorrow we'll work on with the
 features we want to add"). GAP 2 CAN NOW BE ALIGNED - the SL/BE/trail evidence it was waiting
 on exists. Jeff's stated gap order governs (1, 2, 4); my recommendation was 2 -> 4 -> 1.
 NOTE: new features re-enter the pipeline at GATE 1 (locked decisions), not at code.
+
+## ============================================================================
+## *** GATE 1 SEALED 2026-12-04: STM MOBILE TRADE PICKUP (feature MMT-2). ***
+## Jeff's word: "Gate 1 sealed". Build of record still b59 5bda2d2f298801cd,
+## UNCHANGED. No code written. Next: Gate 2 (scenario matrix).
+## ============================================================================
+
+FEATURE INTENT, JEFF VERBATIM (2026-12-03/04):
+  "What I want TRTM to adopt is STM's flexibility in adopting manually open trades. But
+  anything on TRTM's current configuration should still be applied."
+  "just make sure it will synch perfectly on DD Reduction scenarios"
+STM's semantics, established from Jeff directly rather than from the log:
+  "STM does not check spacing before absorbing it as a respective level. It's concern is the
+  next level it will manage. so even if let's say STM Opens L4 based on its config, if the user
+  opens another one before STM's 200 point interval STM still recognize it as L5 then wait for
+  another 200 before it opens L6."
+  -> The basket is EVERY untagged position on the symbol. Spacing governs only what STM
+     OPENS, never what it ABSORBS. Confirmed absorbed-at-user-lot from Jeff's panel:
+     Pos Cnt 3 / Open Lots 0.30 / Entry Lot 0.01 (incremental from 0.01 would give 0.06).
+
+## ---------------------------------------------------------------------------
+## THE SEVEN LOCKED DECISIONS
+## ---------------------------------------------------------------------------
+D1  Absorb into a LIVE sequence through the EXISTING AdoptUntrackedLevel (:3454), not a new
+    function and NOT by widening AdoptPosition. AdoptPosition stays flat-only: it opens with
+    StateReset (:849-851) and carries b52's exit-classification fix, so it is left untouched.
+D2  *** JEFF'S CHOICE (Option A). *** Absorbed lots do NOT re-base the ladder.
+    baseLot + (levelN-1)*InpIncrementStep continues to govern what the EA OPENS next.
+    AdoptUntrackedLevel never writes g_state.baseLot -> Option A holds with ZERO new code.
+D3  *** JEFF'S CHOICE. *** The absorbed trade takes maxLvl + 1 (the existing L-2/L-3 path at
+    :3476). It can therefore NEVER become the Tier 3 slice target or the SL anchor.
+    Rejected alternative: ordering by entry price, which would renumber later levels and
+    shift anchor ordering mid-sequence.
+D4  *** JEFF'S CHOICE. *** Absorb at the USER'S lot size, unresized, and log a WARN naming
+    BOTH the actual lot and what the ladder would have computed for that level. Matches STM.
+    Rejected: silent absorb (divergence invisible when auditing); and a fat-finger refusal
+    gate (new gate = new rows, and no evidence yet that it is needed).
+D5  Counter-direction is NOT absorbed. Already sealed as E9-P5 at :3482 - "a counter-direction
+    position is not a level of this sequence". A hedge is not a level.
+D6  Exits RELEASE on absorb, via the existing ReleaseManualExits("level add (LN)") at :3504.
+    This is the exact line G-2 evidenced live on 2026-12-03 00:45:00.651.
+D7  The DD boundary RE-DERIVES on absorb, via the existing AnnounceDDBoundary at :3505 (D4).
+
+## ---------------------------------------------------------------------------
+## *** TWO CORRECTIONS I OWE THE RECORD. BOTH WERE MINE. ***
+## ---------------------------------------------------------------------------
+CORRECTION 1 - I OVERSTATED CONSTRAINT 1 AND NEARLY SIZED THE FEATURE WRONG.
+I told Jeff absorbing into a live sequence was "a NEW PATH, not a tweak" and that the current
+path was "structurally incapable". THAT WAS WRONG. AdoptUntrackedLevel (:3454) is precisely
+the append function I claimed we would have to write, and its own header calls it "the ONE
+place a ticket enters a LIVE sequence". It ALREADY does all of:
+    appends to tickets[]/levels[]            :3501-3503
+    leaves baseLot untouched (= Option A)    (no write anywhere in the function)
+    ReleaseManualExits("level add (LN)")     :3504
+    AnnounceDDBoundary -> D4 re-derive       :3505
+    StateSave                                :3506
+    TRTM_MAX_LEVELS guard                    :3459
+    counter-direction refusal (E9-P5)        :3482
+    duplicate level -> adopt + WARN (L-1)    :3492
+WHAT I HAD MISSED: the caller gate at :3440 requires POSITION_MAGIC == g_magic. A mobile trade
+is magic 0, so it is filtered out BEFORE it ever reaches the append. *** THE BLOCKER IS ONE
+MAGIC CHECK, NOT A MISSING ARCHITECTURE. *** The change is a ROUTING change at :1227-1236,
+where a magic-0 mid-sequence trade currently hits UNMANAGED MANUAL TRADE.
+LESSON: I named a path "structurally incapable" after reading the ADOPTION path and never
+searching for an APPEND path. Same class as Finding 2 of the 60/30 run (READ THE GATE BEFORE
+NAMING ITS INTENT) - here, FIND THE FUNCTION BEFORE DECLARING IT ABSENT.
+
+CORRECTION 2 - THE RECOVERY TRIGGER IS NOT MEASURED FROM THE ABSORBED TRADE.
+I listed as a proposed decision that "the next recovery level is measured from the ABSORBED
+trade". ComputeRecoveryTrigger (:2954) measures from `worst` - the WORST SURVIVING ENTRY
+(:2971-2976) - then NextLadderPrice off that. For an ADVERSE mobile trade the two coincide.
+FOR A MOBILE TRADE OPENED IN PROFIT, `worst` DOES NOT MOVE AND THE TRIGGER STAYS PUT. That is
+correct (the ladder tracks the deepest exposure, not the newest fill) but it is NOT what I
+said. Also noted: gateTime tracks the NEWEST open time, so an absorbed trade does correctly
+reset the no-retroactive gate.
+
+## ---------------------------------------------------------------------------
+## DD REDUCTION SYNCHRONISATION - JEFF'S EXPLICIT REQUIREMENT. ANSWERED.
+## ---------------------------------------------------------------------------
+Jeff: "just make sure it will synch perfectly on DD Reduction scenarios."
+ANSWER: LOTS AND ENTRIES ARE READ LIVE AT EVERY TIER, NEVER FROM baseLot.
+  :1877  (Tier 3 K-4 note) "Volumes and entries are still read live, so TP/PL arithmetic
+         stays correct."
+  :4641  "Lots are read CURRENT, so a Tier 3 partial slice is reflected the moment it lands."
+So a 0.10 absorbed trade is sliced against its REAL 0.10. baseLot governs only what the
+ladder OPENS next (D2). The money basis is live VWAP over live tickets, which is the rule the
+2026-12-02 tester audit cost me two passes to learn.
+
+THE K-4 TIE-IN, WHICH IS WHY JEFF WAS RIGHT TO RAISE THIS:
+:1845-1856 still reads "K-4 PARKED, NOT FIXED HERE (2026-08-19)". A Tier 3 slice BLANKS the
+surviving anchor's _lN_ comment, because MT5 shows a position's comment as that of the LAST
+order to touch it and CTrade CANNOT comment a close (PositionClosePartial's third parameter is
+a ulong DEVIATION; the implementation never sets m_request.comment). Fixing it needs a
+hand-built MqlTradeRequest + OrderSend - a SECOND close path, which sealed E4 X-4 deliberately
+avoided.
+*** THE CONTAINMENT COVERS THE ABSORBED CASE TOO, AND THIS IS THE KEY FINDING OF THE HUNT. ***
+An unparseable/absent level is assigned maxLvl + 1, NEVER 0, at BOTH sites:
+    :3476  AdoptUntrackedLevel  "never 0, so it can never seize the anchor"
+    :3563  RebuildLiveMap       "a level-0 position would become the anchor"
+FormBasketGroup picks the LOWEST level as anchor. An absorbed mobile trade carries NO tag at
+all - the same class as K-4's blanked tag - so it lands in the same containment and can never
+seize the Tier 3 slice target or the SL anchor. THAT IS WHY D3 (maxLvl+1) IS NOT MERELY
+CONVENIENT: IT IS THE SAFETY PROPERTY.
+
+## ---------------------------------------------------------------------------
+## THE ONE GENUINELY NEW EXPOSURE THIS FEATURE CREATES
+## ---------------------------------------------------------------------------
+*** ABSORBED LEVELS HAVE ONE WITNESS; TAGGED LEVELS HAVE TWO. ***
+ParseTag (:802) is used ONLY to find an L1 to adopt - 5 parse sites (938, 974, 1031, 1216) and
+there is NO BuildTag function anywhere. Once a ticket is in g_state.tickets[] the comment is
+never read again to maintain the grid: levels come from g_state.levels[], loaded from the
+STATE FILE at :705. So level identity already survives a blanked comment - that is the good
+news, and it is what makes this feature cheap.
+BUT: a mobile trade has NO comment (the MT5 mobile app has no comment field - the stated
+premise of the whole untagged path at :959-1000). A tagged level can be re-derived from its
+tag OR the state file. AN ABSORBED LEVEL EXISTS ONLY IN THE STATE FILE. If that file is lost
+or corrupted while absorbed levels are live, reconcile cannot distinguish an absorbed L5 from
+a stranger's manual trade. NOT A BLOCKER - RebuildLiveMap already handles untagged-with-our-
+magic via maxLvl+1 - but it is a single point of failure that tagged levels do not have, and
+it MUST become Gate 2 rows (restart with absorbed levels live; state file corrupted).
+
+## ---------------------------------------------------------------------------
+## NOT CLAIMED AS SETTLED - THESE BECOME GATE 2 ROWS, NOT BLOCKERS
+## ---------------------------------------------------------------------------
+1. Tier 3's gates have NEVER seen a lot the ladder did not compute: InpTier3MinLots (:184,
+   default 0.02) and the "slice always leaves >= 1 unit alive" floor anchorVol >= 2.0 * unit
+   (:3362). An absorbed 0.10 passes both trivially; an absorbed 0.01 may not. UNEXERCISED.
+2. Restart with absorbed levels live - the single-witness exposure above.
+3. A mobile trade opened IN PROFIT - trigger geometry per Correction 2. UNEXERCISED.
+4. TRTM_MAX_LEVELS (64, :210, "a hard array bound, not a trading limit") is guarded at :3459
+   and in RebuildLiveMap, but unlimited absorption moves toward it in a way the ladder never
+   did. No new ceiling needed; worth one row.
+
+## ---------------------------------------------------------------------------
+## THE SITE THAT CHANGES - FOR GATE 3, NOT NOW
+## ---------------------------------------------------------------------------
+:1227-1236 currently DETECTS exactly the case this feature wants and REFUSES it:
+    else if(InpManageMobileTrades && PositionGetInteger(POSITION_MAGIC) == 0)
+      { ... "UNMANAGED MANUAL TRADE: ticket %I64u present during an active sequence ...
+             It is NOT managed and will NOT be auto-adopted." ... }
+Its own comment states the premise the feature overturns: "Untagged mode's premise: every
+manual trade on this symbol belongs to TRTM. One that appears mid-sequence is unmanaged."
+NO CODE WRITTEN. CLAUDE.md forbids code before a confirmed plan, a plan before a sealed
+matrix, and a matrix before locked decisions. Gate 1 is sealed; Gate 2 is next.
+
+## ---------------------------------------------------------------------------
+## BACKUP OF THE SEALED VERSION - JEFF'S NEW STANDING REQUEST, NOW IN PLACE
+## ---------------------------------------------------------------------------
+Jeff (2026-12-04): "from now on can we keep a back-up copy of our last sealed version? so as
+we can roll back if anything bad happens"
+DONE, commit c1650bf, pushed to origin/main. baselines/TRTM_b59_5bda2d2f298801cd.mq5 is a
+cmp-verified byte-identical copy of the sealed build. Two independent rollback routes, both
+verified to produce the sealed bytes:
+    cp baselines/TRTM_b59_5bda2d2f298801cd.mq5 src/TRTM.mq5
+    git checkout sealed-b59 -- src/TRTM.mq5
+The file copy does not depend on .gitattributes; the tag route does. That redundancy is the
+point of keeping both.
+
+*** AN .mq5 HAS TWO SHAs. RECORD THIS SO IT IS NEVER RE-DERIVED. ***
+    b59 working tree (CRLF, 6372 CRs) : 5bda2d2f298801cd   <- MT5 compiles THIS; the seal sha
+    b59 git blob     (LF,   0 CRs)    : a91f1077491a455d
+git stores *.mq5 LF-normalized and .gitattributes pins "*.mq5 text eol=crlf", so checkout
+restores CRLF. `git show <ref>:src/TRTM.mq5 | sha256sum` pipes the RAW BLOB and prints the LF
+sha - THAT MISMATCH IS NOT CORRUPTION. I hit it live on 2026-12-04: my first sealed-b59 tag
+appeared to point at the wrong bytes (a91f1077) and I nearly reported a corrupt seal. git diff
+and git status were both clean, which was the tell. Store/restore round-trip verified to
+return 5bda2d2f298801cd; a checkout into a scratch work-tree is cmp-identical to the baseline.
+ALSO CORRECTED: the tag now points at 4334718, the commit that INTRODUCES the b59 source, not
+at the later seal-record commit b716115. All b59-era commits carry the same blob, so the
+earlier tag was not wrong about content - but the tag should name the build's own commit.
+IF .gitattributes EVER LOSES THAT eol=crlf LINE, the git route silently starts emitting LF and
+stops matching the sealed sha. The file-copy route does not depend on it.
+NOTE ON STATE.md ITSELF: it is MIXED line endings (9208 lines, 1442 CRs as of this append),
+not uniformly CRLF as an earlier note implied. The tail block is uniformly CRLF and ends CRLF,
+so appends use CRLF. Not normalising a 677 KB record file as a side effect of an append.
+
+## ---------------------------------------------------------------------------
+## STILL OWED, UNCHANGED BY THIS WORK
+## ---------------------------------------------------------------------------
+  - R2-A: the b52/D15 deadband on a CROSS-QUOTED pair (GBPJPY.s).
+  - R4: 18 of 23 rows unverified since 2026-10-15.
+  - E9-R1 permanently-open rows C-4, D-4, E-3.
+  - The E-1/E-3 TP half (one live sequence: InitialTP 0 + trailing armed + a hand TP edit).
+  - STM v4.02 gaps 1, 2, 4 in Jeff's stated order. THIS FEATURE IS THE PICKUP WORK; the
+    numbered gaps remain separate.
