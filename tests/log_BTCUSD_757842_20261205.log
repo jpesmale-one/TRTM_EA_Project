@@ -58,3 +58,181 @@
 2026.12.05 15:34:02 [TRTM][INFO ] Account margin mode: HEDGING
 2026.12.05 15:34:02 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
 2026.12.05 15:34:02 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:36:03 [TRTM][INFO ] Deinit (reason 3) - state clean (flat)
+2026.12.05 15:36:03 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:36:03 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:36:03 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:36:03 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:36:03 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:36:03 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:36:03 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:36:03 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:38:26 [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 15:38:27 [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 1/3]
+2026.12.05 15:38:27 [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 15:38:27 [TRTM][INFO ] EA L1 REGISTERED: ticket 115141790 BUY 0.01 lots @ 41848.94. Exits apply next tick.
+2026.12.05 15:38:28 [TRTM][INFO ] L2 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 2/3]
+2026.12.05 15:38:28 [TRTM][INFO ] Entry stack: L2 REGISTERED ticket 115141791 0.01 lots @ 41847.62
+2026.12.05 15:38:28 [TRTM][INFO ] Structure: 2 level(s), 0.02 lots | projected at TP +1.30 | at SL n/a
+2026.12.05 15:38:28 [TRTM][INFO ] L3 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 3/3]
+2026.12.05 15:38:28 [TRTM][INFO ] Entry stack: L3 REGISTERED ticket 115141794 0.01 lots @ 41840.38
+2026.12.05 15:38:28 [TRTM][INFO ] Structure: 3 level(s), 0.03 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 15:38:28 [TRTM][INFO ] Entry stack complete: 3 of 3 level(s) opened at 0.01 lots each (E10 S1/S2).
+2026.12.05 15:38:28 [TRTM][INFO ] Exits applied to ticket 115141790: TP 41910.65 SL none
+2026.12.05 15:38:28 [TRTM][INFO ] Exits applied to ticket 115141791: TP 41910.65 SL none
+2026.12.05 15:38:28 [TRTM][INFO ] Exits applied to ticket 115141794: TP 41910.65 SL none
+2026.12.05 15:38:32 [TRTM][INFO ] Liveness: L3 ticket 115141794 TP hit @ 41920.01 - removed from sequence
+2026.12.05 15:38:32 [TRTM][INFO ] Liveness: L1 ticket 115141790 TP hit @ 41920.01 - removed from sequence
+2026.12.05 15:38:32 [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 15:38:32 [TRTM][ERROR] PositionModify FAILED on ticket 115141791 (retcode 10029: frozen) - fail #1, retrying in 5s
+2026.12.05 15:38:32 [TRTM][INFO ] Liveness: L2 ticket 115141791 TP hit @ 41926.46 - removed from sequence
+2026.12.05 15:38:32 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 15:38:45 [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 15:38:46 [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 1/3]
+2026.12.05 15:38:46 [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 15:38:46 [TRTM][INFO ] EA L1 REGISTERED: ticket 115141835 BUY 0.01 lots @ 42026.05. Exits apply next tick.
+2026.12.05 15:38:47 [TRTM][INFO ] L2 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 2/3]
+2026.12.05 15:38:47 [TRTM][INFO ] Entry stack: L2 REGISTERED ticket 115141836 0.01 lots @ 42023.44
+2026.12.05 15:38:47 [TRTM][INFO ] Structure: 2 level(s), 0.02 lots | projected at TP +1.30 | at SL n/a
+2026.12.05 15:38:47 [TRTM][INFO ] L3 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 3/3]
+2026.12.05 15:38:47 [TRTM][INFO ] Entry stack: L3 accepted but no position yet (asynchronous fill) - the live-sequence watcher will adopt it (E10 G-4).
+2026.12.05 15:38:47 [TRTM][INFO ] Entry stack complete: 3 of 3 level(s) opened at 0.01 lots each (E10 S1/S2).
+2026.12.05 15:38:47 [TRTM][INFO ] Watcher: L3 REGISTERED ticket 115141839 0.01 lots @ 42013.96
+2026.12.05 15:38:47 [TRTM][INFO ] Structure: 3 level(s), 0.03 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 15:38:47 [TRTM][INFO ] Exits applied to ticket 115141835: TP 42086.15 SL none
+2026.12.05 15:38:47 [TRTM][INFO ] Exits applied to ticket 115141836: TP 42086.15 SL none
+2026.12.05 15:38:47 [TRTM][INFO ] Exits applied to ticket 115141839: TP 42086.15 SL none
+2026.12.05 15:38:56 [TRTM][INFO ] Liveness: L3 ticket 115141839 TP hit @ 42120.14 - removed from sequence
+2026.12.05 15:38:56 [TRTM][INFO ] Structure: 2 level(s), 0.02 lots | projected at TP +1.30 | at SL n/a
+2026.12.05 15:38:56 [TRTM][INFO ] Closing sequence at market: computed TP 42089.75 already exceeded by market (42106.41)
+2026.12.05 15:38:56 [TRTM][ERROR] Market close FAILED on ticket 115141835 (retcode 10029: frozen) - will retry while condition holds
+2026.12.05 15:38:56 [TRTM][ERROR] Market close FAILED on ticket 115141836 (retcode 10029: frozen) - will retry while condition holds
+2026.12.05 15:38:56 [TRTM][INFO ] Liveness: L2 ticket 115141836 TP hit @ 42112.44 - removed from sequence
+2026.12.05 15:38:56 [TRTM][INFO ] Liveness: L1 ticket 115141835 TP hit @ 42112.44 - removed from sequence
+2026.12.05 15:38:56 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 15:42:14 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 15:42:14 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:42:14 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:42:14 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:42:14 [TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $10.30 (percent limit only: 1.00% of balance 1030.31). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.05 15:42:14 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:42:14 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:42:14 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:42:14 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:42:14 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:42:31 [TRTM][INFO ] Deinit (reason 3) - state clean (flat)
+2026.12.05 15:42:31 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:42:31 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:42:31 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:42:31 [TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $10.30 (percent limit only: 1.00% of balance 1030.31). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.05 15:42:31 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:42:31 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:42:31 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:42:31 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:42:31 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:42:41 [TRTM][INFO ] Deinit (reason 3) - state clean (flat)
+2026.12.05 15:42:41 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:42:41 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:42:41 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:42:41 [TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $10.30 (percent limit only: 1.00% of balance 1030.31). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.05 15:42:41 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:42:41 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:42:41 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:42:41 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:42:41 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:52:19 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 15:52:19 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:52:19 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:52:19 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:52:19 [TRTM][INFO ] Drawdown Auto Close ARMED: effective cap $10.30 (percent limit only: 1.00% of balance 1030.31). Enforced as a BOUNDARY SL every position adopts (broker-held, so it fires even if MT5 is closed). Stop Loss (points) concedes to this boundary while enabled.
+2026.12.05 15:52:19 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:52:19 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:52:19 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:52:19 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:52:19 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:52:45 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 15:52:45 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:52:45 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:52:45 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:52:45 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:52:45 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 15:52:45 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:52:45 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:52:45 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:53:26 [TRTM][INFO ] BUY ARMED: 0.05 lots (Fixed 0.05) - click CONFIRM within 10s to execute
+2026.12.05 15:53:27 [TRTM][INFO ] L1 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 1/3]
+2026.12.05 15:53:27 [TRTM][WARN ] Entry stack: L1 accepted but no position yet (asynchronous fill) and 2 more level(s) follow. Levels 2-3 will be OPEN BUT UNTRACKED until L1 registers; the live-sequence watcher adopts them on the next tick (E10 G-4).
+2026.12.05 15:53:28 [TRTM][INFO ] L2 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 2/3]
+2026.12.05 15:53:28 [TRTM][INFO ] L3 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 3/3]
+2026.12.05 15:53:28 [TRTM][INFO ] Entry stack complete: 3 of 3 level(s) opened at 0.05 lots each (E10 S1/S2).
+2026.12.05 15:53:28 [TRTM][INFO ] L1 order accepted but no position yet (asynchronous fill) - the flat-state watcher will register it as soon as it appears
+2026.12.05 15:53:28 [TRTM][INFO ] Own L1 position 115144101 found while FLAT (pending fill or recovered send) - registering
+2026.12.05 15:53:28 [TRTM][INFO ] Structure: 1 level(s), 0.05 lots | projected at TP +9.75 | at SL n/a
+2026.12.05 15:53:28 [TRTM][INFO ] EA L1 REGISTERED: ticket 115144101 BUY 0.05 lots @ 42058.63. Exits apply next tick.
+2026.12.05 15:53:28 [TRTM][INFO ] Watcher: L2 REGISTERED ticket 115144103 0.05 lots @ 42055.69
+2026.12.05 15:53:28 [TRTM][INFO ] Structure: 2 level(s), 0.10 lots | projected at TP +6.50 | at SL n/a
+2026.12.05 15:53:28 [TRTM][INFO ] Watcher: L3 REGISTERED ticket 115144105 0.05 lots @ 42039.70
+2026.12.05 15:53:28 [TRTM][INFO ] Structure: 3 level(s), 0.15 lots | projected at TP +9.75 | at SL n/a
+2026.12.05 15:53:28 [TRTM][INFO ] Exits applied to ticket 115144101: TP 42116.34 SL none
+2026.12.05 15:53:28 [TRTM][INFO ] Exits applied to ticket 115144103: TP 42116.34 SL none
+2026.12.05 15:53:28 [TRTM][INFO ] Exits applied to ticket 115144105: TP 42116.34 SL none
+2026.12.05 15:53:42 [TRTM][INFO ] Liveness: L1 ticket 115144101 TP hit @ 42130.52 - removed from sequence
+2026.12.05 15:53:42 [TRTM][INFO ] Structure: 2 level(s), 0.10 lots | projected at TP +6.50 | at SL n/a
+2026.12.05 15:53:42 [TRTM][INFO ] Closing sequence at market: computed TP 42112.70 already exceeded by market (42122.42)
+2026.12.05 15:53:42 [TRTM][INFO ] Market close on ticket 115144103: broker exit filled first (10036) - benign race, liveness attributes it
+2026.12.05 15:53:42 [TRTM][INFO ] Market close on ticket 115144105: broker exit filled first (10036) - benign race, liveness attributes it
+2026.12.05 15:53:42 [TRTM][INFO ] Liveness: L3 ticket 115144105 TP hit @ 42122.42 - removed from sequence
+2026.12.05 15:53:42 [TRTM][INFO ] Liveness: L2 ticket 115144103 TP hit @ 42122.42 - removed from sequence
+2026.12.05 15:53:42 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 15:54:06 [TRTM][INFO ] BUY ARMED: 0.05 lots (Fixed 0.05) - click CONFIRM within 10s to execute
+2026.12.05 15:54:07 [TRTM][INFO ] L1 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 1/3]
+2026.12.05 15:54:07 [TRTM][INFO ] Structure: 1 level(s), 0.05 lots | projected at TP +9.75 | at SL n/a
+2026.12.05 15:54:07 [TRTM][INFO ] EA L1 REGISTERED: ticket 115144222 BUY 0.05 lots @ 42275.93. Exits apply next tick.
+2026.12.05 15:54:08 [TRTM][INFO ] L2 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 2/3]
+2026.12.05 15:54:08 [TRTM][INFO ] Entry stack: L2 REGISTERED ticket 115144223 0.05 lots @ 42289.68
+2026.12.05 15:54:08 [TRTM][INFO ] Structure: 2 level(s), 0.10 lots | projected at TP +6.50 | at SL n/a
+2026.12.05 15:54:08 [TRTM][INFO ] L3 BUY OPENED via button: 0.05 lots @ 0.00 (deal 0) [stack 3/3]
+2026.12.05 15:54:08 [TRTM][INFO ] Entry stack: L3 REGISTERED ticket 115144228 0.05 lots @ 42292.87
+2026.12.05 15:54:08 [TRTM][INFO ] Structure: 3 level(s), 0.15 lots | projected at TP +9.75 | at SL n/a
+2026.12.05 15:54:08 [TRTM][INFO ] Entry stack complete: 3 of 3 level(s) opened at 0.05 lots each (E10 S1/S2).
+2026.12.05 15:54:08 [TRTM][INFO ] Exits applied to ticket 115144222: TP 42351.16 SL none
+2026.12.05 15:54:08 [TRTM][INFO ] Exits applied to ticket 115144223: TP 42351.16 SL none
+2026.12.05 15:54:08 [TRTM][INFO ] Exits applied to ticket 115144228: TP 42351.16 SL none
+2026.12.05 15:55:00 [TRTM][INFO ] Recovery signal: PERIOD_M1 bar closed 42145.50 vs trigger 42175.93 (worst entry 42275.93 - 10000 pts)
+2026.12.05 15:55:00 [TRTM][INFO ] Recovery L4 OPENED: 0.07 lots BUY @ 0.00 (deal 0)
+2026.12.05 15:55:00 [TRTM][INFO ] Recovery fast path: L4 REGISTERED ticket 115144354 0.07 lots @ 42176.73
+2026.12.05 15:55:00 [TRTM][INFO ] Structure: 4 level(s), 0.22 lots | projected at TP +14.30 | at SL n/a
+2026.12.05 15:55:00 [TRTM][INFO ] Exits applied to ticket 115144222: TP 42316.34 SL none
+2026.12.05 15:55:00 [TRTM][INFO ] Exits applied to ticket 115144223: TP 42316.34 SL none
+2026.12.05 15:55:00 [TRTM][INFO ] Exits applied to ticket 115144228: TP 42316.34 SL none
+2026.12.05 15:55:00 [TRTM][INFO ] Exits applied to ticket 115144354: TP 42316.34 SL none
+2026.12.05 15:55:07 [TRTM][INFO ] Tier 3 FIRE: BUY group 2 leg(s) (anchor L1 slice 0.02 of 0.05 + 1 profitable) | sliced-VWAP 42198.77 far 42202.05 margin 327.6 pts >= 200/lot
+2026.12.05 15:55:08 [TRTM][INFO ] Closed L4 ticket 115144354 @ 0.00
+2026.12.05 15:55:08 [TRTM][INFO ] Tier 3: sliced L1 ticket 115144222 by 0.02 lot (remaining 0.05) @ 0.00
+2026.12.05 15:55:08 [TRTM][INFO ] Liveness: L4 ticket 115144354 closed by EA (market close) - removed from sequence
+2026.12.05 15:55:08 [TRTM][INFO ] Structure: 3 level(s), 0.13 lots | projected at TP +8.45 | at SL n/a
+2026.12.05 15:55:08 [TRTM][INFO ] Exits applied to ticket 115144222: TP 42352.73 SL none
+2026.12.05 15:55:08 [TRTM][INFO ] Exits applied to ticket 115144223: TP 42352.73 SL none
+2026.12.05 15:55:08 [TRTM][INFO ] Exits applied to ticket 115144228: TP 42352.73 SL none
+2026.12.05 15:55:38 [TRTM][INFO ] Deinit (reason 5) - state saved (sequence alive)
+2026.12.05 15:55:38 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 15:55:38 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 15:55:38 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 15:55:38 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 15:55:38 [TRTM][WARN ] RebuildLiveMap: position 115144222 has our magic but unparseable level comment '' - counted as L1 (never 0: a level-0 position would become the anchor). Manual review advised.
+2026.12.05 15:55:38 [TRTM][INFO ] Reconcile: flags restored (trailOverride=F beOverride=F trailingActive=F beApplied=F)
+2026.12.05 15:55:38 [TRTM][INFO ] Structure: 3 level(s), 0.13 lots | projected at TP +8.45 | at SL n/a
+2026.12.05 15:55:38 [TRTM][INFO ] Reconcile complete: dir=BUY levels=3
+2026.12.05 15:55:38 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 15:55:38 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 15:55:38 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 15:55:40 [TRTM][INFO ] Liveness: L3 ticket 115144228 TP hit @ 42360.54 - removed from sequence
+2026.12.05 15:55:40 [TRTM][INFO ] Structure: 2 level(s), 0.08 lots | projected at TP +5.20 | at SL n/a
+2026.12.05 15:55:40 [TRTM][INFO ] Closing sequence at market: computed TP 42349.52 already exceeded by market (42357.04)
+2026.12.05 15:55:40 [TRTM][ERROR] Market close FAILED on ticket 115144222 (retcode 10029: frozen) - will retry while condition holds
+2026.12.05 15:55:40 [TRTM][ERROR] Market close FAILED on ticket 115144223 (retcode 10029: frozen) - will retry while condition holds
+2026.12.05 15:55:40 [TRTM][INFO ] Liveness: L1 ticket 115144222 TP hit @ 42352.73 - removed from sequence
+2026.12.05 15:55:40 [TRTM][INFO ] Structure: 1 level(s), 0.05 lots | projected at TP +9.75 | at SL n/a
+2026.12.05 15:55:40 [TRTM][ERROR] PositionModify FAILED on ticket 115144223 (retcode 10036: position closed) - fail #1, retrying in 5s
+2026.12.05 15:55:40 [TRTM][INFO ] Liveness: L2 ticket 115144223 TP hit @ 42361.44 - removed from sequence
+2026.12.05 15:55:40 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved

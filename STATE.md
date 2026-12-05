@@ -10086,3 +10086,183 @@ mismatch ABSENT | ERROR other than the one 10027 ABSENT | `Manual` adoption line
 ABSENT | any SL written ABSENT (every `Exits applied` reads `SL none`) | BE/trailing
 ABSENT (not armed) | stuck ticket after close ABSENT (`back to FLAT`, state
 levelCount 0).
+
+---
+
+## b60 LIVE EVIDENCE - BTCUSD 15:36-15:55, 2026-12-05 (SECOND BATCH, 238-line log)
+
+Log: `MQL5/Files/TRTM/log_BTCUSD_757842_20261205.log`, grown 51 -> 238 lines,
+ten init/deinit cycles. Audited the sessions from 15:36 onward.
+
+### ACCOUNT CHANGE - note this before reading any money figure
+
+**Balance $1,030.31.** The XAUUSD.s runs earlier in the project ran on a balance
+of ~$2,599.74. **This is a different, much smaller account.** Every money-denominated
+gate (DD cap, Tier 2 percent-of-balance, Tier 3 min-profit-per-lot vs money)
+rescales accordingly. Do not carry a money threshold across these two accounts.
+
+### DRAWDOWN AUTO CLOSE - the user's reported concern, resolved
+
+Jeff flagged that he may have misconfigured DD reduction. **He had not
+misconfigured it. It was simply OFF for every trade.**
+
+The `Drawdown Auto Close ARMED` line appears in exactly four sessions - 15:42:14,
+15:42:31, 15:42:41, 15:52:19 - and is absent from 15:26:42, 15:31:07, 15:34:02,
+15:36:03, 15:52:45 and 15:55:38.
+
+**Why absence is decisive, read off the code:** the entire arming block at
+`TRTM.mq5:6257` sits inside `if(InpEnableDDClose)`. Absence of a line of ANY kind
+means the input was FALSE. Had it been enabled-but-broken, one of two loud ERRORs
+would appear instead (`a limit is NEGATIVE ... THE DRAWDOWN CAP IS NOT ARMED`, or
+`BOTH limits are 0 ... NOTHING will fire`). **Searched the full 238 lines for both
+strings: neither appears.** So the enabled-but-misconfigured case never occurred.
+
+The cap it did arm with recomputes exactly: `1.00% x 1030.31 = $10.3031 -> $10.30`.
+
+**The real problem is timing, not value.** DD was on 15:42:14-15:52:19, during
+which **no trades were taken** (four cycles, all `Reconcile complete: FLAT`), and
+off from 15:52:45, which is when the 0.05-lot stacks and the 0.22-lot 4-level
+sequence ran. **Zero boundary-SL evidence was produced; the DD rows are not
+advanced.** Every `Exits applied` line in the file reads `SL none`.
+
+**And the size would have been wrong had it been on.** At the 4-level lot total
+0.22 with mpp $0.01: `$10.30 / (0.22 x 0.01) = 468 pts` of adverse room, against a
+**10,000-pt recovery interval**. The boundary SL would have sat at under 5% of one
+ladder step - the cap would have closed the sequence long before L5 could open.
+Sizing arithmetic for a deliberate choice:
+
+| Ladder steps to survive at 0.22 lots | Cap needed | As % of $1,030.31 |
+|---|---|---|
+| 1 | $22.00 | 2.14% |
+| 2 | $44.00 | 4.27% |
+| 3 | $66.00 | 6.41% |
+
+**1.00% of a $1,030 account cannot fund a 10,000-pt BTC ladder.** This is the
+per-symbol-config problem (E10-D17) reappearing one layer down, in the MONEY
+gates rather than the geometry gates - the same shape as the Max Deviation
+near-miss. Recorded as the open sizing question.
+
+### F-4 CLOSED AT ITS OWN CONFIGURED VALUES - PASS
+
+`15:54:06 BUY ARMED: 0.05 lots (Fixed 0.05)` then `[stack 1/3][stack 2/3][stack 3/3]`
+at 0.05 each, then `15:55:00 Recovery L4 OPENED: 0.07 lots`.
+
+Recompute: `0.05 + floor((4-1)/2) x 0.02 = 0.05 + 1 x 0.02 = 0.07`. **Exact.**
+Totals `0.05 x 3 + 0.07 = 0.22` = the Structure line. Non-decreasing.
+**levelN = 4 after a 3-stack for the second time**, now at a different base lot.
+
+**Residual gap, stated so it is not over-claimed:** L4 = 0.07 does NOT separate
+deferred divisor 2 from divisor 3, because `floor(3/2) = floor(3/3) = 1`. Only L5
+separates them (`floor(4/2)=2 -> 0.09` vs `floor(4/3)=1 -> 0.07`). **L5 never
+opened, so the row's `L5 = 0.09` clause remains unproven.**
+
+### TP BASIS - EXACT AT EVERY SHAPE CHANGE (15:54 SEQUENCE)
+
+| Shape | Lot-weighted VWAP | +6500 pts | Written | Money |
+|---|---|---|---|---|
+| 3 x 0.05 = 0.15 | 42286.16 | 42351.16 | 42351.16 | +$9.75 = 6500x0.15x0.01 |
+| +L4 0.07 = 0.22 | 42251.3413... | 42316.3413... | 42316.34 | +$14.30 = 6500x0.22x0.01 |
+
+All four tickets rewritten on one tick. The VWAP takeover now holds at a
+**non-uniform lot set**, which is stronger than the equal-lot case.
+
+### TIER 3 - FIRST LIVE FIRE IN THE PROJECT
+
+```
+15:55:07 Tier 3 FIRE: BUY group 2 leg(s) (anchor L1 slice 0.02 of 0.05
+         + 1 profitable) | sliced-VWAP 42198.77 far 42202.05
+         margin 327.6 pts >= 200/lot
+```
+
+Both gate numbers recompute exactly:
+- sliced-VWAP `(42275.93x0.02 + 42176.73x0.07)/0.09 = 42198.7744... -> 42198.77`
+- margin `(42202.05 - 42198.7744)/0.01 = 327.56 pts -> 327.6`, and `>= 200` fires.
+- slice volume: `MathFloor(0.05 x 50 / 100 / 0.01) x 0.01 = MathFloor(2.5) x 0.01
+  = 0.02`. Floors to the lot step, as `TRTM.mq5:3533` specifies.
+
+`InpEnableTier3` defaults to **false**, so Tier 3 was enabled deliberately.
+
+### FINDING - Tier 3 slice message misreports the remaining volume
+
+`Tier 3: sliced L1 ticket 115144222 by 0.02 lot (remaining 0.05)`. Slicing 0.02
+off 0.05 cannot leave 0.05. **The Structure line one second later reads
+`3 level(s), 0.13 lots`**, and `0.03 + 0.05 + 0.05 = 0.13` while
+`0.05 + 0.05 + 0.05 = 0.15` - so the anchor really did keep **0.03** and the
+behaviour is correct.
+
+**Root cause, from the code at `TRTM.mq5:2041`:** the `remaining` field re-reads
+`PositionGetDouble(POSITION_VOLUME)` immediately after `PositionClosePartial`
+returns, and the terminal's cached position had not yet been updated with the
+reduced volume, so it printed the **pre-slice** figure. Cosmetic - but it misleads
+precisely the person auditing a slice, which is the hardest path in the EA to
+verify by hand. Worth a one-line fix (print `anchorVol - sliceVol`).
+
+### K-4 RESIDUAL RISK DEMONSTRATED LIVE (not a new finding)
+
+`15:55:38 Deinit (reason 5) - state saved (sequence alive)` - a detach with a live
+3-level sequence - then on re-init:
+
+```
+[WARN] RebuildLiveMap: position 115144222 has our magic but unparseable level
+       comment '' - counted as L1 ... Manual review advised.
+Structure: 3 level(s), 0.13 lots
+Reconcile complete: dir=BUY levels=3
+```
+
+**The 0.13 total survived the detach exactly**, so the state round-trip holds with
+a non-uniform lot set. The blank comment is **K-4, already documented and
+deliberately PARKED** at `TRTM.mq5:2008-2023`: a partial close blanks the surviving
+anchor's `_lN_` tag because MT5 shows a position's comment as that of the last order
+to touch it, and `CTrade::PositionClosePartial` cannot carry a comment (its third
+parameter is a deviation, not a comment). The parked note names the exact residual
+risk - a sliced anchor scanned after other levels gets a high level number - and
+this run is the first live demonstration of the WARN path. Reconcile recovered via
+the b39 O2b fallback, as designed.
+
+### WITHDRAWN FINDING - 'worst entry' is correct; I misread the term
+
+I drafted a finding that `worst entry 42275.93` named the LOWEST of three BUY
+entries (42275.93 / 42289.68 / 42292.87) when this stack filled UPWARD, making
+42292.87 the worst by P/L. **Withdrawn after reading the code.**
+
+`ComputeRecoveryTrigger` at `TRTM.mq5:3142` keeps `entry < worst` for `dir > 0`,
+i.e. the LOWEST entry on a BUY - deliberately. `NextLadderPrice` steps a BUY ladder
+DOWN in price, so the next rung must be measured from the lowest rung already
+placed; measuring from the highest would re-trigger at a price the ladder has
+already occupied. **"Worst" here means furthest along the ladder's direction of
+travel, not worst by P/L.** The comment at `TRTM.mq5:3113` states the convention
+explicitly. The 15:26 run could not have separated these readings (it filled
+downward, so lowest and worst-by-P/L coincided); this run separates them and the
+code is right.
+
+**Second withdrawal in two audits of the same log file.** Both times I formed a
+defect hypothesis from the log before reading the code path it implicated. The
+operational rule now stands as: for any claim about a DERIVED value (a basis, a
+selection rule, a provenance label), read the code site before writing the finding
+down - log evidence establishes WHAT, not WHETHER IT IS WRONG.
+
+### Rows credited this batch
+
+- **F-4 PASS** (upgraded from PARTIAL) - at the row's own configured values, with
+  the L5 / divisor-ambiguity gap stated.
+- **G-4 re-confirmed twice more** - `15:38:47` async L3 adopted by the watcher;
+  `15:53:27` the stronger variant, where **L1 itself** filled async with two more
+  levels pending, producing the WARN `Levels 2-3 will be OPEN BUT UNTRACKED until
+  L1 registers`, then `Own L1 position ... found while FLAT ... registering` and
+  both followers adopted on the same tick. The untracked window closed inside one
+  tick in both cases.
+- **Tier 3 first live fire** - gates recompute exact. E6 row group, not an E10 row;
+  dispositions belong in the E6/R-series matrix, not credited here.
+
+### Absence checks (searched, not glanced at)
+
+`THE DRAWDOWN CAP IS NOT ARMED` ABSENT (either ERROR form) | `BOTH limits are 0`
+ABSENT | any boundary/stop SL ever written ABSENT (every `Exits applied` reads
+`SL none`) | DD cap firing ABSENT | `FORFEITED` ABSENT | spread refusal ABSENT |
+deviation refusal ABSENT | schema mismatch ABSENT | stuck ticket at end ABSENT
+(`Sequence fully closed - back to FLAT`).
+
+**Transient broker ERRORs, four of them, all self-resolving:** 10029 `frozen` on
+close/modify (x3) and 10036 `position closed` (x1), each immediately followed by a
+successful liveness attribution. These are the TP-race paths the EA already names
+as benign; none left a stuck ticket.
