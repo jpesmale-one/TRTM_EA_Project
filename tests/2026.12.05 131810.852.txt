@@ -109,3 +109,95 @@ Test 3
 2026.12.05 17:48:54.602	TRTM (BTCUST,M1)	[TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
 2026.12.05 17:48:54.602	TRTM (BTCUST,M1)	[TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
 
+
+
+2026.12.05 19:07:58.596	TRTM (BTCUST,M1)	[TRTM][INFO ] === TRTM b60 init === symbol=BTCUST (raw BTCUST) magic=709218 stateFile=TRTM\state_BTCUST_709218.json
+2026.12.05 19:07:58.596	TRTM (BTCUST,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 19:07:58.603	TRTM (BTCUST,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 19:07:58.603	TRTM (BTCUST,M1)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 19:07:58.605	TRTM (BTCUST,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 19:07:58.605	TRTM (BTCUST,M1)	[TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 19:07:58.605	TRTM (BTCUST,M1)	[TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 19:08:02.040	TRTM (BTCUST,M1)	[TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 19:08:02.741	TRTM (BTCUST,M1)	[TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 43686.00 (deal 763356394)
+2026.12.05 19:08:02.742	TRTM (BTCUST,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 19:08:02.742	TRTM (BTCUST,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1136367561 BUY 0.01 lots @ 43686.00. Exits apply next tick.
+2026.12.05 19:08:03.286	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136367561: TP 43881.00 SL none
+2026.12.05 19:11:10.016	TRTM (BTCUST,M1)	[TRTM][INFO ] Liveness: L1 ticket 1136367561 TP hit @ 43916.00 - removed from sequence
+2026.12.05 19:11:10.016	TRTM (BTCUST,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 19:11:12.819	TRTM (BTCUST,M1)	[TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 19:11:13.495	TRTM (BTCUST,M1)	[TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 43941.40 (deal 763356644)
+2026.12.05 19:11:13.496	TRTM (BTCUST,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 19:11:13.496	TRTM (BTCUST,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1136367814 BUY 0.01 lots @ 43941.40. Exits apply next tick.
+2026.12.05 19:11:13.956	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136367814: TP 44136.40 SL none
+2026.12.05 19:13:20.266	TRTM (BTCUST,M1)	[TRTM][INFO ] Liveness: L1 ticket 1136367814 TP hit @ 44140.40 - removed from sequence
+2026.12.05 19:13:20.266	TRTM (BTCUST,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 19:13:23.007	TRTM (BTCUST,M1)	[TRTM][INFO ] SELL ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 19:13:23.728	TRTM (BTCUST,M1)	[TRTM][INFO ] L1 SELL OPENED via button: 0.01 lots @ 44238.40 (deal 763357029)
+2026.12.05 19:13:23.728	TRTM (BTCUST,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 19:13:23.728	TRTM (BTCUST,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1136368197 SELL 0.01 lots @ 44238.40. Exits apply next tick.
+2026.12.05 19:13:23.960	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136368197: TP 44043.40 SL none
+2026.12.05 19:15:51.523	TRTM (BTCUST,M1)	[TRTM][INFO ] Liveness: L1 ticket 1136368197 TP hit @ 44041.40 - removed from sequence
+2026.12.05 19:15:51.523	TRTM (BTCUST,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 19:17:27.480	TRTM (BTCUST,M1)	[TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 19:17:28.141	TRTM (BTCUST,M1)	[TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 43937.80 (deal 763357652)
+2026.12.05 19:17:28.142	TRTM (BTCUST,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 19:17:28.142	TRTM (BTCUST,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 1136368852 BUY 0.01 lots @ 43937.80. Exits apply next tick.
+2026.12.05 19:17:28.345	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136368852: TP 44132.80 SL none
+2026.12.05 19:21:00.780	TRTM (BTCUST,M1)	[TRTM][INFO ] Recovery signal: PERIOD_M1 bar closed 43795.00 vs trigger 43837.80 (worst entry 43937.80 - 10000 pts)
+2026.12.05 19:21:00.982	TRTM (BTCUST,M1)	[TRTM][INFO ] Recovery L2 OPENED: 0.02 lots BUY @ 43811.80 (deal 763358157)
+2026.12.05 19:21:00.982	TRTM (BTCUST,M1)	[TRTM][INFO ] Recovery fast path: L2 REGISTERED ticket 1136369359 0.02 lots @ 43811.80
+2026.12.05 19:21:00.982	TRTM (BTCUST,M1)	[TRTM][INFO ] Structure: 2 level(s), 0.03 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 19:21:01.218	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136368852: TP 43918.80 SL none
+2026.12.05 19:21:01.410	TRTM (BTCUST,M1)	[TRTM][INFO ] Exits applied to ticket 1136369359: TP 43918.80 SL none
+2026.12.05 19:22:53.272	TRTM (BTCUST,M1)	[TRTM][INFO ] Liveness: L2 ticket 1136369359 TP hit @ 43925.70 - removed from sequence
+2026.12.05 19:22:53.272	TRTM (BTCUST,M1)	[TRTM][INFO ] Liveness: L1 ticket 1136368852 TP hit @ 43925.70 - removed from sequence
+2026.12.05 19:22:53.272	TRTM (BTCUST,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+
+
+2026.12.05 21:26:42.666	TRTM (BTCUSD,M1)	[TRTM][INFO ] === TRTM b60 init === symbol=BTCUSD (raw BTCUSD) magic=757842 stateFile=TRTM\state_BTCUSD_757842.json
+2026.12.05 21:26:42.666	TRTM (BTCUSD,M1)	[TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 21:26:42.666	TRTM (BTCUSD,M1)	[TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 3 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 21:26:42.672	TRTM (BTCUSD,M1)	[TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 21:26:42.672	TRTM (BTCUSD,M1)	[TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 21:26:42.679	TRTM (BTCUSD,M1)	[TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 21:26:42.679	TRTM (BTCUSD,M1)	[TRTM][WARN ] AutoTrading is OFF (toolbar Algo Trading button) - every entry, pending, and exit write will be rejected with 10027 until it is enabled
+2026.12.05 21:26:42.688	TRTM (BTCUSD,M1)	[TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 21:26:42.688	TRTM (BTCUSD,M1)	[TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 21:26:48.602	TRTM (BTCUSD,M1)	[TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 21:26:49.621	TRTM (BTCUSD,M1)	CTrade::OrderSend: market buy 0.01 BTCUSD [auto trading disabled by client]
+2026.12.05 21:26:49.621	TRTM (BTCUSD,M1)	[TRTM][ERROR] Entry stack: L1 of 3 FAILED (retcode 10027: auto trading disabled by client) - 0 level(s) are OPEN and will be managed as a 0-level sequence. NO rollback, NO retry (E10 S3 / E7). toolbar Algo Trading is OFF (global) - enable it and confirm again.
+2026.12.05 21:26:56.088	Experts	automated trading is enabled
+2026.12.05 21:26:57.584	TRTM (BTCUSD,M1)	[TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 21:26:59.208	TRTM (BTCUSD,M1)	[TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 1/3]
+2026.12.05 21:26:59.209	TRTM (BTCUSD,M1)	[TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 21:26:59.209	TRTM (BTCUSD,M1)	[TRTM][INFO ] EA L1 REGISTERED: ticket 115140396 BUY 0.01 lots @ 41934.46. Exits apply next tick.
+2026.12.05 21:26:59.734	TRTM (BTCUSD,M1)	[TRTM][INFO ] L2 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 2/3]
+2026.12.05 21:26:59.735	TRTM (BTCUSD,M1)	[TRTM][INFO ] Entry stack: L2 REGISTERED ticket 115140397 0.01 lots @ 41933.23
+2026.12.05 21:26:59.735	TRTM (BTCUSD,M1)	[TRTM][INFO ] Structure: 2 level(s), 0.02 lots | projected at TP +1.30 | at SL n/a
+2026.12.05 21:27:00.196	TRTM (BTCUSD,M1)	[TRTM][INFO ] L3 BUY OPENED via button: 0.01 lots @ 0.00 (deal 0) [stack 3/3]
+2026.12.05 21:27:00.196	TRTM (BTCUSD,M1)	[TRTM][INFO ] Entry stack: L3 REGISTERED ticket 115140398 0.01 lots @ 41922.35
+2026.12.05 21:27:00.196	TRTM (BTCUSD,M1)	[TRTM][INFO ] Structure: 3 level(s), 0.03 lots | projected at TP +1.95 | at SL n/a
+2026.12.05 21:27:00.196	TRTM (BTCUSD,M1)	[TRTM][INFO ] Entry stack complete: 3 of 3 level(s) opened at 0.01 lots each (E10 S1/S2).
+2026.12.05 21:27:00.241	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140396: TP 41995.01 SL none
+2026.12.05 21:27:00.271	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140397: TP 41995.01 SL none
+2026.12.05 21:27:00.302	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140398: TP 41995.01 SL none
+2026.12.05 21:28:00.269	TRTM (BTCUSD,M1)	[TRTM][INFO ] Recovery signal: PERIOD_M1 bar closed 41763.32 vs trigger 41822.35 (worst entry 41922.35 - 10000 pts)
+2026.12.05 21:28:00.738	TRTM (BTCUSD,M1)	[TRTM][INFO ] Recovery L4 OPENED: 0.04 lots BUY @ 0.00 (deal 0)
+2026.12.05 21:28:00.738	TRTM (BTCUSD,M1)	[TRTM][INFO ] Recovery fast path: L4 REGISTERED ticket 115140541 0.04 lots @ 41772.24
+2026.12.05 21:28:00.738	TRTM (BTCUSD,M1)	[TRTM][INFO ] Structure: 4 level(s), 0.07 lots | projected at TP +4.55 | at SL n/a
+2026.12.05 21:28:00.854	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140396: TP 41904.86 SL none
+2026.12.05 21:28:00.883	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140397: TP 41904.86 SL none
+2026.12.05 21:28:00.912	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140398: TP 41904.86 SL none
+2026.12.05 21:28:00.940	TRTM (BTCUSD,M1)	[TRTM][INFO ] Exits applied to ticket 115140541: TP 41904.86 SL none
+2026.12.05 21:29:46.453	TRTM (BTCUSD,M1)	[TRTM][INFO ] Liveness: L3 ticket 115140398 TP hit @ 41928.03 - removed from sequence
+2026.12.05 21:29:46.453	TRTM (BTCUSD,M1)	[TRTM][INFO ] Liveness: L1 ticket 115140396 TP hit @ 41928.03 - removed from sequence
+2026.12.05 21:29:46.453	TRTM (BTCUSD,M1)	[TRTM][INFO ] Structure: 2 level(s), 0.05 lots | projected at TP +3.25 | at SL n/a
+2026.12.05 21:29:46.453	TRTM (BTCUSD,M1)	[TRTM][INFO ] Closing sequence at market: computed TP 41869.44 already exceeded by market (41916.76)
+2026.12.05 21:29:46.490	TRTM (BTCUSD,M1)	CTrade::OrderSend: market sell 0.01 position #115140397 BTCUSD [position closed]
+2026.12.05 21:29:46.490	TRTM (BTCUSD,M1)	[TRTM][INFO ] Market close on ticket 115140397: broker exit filled first (10036) - benign race, liveness attributes it
+2026.12.05 21:29:46.521	TRTM (BTCUSD,M1)	CTrade::OrderSend: market sell 0.04 position #115140541 BTCUSD [position closed]
+2026.12.05 21:29:46.521	TRTM (BTCUSD,M1)	[TRTM][INFO ] Market close on ticket 115140541: broker exit filled first (10036) - benign race, liveness attributes it
+2026.12.05 21:29:46.564	TRTM (BTCUSD,M1)	[TRTM][INFO ] Liveness: L4 ticket 115140541 TP hit @ 41917.49 - removed from sequence
+2026.12.05 21:29:46.564	TRTM (BTCUSD,M1)	[TRTM][INFO ] Liveness: L2 ticket 115140397 TP hit @ 41916.76 - removed from sequence
+2026.12.05 21:29:46.564	TRTM (BTCUSD,M1)	[TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved

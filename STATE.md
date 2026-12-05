@@ -9961,3 +9961,128 @@ The "head start" is just the arithmetic fact that an average sits inside a sprea
 of values. On a single-level sequence the worst entry IS the VWAP, so there is
 nothing a stack changes here. NO matrix row is owed; F-7's ladder-origin check
 (262.039 + 150 = 262.189, exact) already proves the origin survives a stack.
+
+---
+
+## b60 LIVE EVIDENCE - BTCUSD, 2026-12-05 15:26-15:31 (THIRD SYMBOL)
+
+Log: `MQL5/Files/TRTM/log_BTCUSD_757842_20261205.log`, 51 lines.
+State: `state_BTCUSD_757842.json` - schema 6, levelCount 0, tickets [], unmanaged [],
+all overrides false. Clean flat; v6 round-trip OK on a third symbol.
+
+### Factors established BEFORE arithmetic (step 0)
+
+- `_Point = 0.01` (2 digits), **derived from the log's own line**, not assumed:
+  `trigger 41822.35 (worst entry 41922.35 - 10000 pts)` -> 100.00 price / 10000 pts.
+  **Same point size as BTCUST, so the point maths carries across.**
+- mpp = **$0.01 / pt / lot**, confirmed by three independent `projected at TP` money
+  lines reproducing the CONFIGURED inputs exactly (19500 at 1 level, 6500 at 2 and 4).
+- Config as-run, read from the LOG not from source: Interval 10000, InitialTP 19500,
+  AvgTP 6500, PERIOD_M1, RM_INCREMENTAL step 0.01, entry lot 0.01, stack levels 3.
+  **The BTCUST retune values were still in place and they work here unchanged.**
+
+### THE TP BASIS IS ONE BASIS - RE-DERIVED THREE TIMES
+
+The sequence changed shape three times and the EA rewrote the shared TP each time
+to the lot-weighted VWAP + AvgTP(6500), rounded to 2dp:
+
+| Shape | Lot-weighted VWAP | +6500 pts | Rounded | Written | Match |
+|---|---|---|---|---|---|
+| L1+L2+L3, 0.03 | 41930.013333... | 41995.013333... | 41995.01 | 41995.01 | exact |
+| +L4, 0.07 | 41839.857142... | 41904.857142... | 41904.86 | 41904.86 | exact |
+| L2+L4 survive, 0.05 | 41804.438 | 41869.438 | 41869.44 | 41869.44 | exact |
+
+All four tickets were rewritten on ONE tick when L4 opened (four consecutive
+`Exits applied` lines at 15:28:00). **The recovery takeover is proven at 4 levels.**
+
+### WITHDRAWN CLAIMS - MY ERROR, RECORDED SO IT IS NOT RE-ASSERTED
+
+My first pass on this log reported **three findings. All three are withdrawn.**
+The audit script compared *unrounded* `Decimal` VWAP values with `==` against the
+log's 2-decimal prices, so every exact match printed `MATCH: False`. I then built
+explanations on top of those false mismatches:
+
+1. "The 3-stack wrote L1_entry + 6500, not VWAP + 6500, so the stack phase and the
+   recovery phase do not share a TP basis." **FALSE.** `L1 + 6500 = 41999.46`, which
+   is NOT the written 41995.01. The VWAP basis rounds to the written value exactly.
+   There is one basis, not two.
+2. "A third TP value 41869.44 appears at close, matching neither written TP."
+   **FALSE.** It is the VWAP of the two SURVIVING tickets (L2 0.01 + L4 0.04) + 6500.
+   Correct re-derivation after L1 and L3 left the sequence.
+3. "The 3-level projected money does not reconcile." **FALSE.**
+   `6500 pts x 0.03 lots x $0.01 = $1.95` exactly, as logged.
+
+**Lesson (operational, not about this EA): when auditing logged prices, quantize the
+recomputed value to the instrument's digits BEFORE comparing. An exact-arithmetic
+`==` against a rounded log value manufactures mismatches, and a manufactured
+mismatch invites a manufactured mechanism to explain it.** This is the second time
+in this project I have built an explanation on top of my own arithmetic artifact
+(the earlier one was the withdrawn "stack inverts the race" claim). Both times the
+tell was the same: a defect that would have to be in the code but had no plausible
+code path.
+
+### Rows credited
+
+- **F-4 PARTIAL** - the stack-then-recover path is proven live for the first time.
+  `[stack 1/3][stack 2/3][stack 3/3]` then `Recovery L4 OPENED: 0.04 lots`.
+  **levelN for the first recovery entry after a 3-stack is FOUR, not 2** - the stack
+  does not skip the level counter. That was the load-bearing unknown, and it is the
+  same unknown sitting under F-5 and F-6. Lot exact: `0.01 + (4-1) x 0.01 = 0.04`;
+  only RM_INCREMENTAL reproduces 0.04 (Def-Incr/2 gives 0.02, Martingale 0.08,
+  Fixed 0.01) so the mode is pinned from the value, not assumed.
+  **Still OPEN as written:** the row specifies Def-Incr +0.02 /2 base 0.05 -> 0.07.
+  The DEFERRED DIVISOR is unproven live, and L5 never opened.
+- **G-1 PARTIAL** - a REAL broker rejection, not a simulated one: retcode 10027 with
+  AutoTrading OFF, predicted by name in the 15:26:42 init WARN. The ERROR names the
+  level (`L1 of 3 FAILED`); no rollback, no retry; a fresh ARM 8s later opened
+  cleanly, so no stuck state. **Not closed:** the failure hit L1 so zero levels
+  survived; the row's "keep L1-L2 open, manage a 2-level sequence" assertion needs a
+  MID-stack failure.
+- **F-1 / F-2 re-confirmed on a third symbol** (3 of 3 at equal lots; ARM/CONFIRM
+  gate honoured, including on the attempt that was then rejected by the broker).
+
+### Recovery trigger, recomputed
+
+`worst entry = min(41934.46, 41933.23, 41922.35) = 41922.35`; `- 10000 pts = 41822.35`
+= logged trigger, exact. M1 bar closed 41763.32 <= 41822.35, so the signal is valid.
+L4 filled at 41772.24, **892 pts above the bar close** - a large fill gap that
+passed MaxDeviation 500... see the open question below.
+
+### Outcome - the ladder's thesis, again
+
+| Ticket | Entry | Fill | Lots | P/L |
+|---|---|---|---|---|
+| 115140396 L1 | 41934.46 | 41928.03 | 0.01 | -$0.06 |
+| 115140397 L2 | 41933.23 | 41916.76 | 0.01 | -$0.16 |
+| 115140398 L3 | 41922.35 | 41928.03 | 0.01 | +$0.06 |
+| 115140541 L4 | 41772.24 | 41917.49 | 0.04 | **+$5.81** |
+
+Gross **+$5.64** (excl. commission/swap). The three stacked levels together lost
+$0.17; **the single recovery level at 4x the lot earned $5.81.**
+
+### Close provenance - a label worth knowing about
+
+The four `Liveness: ... TP hit` lines report fills 11-23 points ABOVE the written TP
+41904.86 on a BUY. Those are not broker TP fills. The EA's own lines say what
+happened: `Closing sequence at market: computed TP 41869.44 already exceeded by
+market (41916.76)` and `broker exit filled first (10036) - benign race, liveness
+attributes it`. **The cause was an EA market close; `TP hit` is liveness's
+attribution label for a close it could not match to its own request.** Not a money
+error and not a defect, but the label does not distinguish the two causes.
+
+### Open question carried forward (NOT a finding)
+
+L4's fill sat 892 pts from the signal bar's close with MaxDeviation at 500. Either
+deviation is measured against the current ask at send time rather than the bar close
+(most likely), or the 892 pts never materialised as slippage. **No refusal line
+appears, so nothing was forfeited** - but the relationship between MaxDeviation and
+the bar-close-to-fill gap is not yet pinned by evidence. Worth one targeted check
+before trusting 500 as the right value on a fast-moving BTC symbol.
+
+### Absence checks (searched, not glanced at)
+
+`FORFEITED` ABSENT | spread refusal ABSENT | deviation refusal ABSENT | schema
+mismatch ABSENT | ERROR other than the one 10027 ABSENT | `Manual` adoption lines
+ABSENT | any SL written ABSENT (every `Exits applied` reads `SL none`) | BE/trailing
+ABSENT (not armed) | stuck ticket after close ABSENT (`back to FLAT`, state
+levelCount 0).
