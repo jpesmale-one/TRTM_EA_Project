@@ -1,8 +1,13 @@
 # E10 SCENARIO MATRIX - MMT-2 (mobile pickup) + STACK-1 (multi-level entry stack)
-# STATUS: rev 1 - *** GATE 2 SEALED 2026-12-04 on Jeff's explicit word:
-#         "confirmed and sealed". 54 rows, 0 PASS, 54 OPEN. ***
+# STATUS: rev 2 - *** GATE 2 SEALED 2026-12-04 (54 rows), AMENDED AT GATE 3 ON
+#         2026-12-05 TO 61 ROWS under the same seal, exactly as R7's A-7 was.
+#         Added: A-10..A-14 (Jeff's boundary + persisted unmanaged list),
+#         D-5/D-6 (schema v6 upgrade and rollback). 61 rows, 0 PASS. ***
+#         *** SUPERSEDES R7 MATRIX ROW G-3 ("schema MUST stay v5"): correct
+#         for b59, deliberately overridden for b60 by Jeff's 2026-12-05
+#         decision to persist the unmanaged verdict. ***
 #         Counted off this table at seal time, not from a running tally:
-#         A 9 | B 6 | C 4 | D 4 | E 7 | F 11 | G 7 | H 6 = 54.
+#         A 14 | B 6 | C 4 | D 6 | E 7 | F 11 | G 7 | H 6 = 61.
 #         NO ROW MAY BE ADDED, CUT OR REWORDED WITHOUT A NEW SEAL.
 #         Gate 3 (code plan) is next. NO CODE until Jeff confirms that plan.
 # Gate 1 sealed 2026-12-04 for BOTH features: MMT-2 seven decisions (D1-D7),
@@ -44,6 +49,11 @@
 | A-7 | MMT OFF, live sequence | Open a magic-0 mobile trade | MUST-NOT absorb. The :1227 UNMANAGED MANUAL TRADE warn must still fire - absorption is gated on InpManageMobileTrades | OPEN |
 | A-8 | MMT on, live sequence, OTHER symbol | Open a magic-0 trade on a different symbol | MUST-NOT absorb. Symbol filter at :1028 | OPEN |
 | A-9 | MMT on, live sequence | Open a magic-0 trade with ANOTHER EA's magic | MUST-NOT absorb. Strictly magic-0 only (:1026) | OPEN |
+| A-10 | EA freshly attached, a magic-0 trade ALREADY open, then a sequence starts | the pre-existing trade | MUST-NOT absorb: it was opened BEFORE the boundary existed. MUST be recorded unmanaged. rev 1's lastCloseTime test would have ADMITTED this (lastCloseTime is 0 on a fresh attach) - Jeff's boundary rule closes it | OPEN |
+| A-11 | Live sequence, MMT OFF; open a magic-0 trade; then switch MMT ON mid-sequence | the trade | MUST-NOT absorb - it was unmanaged when first seen and the verdict is permanent. *** THIS ROW IS THE ENTIRE REASON FOR THE SCHEMA v6 BUMP. If this row is ever cut, the boundary can be derived from adoptionTime and the persisted list is unnecessary *** | OPEN |
+| A-12 | A ticket already recorded unmanaged | let several ticks pass | The verdict MUST NOT flip. Re-evaluated on a later tick it MUST still read unmanaged, whatever the current inputs say | OPEN |
+| A-13 | An unmanaged ticket is CLOSED by the user | scanner next tick | MUST be pruned from the list, and the prune MUST use TicketConfirmedClosed (:1113-1118). E9-Q2: AN ABSENCE MUST NEVER DELETE - a momentary bad read must not silently re-admit it | OPEN |
+| A-14 | Sequence with a populated unmanaged list | sequence goes FLAT | The list MUST be cleared with the rest of the state (:1181-1189). A new boundary starts with no verdicts carried over | OPEN |
 
 ## ---------------------------------------------------------------------------
 ## GROUP B - MMT-2: EXITS AND THE DD BOUNDARY ON ABSORB
@@ -79,6 +89,8 @@
 | D-2 | as D-1 | after restart, inspect RebuildLiveMap | The absorbed (untagged, magic-0) position MUST be counted at maxLvl+1, never 0 (:3563), so it can never seize the anchor | OPEN |
 | D-3 | Live sequence with an absorbed level | DELETE/corrupt the state file, restart | MUST NOT silently mis-adopt. Specify the intended behaviour and prove it. Absorbed levels are indistinguishable from a stranger's manual trade here | OPEN |
 | D-4 | as D-1, DD close was ON before the kill | restart | *** The kill-detach fact: inputs revert to SOURCE DEFAULTS, so InpEnableDDClose comes back false. The E9-R1 C-9 WARN MUST fire naming the orphaned boundary stops *** | OPEN |
+| D-5 | A v5 state file on disk, b60 attached | init | UPGRADE ROW. MUST discard the v5 file cleanly with the :691 WARN and rebuild from broker positions. Lost by design: overrides, manual ownership, adoptedL1, baseLot (re-derived + WARN), adoptionTime (reset to now). DEPLOY ON A FLAT SEQUENCE | OPEN |
+| D-6 | A v6 state file on disk, rolled back to b59 | init | ROLLBACK ROW. MUST hit the same discard path and degrade safely - no crash, no misparse. The schema test is the FIRST check at :689 and returns before any field is read. Protects the sealed-b59 rollback route | OPEN |
 
 ## ---------------------------------------------------------------------------
 ## GROUP E - MMT-2 x DD REDUCTION (Jeff's explicit requirement)
@@ -151,11 +163,14 @@
 # C-2  trigger moving for a mobile trade opened in profit MUST NOT
 # E-2  absorbed level becoming the Tier 3 slice anchor    MUST NOT
 # G-2  L1/L2 auto-closed after a partial stack fill       MUST NOT
+# A-10 a trade open before the EA attached, absorbed    MUST NOT
+# A-11 a trade opened while MMT was off, absorbed       MUST NOT
+# A-12 an unmanaged verdict flipping on a later tick    MUST NOT
 # Each of these is proven by SEARCHING the evidence for the event and stating
 # that it is absent, with the line range searched. "I didn't see it" is not a row.
 
 ## ---------------------------------------------------------------------------
 ## COUNT
 ## ---------------------------------------------------------------------------
-# A 9 | B 6 | C 4 | D 4 | E 7 | F 11 | G 7 | H 6  =  54 rows, 0 PASS, 54 OPEN.
-# MMT-2 owns A B C D E (30). STACK-1 owns F G (18). Shared H (6).
+# A 14 | B 6 | C 4 | D 6 | E 7 | F 11 | G 7 | H 6  =  61 rows, 0 PASS, 61 OPEN.
+# MMT-2 owns A B C D E (37). STACK-1 owns F G (18). Shared H (6).

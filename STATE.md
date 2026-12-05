@@ -9620,3 +9620,126 @@ STILL OWED, UNCHANGED BY THIS SESSION:
   - The E-1/E-3 TP half (one live sequence: InitialTP 0 + trailing armed + a hand TP edit).
   - STM v4.02 gaps 1, 2, 4 in Jeff's stated order. MMT-2 and STACK-1 are the pickup
     work; the numbered gaps remain separate.
+
+## ============================================================================
+## *** GATE 3 SEALED 2026-12-05: E10 CODE PLAN rev 2. BUILD AUTHORISED. ***
+## Jeff: "lets proceed". Matrix AMENDED 54 -> 61 rows under the Gate 2 seal.
+## Build of record STILL b59 5bda2d2f298801cd - NOTHING BUILT YET.
+## ============================================================================
+
+PLAN      docs/E10_PLAN_2026-12-05_gate3.md, rev 2, 378 lines, 0 non-ASCII.
+MATRIX    docs/E10_MATRIX.md, 61 rows, 0 PASS. Counted off the table with a regex at
+          amendment time, reconciled against the header claim:
+            A 14 | B 6 | C 4 | D 6 | E 7 | F 11 | G 7 | H 6 = 61
+          MMT-2 owns A B C D E (37). STACK-1 owns F G (18). Shared H (6).
+AMENDED   A-10..A-14, D-5, D-6 - added at GATE 3 under the Gate 2 seal, exactly as
+          R7's A-7 was added as a Gate 3 amendment under its own seal.
+
+## ---------------------------------------------------------------------------
+## *** JEFF'S BOUNDARY RULE REPLACED MY DESIGN, AND HIS IS BETTER. ***
+## ---------------------------------------------------------------------------
+I proposed (rev 1) a stale gate testing `opened < lastCloseTime` on every tick. Jeff
+replaced it 2026-12-05 with a BOUNDARY rule, verbatim:
+  "from the moment L1 is created the sequence goes live until the sequence goes flat.
+   Any trades created inside the boundary will be managed. The only exception is if
+   that ticket is on opposite direction... If MMT is off means we don't accept tickets
+   created whether there is a live sequence or flat... all tickets that will be tagged
+   as unmanaged should not be adopted ever. If there is an open ticket before the EA
+   was attached, that ticket was created outside the boundary and should be tagged as
+   unmanaged as well"
+WHY HIS IS BETTER, AND IT IS NOT A COURTESY TO SAY SO:
+  MINE made a ticket's status a FUNCTION OF CURRENT CONDITIONS, re-evaluated every
+  tick. Flip MMT on and a previously-ignored trade silently becomes adoptable.
+  HIS decides ONCE AT FIRST SIGHT and records the verdict, so a ticket's status never
+  changes afterwards. That removes an entire class of state-dependent surprise.
+  IT ALSO CLOSES A HOLE I DID NOT RAISE: a position open BEFORE the EA attached is
+  judged against lastCloseTime, which is 0 on a fresh attach with no state file - so
+  MY rule would have ADMITTED it. His refuses it: no boundary existed when it opened.
+  That is now row A-10.
+JEFF ALSO SPECIFIED THE MECHANISM ("a scanner to look at existing open tickets...
+once these unmanaged tickets are closed the scanner detects it and clears them"). THE
+SCANNER ALREADY EXISTS: WatchDuplicateTags (:1198) runs every tick on a live sequence,
+loops all positions, filters by symbol (:1208) and skips tracked tickets (:1210-1214).
+The "clears them when closed" half is FREE - it reads live positions each tick, so a
+closed ticket stops appearing in PositionsTotal() by itself.
+
+## ---------------------------------------------------------------------------
+## THE COST JEFF ACCEPTED WITH HIS EYES OPEN: SCHEMA v5 -> v6
+## ---------------------------------------------------------------------------
+"Once unmanaged, never adopted" CANNOT BE DERIVED. The boundary test
+(opened >= adoptionTime) reproduces three of the four cases - verified against :308
+(adoptionTime is "when L1 was adopted"), :568 (persisted), :3929 (restored on restart).
+IT FAILS FOR EXACTLY ONE: a trade opened DURING a live sequence while MMT was OFF,
+after which MMT is switched ON mid-sequence. It opened after adoptionTime, so a derived
+test would ABSORB it; Jeff's rule says never. *** THAT SINGLE CASE IS ROW A-11 AND IT IS
+THE ENTIRE REASON FOR THE SCHEMA BUMP. If A-11 is ever cut, the persisted list becomes
+unnecessary and the boundary can be derived from adoptionTime. SAY SO IN ONE PLACE SO
+THE TRADE-OFF IS NEVER LOST. ***
+NEW FIELD  "unmanaged":[ticket,...]      TRTM_STATE_SCHEMA 5 -> 6 (:209)
+THE COST, ONE TIME, ON THE b60 UPGRADE: a schema bump DISCARDS the state file
+(:689-691). Lost: override flags (trail/BE), manual TP/SL ownership, the adoptedL1
+record, baseLot (re-derived from the smallest open volume with a WARN, :3958), and
+adoptionTime (RESET TO NOW, :3960 - so a mid-sequence upgrade MOVES THE BOUNDARY).
+MITIGATION THE CODE ITSELF STATES AT :691: DEPLOY ON A FLAT SEQUENCE. Nothing to lose.
+*** PRECEDENT, SO NO LATER READER MISTAKES THIS FOR DRIFT: b43 FACED THIS EXACT CHOICE
+AND DECLINED IT. *** :216 records that a per-ticket timestamp was rejected "because that
+would need schema 5 -> 6 and a schema bump DISCARDS the file (610), destroying the very
+adoptedL1 record this build protects"; b43 aged from the existing lastSaved field
+instead. THE DIFFERENCE: no existing field can carry a persistent per-ticket verdict,
+and Jeff chose the behaviour with the cost on the table. A DECISION, NOT A DRIFT.
+
+## ---------------------------------------------------------------------------
+## TWO CONSTRAINTS I ADDED THAT JEFF DID NOT ASK FOR, BECAUSE HIS RULE IMPLIES THEM
+## ---------------------------------------------------------------------------
+1. THE PRUNE MUST USE TicketConfirmedClosed (:1113-1118), NOT A BARE ABSENCE TEST.
+   E9-Q2's sealed rule is "AN ABSENCE MUST NEVER DELETE" - MT5 must AFFIRM the close
+   (not selectable AND a closing deal in history). A momentary bad read must not
+   silently re-admit a ticket the user was already told is unmanaged. Row A-13.
+2. ROLLBACK SAFETY IN BOTH DIRECTIONS. A v6 file read by a rolled-back b59 hits the
+   SAME discard path and degrades to "no state file" - verified by reading the loader:
+   the schema test is the FIRST check at :689 and returns before any field is parsed,
+   so there is no crash and no misparse. This protects the sealed-b59 rollback route
+   Jeff asked for on 2026-12-04. Row D-6.
+
+## ---------------------------------------------------------------------------
+## THE PLAN'S OWN REFUSAL - RECORDED BECAUSE IT IS THE EASY MISTAKE
+## ---------------------------------------------------------------------------
+The tempting implementation is to relax the magic test inside IsAdoptableOurPosition
+(:3435-3447) so magic-0 positions become visible to the watcher. THE CODE FORBIDS IT IN
+ITS OWN WORDS (:3430-3432): "MAGIC IS THE HARD GATE and it lives HERE, nowhere else, so
+no caller can bypass it... (E9-N1 / matrix W-3)". Loosening it would silently un-seal
+W-3 and E9-N1 across EVERY b39 path - the registration fast path, the watcher and the
+flat scan - not merely ours. THE PLAN CALLS AdoptUntrackedLevel DIRECTLY instead; that
+function contains no POSITION_MAGIC test of its own (verified by reading :3454-3512),
+so a direct call is legitimate and leaves W-3 intact everywhere else.
+
+## ---------------------------------------------------------------------------
+## SUPERSEDED, AND SAID OUT LOUD SO TWO DOCUMENTS DO NOT CONTRADICT
+## ---------------------------------------------------------------------------
+R7 MATRIX ROW G-3 reads "schema MUST stay v5". That was CORRECT for b59 and is now
+DELIBERATELY OVERRIDDEN for b60 by Jeff's 2026-12-05 decision. Recorded as superseded
+in the E10 matrix header, not quietly ignored.
+
+## ---------------------------------------------------------------------------
+## BUILD ORDER - AUTHORISED, NOT YET STARTED
+## ---------------------------------------------------------------------------
+1. InpEntryStackLevels + OnInit bounds check.                   (F-8, F-9)
+2. STACK-1 loop in ExecuteMarketEntry (:4813).                  (F-1..F-11, G-*)
+3. Schema v5 -> v6: the "unmanaged" field, its prune, its clear-on-flat, its bound.
+                                                                (A-12..A-14, D-5, D-6)
+4. MMT-2 absorb branch in WatchDuplicateTags (:1227-1237).      (A-1..A-11)
+5. *** JEFF COMPILES. CLAUDE NEVER INVOKES terminal64.exe, NEVER taskkills MT5, NEVER
+   ATTACHES OR DETACHES AN EA, NEVER WRITES TO THE MT5 TREE. ***
+6. F-3 FIRST AT GATE 4: with InpEntryStackLevels = 1 and InpManageMobileTrades = false,
+   b60 MUST behave exactly as b59. IF F-3 FAILS, NOTHING ELSE MATTERS - the features
+   are not additive.
+SIZE ESTIMATE: ~110-150 lines added, 11 replaced. The schema work is most of the growth
+over rev 1's estimate.
+BLAST RADIUS, UNCHANGED FROM THE PLAN: two functions change (WatchDuplicateTags,
+ExecuteMarketEntry), one input added, one init validation added, one schema field added.
+NOT TOUCHED: IsAdoptableOurPosition, AdoptPosition, AdoptUntrackedLevel, ComputeLevelLot,
+RegisterButtonL1, TryAdopt, ParseTag, the exit engine, all three DD tiers, trailing, BE.
+
+DEPLOYMENT NOTE THAT MUST TRAVEL WITH b60: DEPLOY ON A FLAT SEQUENCE. The schema bump
+discards the v5 state file exactly once, and on a live sequence that costs the manual
+ownership record and moves adoptionTime to the upgrade moment.
