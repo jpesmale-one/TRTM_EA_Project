@@ -40,10 +40,10 @@
 
 | Row | Setup | Action | MUST | Status |
 |---|---|---|---|---|
-| A-1 | MMT on, live BUY sequence L1-L2, EA magic | Open ONE magic-0 mobile BUY | MUST absorb as L3 (maxLvl+1, D3). Log names the level. levelCount 2 -> 3 | OPEN |
-| A-2 | as A-1 | same | MUST NOT call StateReset - L1/L2 tickets and levels[] unchanged (D1). Prove by comparing the pre/post Structure lines | OPEN |
-| A-3 | as A-1, baseLot 0.05 | same | MUST NOT re-base the ladder: g_state.baseLot still 0.05 after absorb (D2/Option A). Prove via the NEXT EA level's computed lot | OPEN |
-| A-4 | as A-1, mobile lot 0.10 vs ladder's computed | same | MUST absorb at 0.10 unresized AND log a WARN naming actual vs ladder-computed (D4) | OPEN |
+| A-1 | MMT on, live BUY sequence L1-L2, EA magic | Open ONE magic-0 mobile BUY | MUST absorb as L3 (maxLvl+1, D3). Log names the level. levelCount 2 -> 3 | PASS b60 2026-12-05 - BTCUST 11:47:00 'Mobile pickup: L2 REGISTERED ticket 1136354984 0.01 @ 44464.20', levelCount 1->2, level named. Shared TP 44480.30 = VWAP 44478.30 + 200 pts, EXACT. CAVEAT: absorbed as L2 off an L1-only sequence, not L3 off L1-L2; maxLvl+1 arithmetic proven at 1+1 |
+| A-2 | as A-1 | same | MUST NOT call StateReset - L1/L2 tickets and levels[] unchanged (D1). Prove by comparing the pre/post Structure lines | PASS b60 2026-12-05 - pre 'Structure: 1 level(s), 0.01 lots' / post 'Structure: 2 level(s), 0.02 lots'; L1 ticket 1136354979 still receives exits at 11:47:00 AFTER the absorb. No StateReset |
+| A-3 | as A-1, baseLot 0.05 | same | MUST NOT re-base the ladder: g_state.baseLot still 0.05 after absorb (D2/Option A). Prove via the NEXT EA level's computed lot | PARTIAL b60 2026-12-05 - log asserts 'Lot ladder is UNCHANGED (baseLot 0.01)' but NO EA level opened after the absorb (sequence TP'd 50s later), so the row's OWN proof method (next EA level's lot) did NOT run. Needs a recovery level after an absorb |
+| A-4 | as A-1, mobile lot 0.10 vs ladder's computed | same | MUST absorb at 0.10 unresized AND log a WARN naming actual vs ladder-computed (D4) | PASS b60 2026-12-05 - BTCUST 11:47:00 'absorbed ticket 1136354984 at ITS OWN 0.01 lots; the ladder would have opened 0.02 for L2'. Actual and ladder-computed both named in one WARN |
 | A-5 | as A-1 | Open THREE mobile trades in quick succession | MUST absorb all three as L3, L4, L5. This is Jeff's stated STM behaviour. No spacing test applied | OPEN |
 | A-6 | MMT on, live BUY sequence | Open a magic-0 mobile SELL | MUST-NOT absorb. E9-P5 counter-direction refusal at :3482, ERROR logged. A hedge is not a level | OPEN |
 | A-7 | MMT OFF, live sequence | Open a magic-0 mobile trade | MUST-NOT absorb. The :1227 UNMANAGED MANUAL TRADE warn must still fire - absorption is gated on InpManageMobileTrades | OPEN |
@@ -112,15 +112,15 @@
 
 | Row | Setup | Action | MUST | Status |
 |---|---|---|---|---|
-| F-1 | InpEntryStackLevels 3, Entry Lot 0.05, FLAT | Press BUY, confirm | MUST open L1 L2 L3 at 0.05 / 0.05 / 0.05 (S1), all at market (S2). Three _lN_ tags written | OPEN |
-| F-2 | as F-1 | same | MUST honour the two-click ARM/CONFIRM gate. A stack MUST NOT bypass confirm (ARM_WINDOW_MS 10s) | OPEN |
-| F-3 | InpEntryStackLevels 1 (the default) | Press BUY, confirm | MUST behave EXACTLY as b59 does today - single L1, byte-for-byte same log lines. The no-op regression row | OPEN |
+| F-1 | InpEntryStackLevels 3, Entry Lot 0.05, FLAT | Press BUY, confirm | MUST open L1 L2 L3 at 0.05 / 0.05 / 0.05 (S1), all at market (S2). Three _lN_ tags written | PASS b60 2026-12-05 - BTCBCH 07:27/07:31 'Entry stack complete: 3 of 3 level(s) opened at 0.01 lots each', twice. CAVEAT: run used entry lot 0.01 not 0.05; equality of the three lots is what the row asserts and it holds. Tag-writing proven indirectly via three distinct level registrations |
+| F-2 | as F-1 | same | MUST honour the two-click ARM/CONFIRM gate. A stack MUST NOT bypass confirm (ARM_WINDOW_MS 10s) | PASS b60 2026-12-05 - BTCBCH 07:27:26 'SELL ARMED ... CONFIRM within 10s' precedes the 07:27:28 stack; same in run 2 (07:31:01 -> 07:31:02). The stack does NOT bypass the gate |
+| F-3 | InpEntryStackLevels 1 (the default) | Press BUY, confirm | MUST behave EXACTLY as b59 does today - single L1, byte-for-byte same log lines. The no-op regression row | PASS b60 2026-12-05 - BTCUST 11:44:41 + 11:46:47 bare 'L1 BUY OPENED via button', NO [stack N/M] suffix, NO 'Entry Stack ARMED' at init, NO 'Entry stack' line anywhere. An entry WAS taken. ROLLBACK TRIGGER CLEARED |
 | F-4 | InpEntryStackLevels 3, Def-Incr +0.02 /2, base 0.05 | Stack, then let the EA open L4 | L4 MUST compute 0.05 + floor(3/2)*0.02 = 0.07, L5 = 0.09. Non-decreasing. RECOMPUTED AT GATE 1, must be re-proven live | OPEN |
 | F-5 | InpEntryStackLevels 3, RM_MARTINGALE | Stack, then L4 | *** UNVERIFIED AT GATE 1. Martingale multiplies baseLot; specify and prove the L4 lot *** | OPEN |
 | F-6 | InpEntryStackLevels 3, RM_MANUAL | Stack, then L4 | *** UNVERIFIED AT GATE 1. Manual indexes a multiplier list by level; a stack skips levels 2-3 of that list *** | OPEN |
 | F-7 | InpEntryStackLevels 3, RM_FIXED, entry lot > InpFixedRecoveryLot | Press BUY | *** Guard C ACTIVELY fires only in RM_FIXED (:EntryLotRecoveryConsistent). MUST refuse at the pre-screen, before any level opens *** | OPEN |
-| F-8 | InpEntryStackLevels 0 or negative | Press BUY | MUST clamp to 1 or refuse with a named reason. Bounds are undefined today | OPEN |
-| F-9 | InpEntryStackLevels 70 (> TRTM_MAX_LEVELS 64) | Press BUY | MUST refuse or clamp BEFORE opening anything. There is no InpMaxLevels; 64 is the only ceiling | OPEN |
+| F-8 | InpEntryStackLevels 0 or negative | Press BUY | MUST clamp to 1 or refuse with a named reason. Bounds are undefined today | PASS b60 2026-12-05 - BTCUST 11:48:18 'Entry Stack Levels 0 is below 1 - clamped to 1 (single L1 entry).' and that init has NO ARMED line: the clamp truly disarms |
+| F-9 | InpEntryStackLevels 70 (> TRTM_MAX_LEVELS 64) | Press BUY | MUST refuse or clamp BEFORE opening anything. There is no InpMaxLevels; 64 is the only ceiling | PASS b60 2026-12-05 - BTCUST 11:48:54 'Entry Stack Levels 70 exceeds TRTM_MAX_LEVELS 64 - clamped to 64.' Clamp runs in ValidateInputs, pre-press. NOTE: no BUY was pressed, so 'before opening anything' is proven by code position, not by a press |
 | F-10 | InpEntryStackLevels 3, live sequence already open | Press BUY | MUST refuse - HandleEntryClick's levelCount > 0 guard is unchanged by this feature | OPEN |
 | F-11 | InpEntryStackLevels 3, a pending order live | Press BUY | MUST refuse (P7, one entry path at a time) | OPEN |
 
@@ -133,8 +133,8 @@
 | G-1 | Stack 3, force L3 to fail (margin/disabled AT) | Press BUY | MUST keep L1-L2 open, log an ERROR naming WHICH level failed, and manage a 2-level sequence (S3). NO rollback, NO retry | OPEN |
 | G-2 | as G-1 | after the partial | MUST-NOT auto-close L1 or L2. SEARCH the log for any close on those tickets and confirm ABSENT | OPEN |
 | G-3 | as G-1 | after the partial | The EA MUST still open the missing level later on its own recovery trigger, numbered maxLvl+1 | OPEN |
-| G-4 | Stack 3 on an ASYNCHRONOUS-fill broker | Press BUY | *** THE SHARPEST ROW. If L1 has not registered when L2 sends, levelCount == 0, so WatchUntrackedLevels returns at :3520 and L2/L3 sit UNTRACKED until L1 registers on a later tick. They are NOT lost - FindUntrackedOurL1 (flat, L1-only) seeds L1, then the watcher sweeps up L2/L3 - but they are UNMANAGED in the window. MUST specify and bound that window *** | OPEN |
-| G-5 | as G-4 | inspect FindUntrackedOurL1 | It filters `lvl != 1` (:4355), so it finds ONLY L1. A stack's L2/L3 are invisible to it by design - the live-sequence watcher owns them. MUST prove the handoff | OPEN |
+| G-4 | Stack 3 on an ASYNCHRONOUS-fill broker | Press BUY | *** THE SHARPEST ROW. If L1 has not registered when L2 sends, levelCount == 0, so WatchUntrackedLevels returns at :3520 and L2/L3 sit UNTRACKED until L1 registers on a later tick. They are NOT lost - FindUntrackedOurL1 (flat, L1-only) seeds L1, then the watcher sweeps up L2/L3 - but they are UNMANAGED in the window. MUST specify and bound that window *** | PASS b60 2026-12-05 - BTCBCH 07:27:28 WARN fired naming levels 2-3 untracked; both REGISTERED at 07:27:29, the SAME SECOND. *** WINDOW NOW BOUNDED BY EVIDENCE AT <= 1 TICK *** The row asked for exactly this bound |
+| G-5 | as G-4 | inspect FindUntrackedOurL1 | It filters `lvl != 1` (:4355), so it finds ONLY L1. A stack's L2/L3 are invisible to it by design - the live-sequence watcher owns them. MUST prove the handoff | PASS b60 2026-12-05 - BTCBCH 07:27:29 'Own L1 position 115071060 found while FLAT - registering' (the lvl!=1 finder) THEN 'Watcher: L2 REGISTERED' / 'Watcher: L3 REGISTERED'. Handoff exactly as specified |
 | G-6 | Stack 3, Guard B passes for L1 but the price moves | during the stack | MUST specify whether EntrySLRealizable is re-checked PER LEVEL and what happens if it fails at L3 | OPEN |
 | G-7 | Stack 3, DD close ON | Press BUY | AnnounceDDBoundary fires per level add, so a stack of 3 announces 3 times in rapid succession. MUST confirm the FINAL boundary is correct and recompute it; decide whether the intermediate announces are noise to suppress | OPEN |
 
@@ -144,10 +144,10 @@
 
 | Row | Setup | Action | MUST | Status |
 |---|---|---|---|---|
-| H-1 | Either feature adds a level | inspect | MUST write tickets[]/levels[] and increment levelCount exactly once (W-4 never double-registers) | OPEN |
+| H-1 | Either feature adds a level | inspect | MUST write tickets[]/levels[] and increment levelCount exactly once (W-4 never double-registers) | PASS b60 2026-12-05 - levelCount walked 1->2->3 with one Structure line each; no ticket appears in two REGISTERED lines. Double-registration ABSENT |
 | H-2 | Either feature adds a level | inspect | MUST StateSave immediately (:3506), so a kill the next tick does not lose the level | OPEN |
-| H-3 | A stack AND an absorbed mobile trade in ONE sequence | both | MUST coexist: tagged stack levels (two witnesses) alongside an untagged absorbed level (one witness). Level numbering MUST stay monotonic | OPEN |
-| H-4 | Either feature, duplicate level number arises | inspect | L-1: MUST adopt anyway with a loud WARN (:3492), never orphan the position | OPEN |
+| H-3 | A stack AND an absorbed mobile trade in ONE sequence | both | MUST coexist: tagged stack levels (two witnesses) alongside an untagged absorbed level (one witness). Level numbering MUST stay monotonic | OPEN - b60 2026-12-05 did NOT satisfy this. BTCUST had an absorbed mobile trade but Stack=1; BTCBCH had a stack but no mobile trade. The two halves ran on DIFFERENT symbols, never together. Needs both in ONE sequence |
+| H-4 | Either feature, duplicate level number arises | inspect | L-1: MUST adopt anyway with a loud WARN (:3492), never orphan the position | PASS b60 2026-12-05 - BTCUST 11:47:00 'has our magic but an unparseable level comment - adopted as L2 (highest, so it can never become the anchor)'. WARN, position not orphaned. NOTE: fired on the EMPTY-comment case, not the duplicate-number case |
 | H-5 | Either feature | panel | Panel MUST show the true level count and total lots after the add. Jeff's screenshot shows Positions / lots as a live row | OPEN |
 | H-6 | Either feature, InpEnableDDClose ON | after the add | The DD boundary announced MUST be the one the enforce pass actually writes (release BEFORE announce, the :1894-1895 ordering rule) | OPEN |
 

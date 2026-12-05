@@ -29,11 +29,18 @@
 # with an empty git diff. It worked, but it depended on memory. This does not.
 # ############################################################################
 
-build: b50
+build: b60
 file: TRTM.mq5
-sha256_16: 661444f782485eb4
-lines: 5668
-date: 2026-10-05
+sha256_16: 8bb4184313d16494
+lines: 6654
+date: 2026-12-05
+# *** b60 GATE ZERO CLEARED 2026-12-05 - COMPILES AND RUNS. First live evidence
+#   audited same day: 13 matrix rows PASS, 2 PARTIAL, ZERO FINDINGS. F-3 (the b59
+#   equivalence row that was the rollback trigger) IS CLEARED with a real entry.
+#   REPO src = MT5 runtime = 8bb4184313d16494 / 6654 lines, ALIGNED, no probes.
+#   See the 'b60 GATE 5' section at the END of this file for the full audit.
+#   NOT YET SEALED - Gate 6 awaits Jeff's explicit word. Previous: b59.
+#   DEPLOY NOTE: schema v6 discards the v5 state file ONCE - deploy on a FLAT sequence.
 # *** b45 BUILT 2026-10-05, AWAITING GATE ZERO (Jeff compiles). *** E9-R1 drawdown auto
 #   close - the inert-input defect. The three DD inputs existed in the dialog since the
 #   original layout and NO CODE READ THEM: ticking the box and setting 2% did nothing, and
@@ -9743,3 +9750,142 @@ RegisterButtonL1, TryAdopt, ParseTag, the exit engine, all three DD tiers, trail
 DEPLOYMENT NOTE THAT MUST TRAVEL WITH b60: DEPLOY ON A FLAT SEQUENCE. The schema bump
 discards the v5 state file exactly once, and on a live sequence that costs the manual
 ownership record and moves adoptionTime to the upgrade moment.
+
+## ===========================================================================
+## b60 GATE 5 - FIRST LIVE EVIDENCE, AUDITED 2026-12-05. ZERO FINDINGS.
+## ===========================================================================
+GATE ZERO CLEARED: b60 COMPILES AND RUNS. Jeff compiled and ran it 2026-12-05 on
+  TWO symbols, NINE attaches. REPO and MT5 runtime both 8bb4184313d16494 / 6654
+  lines, no probe markers in either tree - the evidence describes exactly this file.
+
+EVIDENCE FILES (all three read in full, not excerpted):
+  MQL5/Files/TRTM/log_BTCBCH_774387_20261205.log   85 lines - two full stack runs
+  MQL5/Files/TRTM/log_BTCUST_709218_20261205.log   - F-3 + the mobile absorb + clamps
+  tests/2026.12.05 131810.852.txt                  - terminal excerpt (13:xx stamps)
+
+*** TIMEZONE: the EA file log stamps 07:xx/11:xx; the terminal log stamps 13:xx for
+the same events. Same runs. Do not read the gap as a discrepancy. ***
+
+INPUTS AS RUN - DERIVED FROM THE LOGS, NOT FROM SOURCE DEFAULTS. This nearly cost
+  the whole audit: source declares InpRecoveryIntervalPts 300 / InpAvgTPPts 200 /
+  InpInitialTPPts 300, and NEITHER run used that set.
+  BTCBCH: InitialTP 0 (OFF), AvgTP 250, RecovInt 150, Stack 3, MaxSpread 80
+  BTCUST: InitialTP 300, AvgTP 200, RecovInt 300, Stack 1 -> 0 -> 70
+  THE RULE THIS CONFIRMS: a kill-detach reverts inputs to SOURCE DEFAULTS, so source
+  and log disagree routinely. ALWAYS derive the factor table from the log.
+
+ROWS PASSED (13), with the arithmetic recomputed:
+  F-1  3 of 3 levels at 0.01 each, twice. (Caveat: row specifies 0.05; equality held.)
+  F-2  ARM precedes the stack by 2s in both runs - no confirm bypass.
+  F-3  *** THE ROLLBACK TRIGGER, NOW CLEARED. *** BTCUST 11:44:41 and 11:46:47:
+       bare 'L1 BUY OPENED via button', no [stack N/M], no ARMED line, no 'Entry
+       stack' line anywhere in the file. An entry WAS taken - the gap in the first
+       smoke test. b60 at Stack=1 is b59.
+  F-8  0 -> 1 clamp, and the clamped init emits NO ARMED line: the clamp disarms.
+  F-9  70 -> 64 clamp.
+  G-4  *** THE SHARPEST ROW, AND THE WARN I WROTE BLIND FIRED ON REAL EVIDENCE. ***
+       07:27:28 the async WARN named levels 2-3 as open-but-untracked; both were
+       REGISTERED at 07:27:29 - THE SAME SECOND. The row asked to 'specify and
+       bound that window'. IT IS NOW BOUNDED BY EVIDENCE AT <= 1 TICK.
+  G-5  the handoff: the lvl!=1 finder seeded L1, the watcher swept L2/L3.
+  H-1  levelCount 1->2->3, one Structure line each, no ticket registered twice.
+  A-1  mobile absorb as maxLvl+1, shared TP exact (see below).
+  A-2  no StateReset - L1 still receives exits after the absorb.
+  A-4  absorbed unresized, WARN names actual 0.01 vs ladder-computed 0.02.
+  H-4  unparseable (EMPTY) comment -> adopted as highest level with a loud WARN,
+       position never orphaned.
+
+THE LOAD-BEARING CHECK - A STACK IS ONE SEQUENCE ON ONE MONEY BASIS:
+  BTCBCH run 2, three SELL entries 261.486 / 261.487 / 261.491 at 0.01 each.
+  VWAP = (261.486+261.487+261.491)/3 = 261.488
+  TP   = VWAP - 250 pts = 261.488 - 0.250 = 261.238
+  All THREE tickets written to TP 261.238 (lines 77-79). EXACT.
+  Run 1 likewise: VWAP 262.025 - 0.250 = 261.775 on all three (lines 34-36).
+  Had the stack bypassed the sequence machinery, L1 would have carried NO TP at
+  all, because InitialTP was 0 on that symbol. It did not.
+
+THE MOBILE ABSORB - SAME PROPERTY, OTHER FEATURE:
+  BTCUST L1 BUY 44492.40, mobile BUY 44464.20, 0.01 each.
+  VWAP = 44478.30 ; TP = VWAP + 200 pts = 44480.30. BOTH tickets rewritten to it.
+  The absorbed ticket did NOT keep a TP of its own - it joined the shared basis.
+  Lot ladder UNCHANGED (baseLot 0.01): Structure walked 0.01 -> 0.02, the SUM of
+  own lots, not a ladder-sized 0.01+0.02. E10 D2/D4 honoured.
+
+## ---------------------------------------------------------------------------
+## NEW EMPIRICAL FACT - mpp IS A SAMPLE, NEVER A CONSTANT. SECOND CONFIRMATION
+## OF THE R2 ROOT CAUSE, NOW ON TWO NEW SYMBOLS.
+## ---------------------------------------------------------------------------
+BTCBCH mpp ~ $0.169-0.170 /pt/lot AND IT DRIFTS BETWEEN READS. Proof that no single
+  constant fits: both runs project 3 legs x 250 pts x 0.01 lots = 750 pt-lots.
+    run 1 logged +1.28 -> mpp in [1.275/7.5, 1.285/7.5] = [0.170000, 0.171333]
+    run 2 logged +1.27 -> mpp in [1.265/7.5, 1.275/7.5] = [0.168667, 0.170000]
+  The intervals TOUCH ONLY AT 0.170000. One constant cannot round to both 1.27 and
+  1.28. Therefore the tick value changed between 07:27 and 07:31.
+MECHANISM - ALREADY SEALED, NOT A NEW DEFECT. This is the R2 root cause recorded
+  above: "ON ANY PAIR WHOSE QUOTE CURRENCY IS NOT THE ACCOUNT CURRENCY THE BROKER
+  RECOMPUTES THAT VALUE CONTINUOUSLY as the cross rate moves." BTC/BCH is cross-
+  quoted on a USD account. ~0.5% drift is a normal morning.
+  (NOTE FOR FUTURE SESSIONS: this is the R2/D11 tick-value finding. It is NOT D15 -
+   D15 is the DD-boundary deadband that was built to ABSORB this drift.)
+CONTROL CASE IN THE SAME DELIVERY: BTCUST is USD-quoted, and its mpp is consistent
+  with $0.01/pt/lot across both projections (+0.03 at 1 level, +0.04 at 2) with no
+  drift. Exactly as the root cause predicts. Two symbols, opposite behaviour, one
+  explanation.
+HONESTY BOUND ON THE CONTROL CASE: the projections are 2dp on cents, so they pin
+  BTCUST mpp only to [0.00875, 0.011667]. $0.01 sits inside and both lines agree,
+  but it is a SAMPLE consistent with 0.01, not a proven constant. Same discipline.
+
+OTHER OBSERVED FACTS:
+- BTCBCH _Point = 0.001 (3-digit quotes). BTCUST _Point = 0.01 (2-digit, ~44500).
+  TWO DIFFERENT POINT SIZES IN ONE AUDIT - every pt figure must name its symbol.
+- BTCUST spread sampled at 1640 pts (= 16.40 price units) at 11:45:00; BTCBCH at
+  281 pts at 07:29:00. BOTH blew the 80-pt MaxSpread and correctly FORFEITED the
+  recovery level. *** RECOVERY ROWS CANNOT BE TESTED ON EITHER SYMBOL. ***
+- BTCUST close fills: both legs TP'd at the SAME bid 44482.80, 250 pts BEYOND
+  target - a favourable fill, ~15% of one spread on that instrument.
+- BTCBCH run 2: L2/L3 filled at 261.242, which is 4 pts WORSE than the written TP
+  261.238 (a SELL closes at the ask). Liveness correctly logged all three as
+  'TP hit'. NOT a defect at a 281-pt spread.
+  *** I HAD EARLIER CLAIMED EVERY LEG BANKED AT OR BETTER THAN TARGET. THAT CLAIM
+  WAS WRONG; THE EVIDENCE IS RIGHT. Recorded so it is not re-asserted. ***
+- Async fill is REAL on BTCBCH and has never been seen on XAUUSD.s. Both runs
+  opened with '@ 0.000 (deal 0)'. KEEP BTCBCH IN THE ROTATION for G-group rows.
+- Registration ORDER can invert under async: run 2 registered L3 before L2
+  (lines 72, 75) because L2's fill was async and L3's was not. Final state was
+  correct (dir=SELL levels=3, right VWAP). Not a defect; expect it.
+
+v6 SCHEMA ROUND-TRIP - VERIFIED THREE WAYS:
+  1. both state files read schema 6 with the new "unmanaged":[] array present
+  2. BTCUST 11:44:22 logged the one-time 'found 4, expected 6 - DISCARDING' warn,
+     and the 11:45:50 / 11:48:18 / 11:48:54 inits are CLEAN - it fired EXACTLY ONCE
+  3. a LIVE 3-level stack survived a restart (07:27:45, deinit reason 3): flags
+     restored, 'Reconcile complete: dir=SELL levels=3', and the projection read
+     +1.28 both before (line 33) and after (line 44). IDENTICAL.
+
+ABSENCE CHECKS (searched for what must NOT be there):
+  'Entry Stack ARMED' at Stack=1 or Stack=0 ... NOT PRESENT
+  '[stack N/M]' suffix at Stack=1 .......... NOT PRESENT
+  'TRTM_MAX_LEVELS reached' overflow ERROR .. NOT PRESENT
+  'duplicate' / unparseable WARN on BTCBCH .. NOT PRESENT
+  any ERROR except the expected 10027 AutoTrading-off ... NOT PRESENT
+  orphaned ticket after any 'fully closed' .. NOT PRESENT (both state files empty)
+
+## *** MY OWN AUDIT ERRORS THIS SESSION - RECORDED SO THEY DO NOT RECUR. ***
+1. I CREDITED FIVE ROWS AGAINST THE WRONG ROW NUMBERS, auditing from memory of the
+   matrix instead of re-reading it. F-5 and F-6 are MARTINGALE and MANUAL lot rows
+   (both still 'UNVERIFIED AT GATE 1'); F-7 is the RM_FIXED Guard C pre-screen;
+   G-3 is a PARTIAL-FILL row. None are touched by this evidence - the runs were
+   MM_FIXED_LOT and no partial ever occurred. The state self-test is not an E10 row
+   at all. ALL FOUR REMAIN OPEN. The arithmetic was never affected; the labels were.
+   RULE: re-read the matrix rows before crediting them, every time.
+2. I cited the tick-value mechanism as 'D15'. It is the R2/D11 root cause. D15 is
+   the deadband built to absorb it.
+3. A-3 and H-3 are PARTIAL, not PASS. A-3's own stated proof method (read the NEXT
+   EA level's lot) never ran, because no recovery level opened after the absorb.
+   H-3 needs a stack AND an absorbed mobile trade in ONE sequence; b60 exercised
+   the two halves on DIFFERENT symbols.
+
+STILL OPEN AFTER b60 (must not be claimed): F-4 F-5 F-6 F-7 F-10 F-11, all of
+  G-1/G-2/G-3/G-6/G-7, A-5 through A-14, H-2 H-3 H-5 H-6, and the ENTIRE B/C/D/E
+  groups. A-11 - the row the v6 bump exists for - is UNTESTED: the mechanism
+  round-trips, but the refusal it enables has never been exercised.

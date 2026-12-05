@@ -95,7 +95,7 @@
 
 #include <Trade\Trade.mqh>
 
-#define TRTM_BUILD  "b59"     // internal build tag, bump per delivery
+#define TRTM_BUILD  "b60"     // internal build tag, bump per delivery
 
 //+------------------------------------------------------------------+
 //| ENUMS                                                            |
@@ -132,6 +132,12 @@ enum ENUM_TRAIL_MODE
 input group "=== Money Management - L1 Entry (Stage 5) ==="
 input ENUM_MM_MODE InpMoneyMode        = MM_FIXED_LOT; // Money Management Mode
 input double       InpEntryLotSize     = 0.01;         // Entry Lot Size (MM_FIXED_LOT)
+// b60 (E10 STACK-1, Jeff 2026-12-05): open N levels on ONE button press, all at the SAME
+// entry lot (S1) and all at market with NO spacing (S2). DEFAULT 1 IS LOAD-BEARING, NOT
+// COSMETIC: a hard kill DETACHES the EA and inputs revert to SOURCE DEFAULTS on re-attach
+// (observed 2026-12-03), so a post-kill re-attach degrades to single-level entry - the SAFE
+// direction. Matrix F-3 holds default 1 byte-identical to b59.
+input int          InpEntryStackLevels = 1;            // Entry Stack Levels (1 = single L1)
 input double       InpBalancePerLot    = 1000;         // Balance per 0.01 Lot (MM_BALANCE_RATIO)
 input double       InpRiskPercent      = 1.0;          // Risk % per Trade (MM_PERCENT_RISK)
 input long         InpMagicNumber      = 0;            // Magic Number (0 = derive from symbol)
@@ -206,7 +212,15 @@ input int  InpLogRetentionDays = 14; // Delete own logs older than N days (0 = k
 //+------------------------------------------------------------------+
 #define TRTM_TAG              "TRTM"
 #define TRTM_DIR_BASE         "TRTM\\"          // under MQL5\Files\
-#define TRTM_STATE_SCHEMA     5                 // v5: +lastAppliedTP/SL (b41)  // bump on breaking state format change
+#define TRTM_STATE_SCHEMA     6                 // v6: +unmanaged[] (b60, E10 A-11)  // bump on breaking state format change
+// b60 (E10, Jeff 2026-12-05): THE BUMP b43 DECLINED, TAKEN DELIBERATELY. :216 below records
+// why b43 refused 5 -> 6 ("a schema bump DISCARDS the file (610)"). Jeff chose it anyway, with
+// the cost on the table, because "once unmanaged, never adopted" CANNOT BE DERIVED: the
+// boundary test (opened >= adoptionTime) covers every case EXCEPT a trade opened while MMT was
+// OFF during a live sequence, after which MMT is switched ON (matrix A-11). That ONE row is the
+// entire reason this field exists - if A-11 is ever cut, delete unmanaged[] and derive instead.
+// *** DEPLOY b60 ON A FLAT SEQUENCE: the v5 file is discarded once (:689) and adoptionTime is
+// reset to now, which MOVES THE BOUNDARY the rule depends on. ***
 #define TRTM_MAX_LEVELS       64                // hard array bound, not a trading limit
 // b43 (E9-Q2-D1, Jeff's call 2026-10-02): how long an UNKNOWN record is held before it is
 // deleted. An UNKNOWN ticket is one MT5 has NOT affirmed closed - not selectable, and no
@@ -307,6 +321,15 @@ struct SequenceState
    double   lastAppliedSL;      // same, SL side.
    datetime adoptionTime;       // when L1 was adopted; intervals evaluated from here forward
    datetime lastCloseTime;      // when the previous sequence fully closed (stale-tag gate)
+   // --- b60 (E10 MMT-2, schema v6): THE UNMANAGED VERDICT, PERSISTED ---
+   // Jeff's boundary rule (2026-12-05): a ticket is judged ONCE, when first seen, and the
+   // verdict NEVER changes. "all tickets that will be tagged as unmanaged should not be
+   // adopted ever." That cannot be DERIVED: opened >= adoptionTime covers every case EXCEPT
+   // a trade opened while MMT was OFF during a live sequence, after which MMT is switched ON
+   // (matrix A-11). THAT ONE ROW IS WHY THIS FIELD EXISTS. If A-11 is ever cut, delete this
+   // and derive from adoptionTime instead - and the schema can go back to 5.
+   int      unmanagedCount;
+   ulong    unmanaged[TRTM_MAX_LEVELS];
    datetime lastSaved;
   };
 
@@ -532,6 +555,10 @@ void StateReset(SequenceState &s)
    s.lastAppliedSL  = 0.0;   // b41
    s.adoptionTime   = 0;
    s.lastCloseTime  = 0;   // callers that reset after a close must re-set this AFTER StateReset
+   // b60 (E10 A-14): the unmanaged verdicts are PER SEQUENCE. On flat they go with the rest
+   // of the state - "from the moment L1 is created" means a new boundary starts clean.
+   s.unmanagedCount = 0;
+   ArrayInitialize(s.unmanaged, 0);
    s.lastSaved      = 0;
   }
 
@@ -546,6 +573,12 @@ string StateToJson(const SequenceState &s)
       if(i > 0) { tickets += ","; levels += ","; }
       tickets += (string)s.tickets[i];
       levels  += (string)s.levels[i];
+     }
+   string unmgd = "";   // b60 (E10 schema v6)
+   for(int i = 0; i < s.unmanagedCount && i < TRTM_MAX_LEVELS; i++)
+     {
+      if(i > 0) unmgd += ",";
+      unmgd += (string)s.unmanaged[i];
      }
    string json = "{";
    json += "\"schema\":"         + (string)s.schema + ",";
@@ -567,6 +600,7 @@ string StateToJson(const SequenceState &s)
    json += "\"lastAppliedSL\":"  + DoubleToString(s.lastAppliedSL, 8) + ",";
    json += "\"adoptionTime\":"   + (string)((long)s.adoptionTime) + ",";
    json += "\"lastCloseTime\":"  + (string)((long)s.lastCloseTime) + ",";
+   json += "\"unmanaged\":["     + unmgd + "],";   // b60 (E10 schema v6)
    json += "\"lastSaved\":"      + (string)((long)TimeCurrent());
    json += "}";
    return json;
@@ -703,6 +737,14 @@ bool StateLoad(SequenceState &s)
       for(int i = 0; i < n; i++) s.tickets[i] = (ulong)larr[i];
    if(JsonGetArray(json, "levels", larr, n))
       for(int i = 0; i < n; i++) s.levels[i] = (int)larr[i];
+   // b60 (E10 schema v6): the persisted unmanaged verdicts. JsonGetArray sets n, so the
+   // count is taken from the array itself rather than a separate persisted field - one
+   // source of truth, and a truncated file cannot claim more entries than it holds.
+   if(JsonGetArray(json, "unmanaged", larr, n))
+     {
+      s.unmanagedCount = (n > TRTM_MAX_LEVELS ? TRTM_MAX_LEVELS : n);
+      for(int i = 0; i < s.unmanagedCount; i++) s.unmanaged[i] = (ulong)larr[i];
+     }
 
    JsonGetDouble(json, "baseLot",      s.baseLot);
    JsonGetBool(json, "adoptedL1",      s.adoptedL1);
@@ -1116,6 +1158,72 @@ bool TicketConfirmedClosed(const ulong ticket, int &reason, double &closePx)
    return (reason >= 0);   // -1 = no closing deal = UNKNOWN = NOT confirmed closed
   }
 
+//+------------------------------------------------------------------+
+//| b60 (E10 MMT-2): THE UNMANAGED REGISTER - Jeff's boundary rule.   |
+//| "all tickets that will be tagged as unmanaged should not be       |
+//| adopted ever" (Jeff, 2026-12-05). The verdict is taken ONCE, at   |
+//| first sight, and persisted (schema v6) so it cannot flip when the |
+//| inputs change mid-sequence (matrix A-11/A-12).                    |
+//+------------------------------------------------------------------+
+bool IsUnmanagedTicket(const ulong ticket)
+  {
+   for(int i = 0; i < g_state.unmanagedCount; i++)
+      if(g_state.unmanaged[i] == ticket)
+         return true;
+   return false;
+  }
+
+// Records the verdict. Idempotent: a ticket already on the register is not re-added,
+// so this is safe to call every tick from the scanner. Returns true on a NEW entry,
+// which is also the "log it once" signal.
+bool MarkUnmanaged(const ulong ticket)
+  {
+   if(IsUnmanagedTicket(ticket))
+      return false;
+   if(g_state.unmanagedCount >= TRTM_MAX_LEVELS)
+     {
+      // The register is bounded for the same reason tickets[] is. Say so rather than
+      // silently stop recording - an unrecorded verdict is one that can flip later.
+      if(!AlreadyLogged("unmgdfull:" + (string)ticket))
+         Log(LOG_ERROR, StringFormat("Unmanaged register FULL (%d) - ticket %I64u is NOT recorded and its verdict will be re-evaluated on a later tick. Close some unmanaged positions or restart the sequence. (E10 A-12)",
+                                     TRTM_MAX_LEVELS, ticket));
+      return false;
+     }
+   g_state.unmanaged[g_state.unmanagedCount] = ticket;
+   g_state.unmanagedCount++;
+   StateSave(g_state);
+   return true;
+  }
+
+// b60 (E10 A-13): drop CONFIRMED-CLOSED tickets from the register, so it cannot grow
+// without bound across a long sequence.
+// *** THE PRUNE MUST NOT USE A BARE ABSENCE TEST. *** E9-Q2's sealed rule is "AN ABSENCE
+// MUST NEVER DELETE": TicketConfirmedClosed requires MT5 to AFFIRM the close (a closing
+// deal in history), not merely fail to select the ticket. A momentary bad read must not
+// silently re-admit a position the user has already been told is unmanaged.
+void PruneUnmanaged()
+  {
+   bool changed = false;
+   for(int i = g_state.unmanagedCount - 1; i >= 0; i--)
+     {
+      ulong tk = g_state.unmanaged[i];
+      if(PositionSelectByTicket(tk))
+         continue;                      // still open: keep the verdict
+      int    reason  = -1;
+      double closePx = 0.0;
+      if(!TicketConfirmedClosed(tk, reason, closePx))
+         continue;                      // UNKNOWN, not confirmed closed - KEEP (E9-Q2)
+      for(int j = i; j < g_state.unmanagedCount - 1; j++)
+         g_state.unmanaged[j] = g_state.unmanaged[j + 1];
+      g_state.unmanagedCount--;
+      g_state.unmanaged[g_state.unmanagedCount] = 0;
+      changed = true;
+      Log(LOG_INFO, StringFormat("Unmanaged ticket %I64u confirmed closed - removed from the register (E10 A-13)", tk));
+     }
+   if(changed)
+      StateSave(g_state);
+  }
+
 // Verifies all tracked tickets still exist at the broker. Externally
 // closed levels are removed (logged); empty sequence -> back to FLAT.
 void CheckSequenceLiveness()
@@ -1224,16 +1332,75 @@ void WatchDuplicateTags()
          Log(LOG_WARN, StringFormat("DUPLICATE L1 TAG: ticket %I64u carries an L1 tag but sequence L1 is ticket %I64u. This position is NOT managed by TRTM and will NOT be auto-adopted. Close or manage it manually.", ticket, g_state.tickets[0]));
          Alert(StringFormat("TRTM %s: duplicate L1 tag on ticket %I64u - NOT managed!", g_symbolNorm, ticket));
         }
-      else if(InpManageMobileTrades && PositionGetInteger(POSITION_MAGIC) == 0)
+      else if(PositionGetInteger(POSITION_MAGIC) == 0)
         {
-         // Untagged mode's premise: every manual trade on this symbol
-         // belongs to TRTM. One that appears mid-sequence is unmanaged.
-         if(StringFind(g_dashWarn, "DUP") != 0)   // dup-tag warn outranks this slot
-            g_dashWarn = StringFormat("UNMANAGED manual %I64u", ticket);
-         if(AlreadyLogged("unmgd:" + (string)ticket))
+         // b60 (E10 MMT-2): THE ABSORB BRANCH. Through b59 this warned and refused; the
+         // premise was "every manual trade on this symbol belongs to TRTM, and one that
+         // appears mid-sequence is unmanaged". Jeff's boundary rule (2026-12-05) splits
+         // that premise in two: a trade opened INSIDE the boundary in the SAME direction
+         // is the next level; everything else is unmanaged, PERMANENTLY.
+         //
+         // THE VERDICT IS TAKEN ONCE AND PERSISTED. A ticket already on the register is
+         // never re-judged, so flipping InpManageMobileTrades mid-sequence cannot promote
+         // a trade that was unmanaged when it appeared (matrix A-11/A-12).
+         if(IsUnmanagedTicket(ticket))
+           {
+            if(StringFind(g_dashWarn, "DUP") != 0)
+               g_dashWarn = StringFormat("UNMANAGED manual %I64u", ticket);
             continue;
-         Log(LOG_WARN, StringFormat("UNMANAGED MANUAL TRADE: ticket %I64u present during an active sequence with Manage Mobile Trades ON. It is NOT managed and will NOT be auto-adopted. Close or manage it manually.", ticket));
-         Alert(StringFormat("TRTM %s: unmanaged manual trade %I64u - NOT managed!", g_symbolNorm, ticket));
+           }
+         // --- the four tests, in Jeff's own order ---
+         string why = "";
+         if(!InpManageMobileTrades)
+            why = "Manage Mobile Trades is OFF";
+         else if(g_state.adoptionTime > 0 &&
+                 (datetime)PositionGetInteger(POSITION_TIME) < g_state.adoptionTime)
+            // OUTSIDE THE BOUNDARY. Covers both "open before the EA attached" (matrix
+            // A-10) and a leftover from a previous sequence: the boundary starts when
+            // L1 is created, and nothing older than that belongs to this sequence.
+            why = "opened BEFORE this sequence began (outside the boundary)";
+         else
+           {
+            int posDir = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
+            if(posDir != g_state.direction)
+               why = "opposite direction to the live sequence (a hedge is not a level)";
+           }
+         if(why != "")
+           {
+            if(StringFind(g_dashWarn, "DUP") != 0)
+               g_dashWarn = StringFormat("UNMANAGED manual %I64u", ticket);
+            if(MarkUnmanaged(ticket))
+              {
+               Log(LOG_WARN, StringFormat("UNMANAGED MANUAL TRADE: ticket %I64u - %s. It is NOT managed and will NEVER be auto-adopted, even if the configuration changes (E10 A-11). Close or manage it manually.", ticket, why));
+               Alert(StringFormat("TRTM %s: unmanaged manual trade %I64u - NOT managed!", g_symbolNorm, ticket));
+              }
+            continue;
+           }
+         // --- ABSORB. Inside the boundary, same direction, MMT on. ---
+         // D4: take the user's lot UNRESIZED and say what the ladder would have opened,
+         // so the divergence is visible in the evidence rather than silent. The ladder
+         // figure is computed ONLY when baseLot is known - ComputeLevelLot logs its own
+         // ERROR at baseLot <= 0, and this must not manufacture one just to build a
+         // log line.
+         double gotLot = PositionGetDouble(POSITION_VOLUME);
+         int    nextLv = 0;
+         for(int k = 0; k < g_state.levelCount; k++)
+            if(g_state.levels[k] > nextLv) nextLv = g_state.levels[k];
+         nextLv++;
+         double wouldBe = (g_state.baseLot > 0.0) ? ComputeLevelLot(nextLv) : 0.0;
+         // rawLvl -1 makes AdoptUntrackedLevel assign maxLvl+1 itself (D3). The level is
+         // NOT computed here for the adopt call - nextLv above is for the log only, and
+         // duplicating the resolution would let the two copies drift.
+         if(AdoptUntrackedLevel(ticket, -1, "Mobile pickup"))
+           {
+            if(wouldBe > 0.0 && MathAbs(wouldBe - gotLot) > 0.0000001)
+               Log(LOG_WARN, StringFormat("Mobile pickup: absorbed ticket %I64u at ITS OWN %.2f lots; the ladder would have opened %.2f for L%d. Lot ladder is UNCHANGED (baseLot %.2f) - the next EA level still measures from L1 (E10 D2/D4).",
+                                          ticket, gotLot, wouldBe, nextLv, g_state.baseLot));
+            else
+               Log(LOG_INFO, StringFormat("Mobile pickup: absorbed ticket %I64u at %.2f lots (E10 D4).", ticket, gotLot));
+            if(StringFind(g_dashWarn, "DUP") != 0)
+               g_dashWarn = "";   // absorbed: it is a level now, not a warning
+           }
         }
      }
   }
@@ -3994,6 +4161,11 @@ bool RunStateSelfTest()
    w.manualSL       = 987.654;
    w.lastAppliedTP  = 2345.6789;    // b41: same, for the E9-M1 fields (matrix C-2)
    w.lastAppliedSL  = 876.543;
+   // b60 (E10 schema v6): the unmanaged register is persisted, so the self-test must
+   // cover it - every other persisted field is covered here and this one is no different.
+   w.unmanagedCount = 2;
+   w.unmanaged[0]   = 444;
+   w.unmanaged[1]   = 555;
 
    bool ok = StateSave(w);
    SequenceState r;
@@ -4011,6 +4183,8 @@ bool RunStateSelfTest()
    ok = ok && (MathAbs(r.baseLot - w.baseLot) < 0.0000001);
    ok = ok && (MathAbs(r.manualTP - w.manualTP) < 0.0000001);   // b24
    ok = ok && (MathAbs(r.manualSL - w.manualSL) < 0.0000001);   // b24
+   ok = ok && (r.unmanagedCount == 2);                              // b60 (E10 v6)
+   ok = ok && (r.unmanaged[0] == 444 && r.unmanaged[1] == 555);     // b60 (E10 v6)
 
    FileDelete(g_stateFile);
    g_stateFile = realFile;
@@ -4077,6 +4251,11 @@ bool           g_entryEnabled = true;  // false: Percent Risk + SL=0 (locked rul
 //--- validation ERROR on the dashboard warning row. Never silent: live
 //--- positions found while blocked are WARNed at init.
 bool   g_configBlocked = false;
+// b60 (E10 STACK-1, matrix F-8/F-9): the CLAMPED stack size. An input is read-only in MQL5,
+// so the validated value lives here. Bounds are a PRECONDITION CHECKED ONCE AT INIT, not a
+// caveat re-tested per click - the 60/30 BE failure of 2026-12-02 happened precisely because
+// a precondition was treated as a caveat.
+int    g_entryStackLevels = 1;
 string g_cfgReason     = "";     // first validation ERROR (dashboard warning row)
 bool   g_cfgCapture    = false;  // Log() records the first ERROR while true
 
@@ -4344,6 +4523,29 @@ void RegisterButtonL1(const ulong ticket, const int seedLvl = 1)
 // orphan ERROR that used to live here for lvl > 1 is GONE - that branch WAS the hole
 // matrix F-2 closes. An L2+ orphan is no longer merely complained about; it is adopted
 // by FindUntrackedOurSeed below.
+// b60 (E10 STACK-1): the level-N counterpart of FindUntrackedOurL1, for the entry
+// stack. FindUntrackedOurL1 filters `lvl != 1` by design (it seeds a FLAT sequence),
+// so it cannot see a stack's L2+. Same admission filter, same untracked test - only the
+// level compared differs. Kept beside its sibling so the two cannot drift (E9-P1).
+ulong FindUntrackedOurLevel(const int wantLvl)
+  {
+   int total = PositionsTotal();
+   for(int i = 0; i < total; i++)
+     {
+      ulong ticket = PositionGetTicket(i);
+      if(ticket == 0) continue;
+      int lvl = -1;
+      if(!IsAdoptableOurPosition(ticket, lvl)) continue;
+      if(lvl != wantLvl) continue;
+      bool tracked = false;
+      for(int j = 0; j < g_state.levelCount; j++)
+         if(g_state.tickets[j] == ticket) { tracked = true; break; }
+      if(!tracked)
+         return ticket;
+     }
+   return 0;
+  }
+
 ulong FindUntrackedOurL1()
   {
    int total = PositionsTotal();
@@ -4831,29 +5033,87 @@ void ExecuteMarketEntry(const int dir)
       Log(LOG_ERROR, "Entry confirm with no armed lot - refused");
       return;
      }
-   string comment = g_symbolNorm;
-   StringToLower(comment);
-   comment += "_l1_" + (dir > 0 ? "buy" : "sell");
    g_trade.SetExpertMagicNumber(g_magic);
    g_trade.SetDeviationInPoints(1000000);   // locked rule: spread/deviation filters are recovery-only
    double px = (dir > 0) ? SymbolInfoDouble(_Symbol, SYMBOL_ASK)
                          : SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if(!EntrySLRealizable(px))
       return;   // Guard B re-check at execution price, reason logged
-   bool sent = g_trade.PositionOpen(_Symbol, dir > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL,
-                                    lot, px, 0.0, 0.0, comment);
-   uint rc = g_trade.ResultRetcode();
-   if(!sent || (rc != TRADE_RETCODE_DONE && rc != TRADE_RETCODE_DONE_PARTIAL && rc != TRADE_RETCODE_PLACED))
+   // b60 (E10 STACK-1, matrix G-6): Guard B is re-checked ONCE here, not per level.
+   // Every level of a stack fills at essentially the same price (S2: no spacing), so a
+   // per-level re-check would agree with this one. STATED IN THE PLAN RATHER THAN LEFT
+   // TO BE DISCOVERED AT TEST TIME; if it must be per-level it is a one-line change.
+
+   // b60 (E10 STACK-1): the stack loop. n == 1 is EXACTLY the b59 path - same comment,
+   // same retcode gate, same FindUntrackedOurL1 -> RegisterButtonL1, same async INFO.
+   // Matrix F-3 holds that equivalence. Levels 2..N append via AdoptUntrackedLevel, which
+   // never writes baseLot, so the ladder keeps measuring from L1 (S1 + MMT-2 D2).
+   int    opened   = 0;
+   ulong  firstTk  = 0;
+   for(int n = 1; n <= g_entryStackLevels; n++)
      {
-      Log(LOG_ERROR, StringFormat("L1 %s entry FAILED (retcode %d: %s) - no retry, re-arm to try again (E7).%s",
-                                  dir > 0 ? "BUY" : "SELL", rc, g_trade.ResultRetcodeDescription(),
-                                  rc == TRADE_RETCODE_CLIENT_DISABLES_AT ? " " + AutoTradingDisabledHint() : ""));
-      return;
+      string comment = g_symbolNorm;
+      StringToLower(comment);
+      comment += "_l" + (string)n + "_" + (dir > 0 ? "buy" : "sell");
+      double npx = (dir > 0) ? SymbolInfoDouble(_Symbol, SYMBOL_ASK)
+                             : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      bool sent = g_trade.PositionOpen(_Symbol, dir > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL,
+                                       lot, npx, 0.0, 0.0, comment);
+      uint rc = g_trade.ResultRetcode();
+      if(!sent || (rc != TRADE_RETCODE_DONE && rc != TRADE_RETCODE_DONE_PARTIAL && rc != TRADE_RETCODE_PLACED))
+        {
+         // E10 S3: KEEP WHAT FILLED. No rollback (never auto-close a filled position to
+         // undo a stack) and no retry (the sealed E7 rule). The EA opens the missing
+         // level later on its own recovery trigger.
+         if(g_entryStackLevels == 1)
+            Log(LOG_ERROR, StringFormat("L1 %s entry FAILED (retcode %d: %s) - no retry, re-arm to try again (E7).%s",
+                                        dir > 0 ? "BUY" : "SELL", rc, g_trade.ResultRetcodeDescription(),
+                                        rc == TRADE_RETCODE_CLIENT_DISABLES_AT ? " " + AutoTradingDisabledHint() : ""));
+         else
+            Log(LOG_ERROR, StringFormat("Entry stack: L%d of %d FAILED (retcode %d: %s) - %d level(s) are OPEN and will be managed as a %d-level sequence. NO rollback, NO retry (E10 S3 / E7).%s",
+                                        n, g_entryStackLevels, rc, g_trade.ResultRetcodeDescription(),
+                                        opened, opened,
+                                        rc == TRADE_RETCODE_CLIENT_DISABLES_AT ? " " + AutoTradingDisabledHint() : ""));
+         break;
+        }
+      opened++;
+      Log(LOG_INFO, StringFormat("L%d %s OPENED via button: %.2f lots @ %s (deal %I64u)%s",
+                                 n, dir > 0 ? "BUY" : "SELL", lot,
+                                 DoubleToString(g_trade.ResultPrice(), _Digits), g_trade.ResultDeal(),
+                                 g_entryStackLevels > 1 ? StringFormat(" [stack %d/%d]", n, g_entryStackLevels) : ""));
+      if(n == 1)
+        {
+         firstTk = FindUntrackedOurL1();
+         if(firstTk == 0 && g_entryStackLevels > 1)
+            // b60 (E10 G-4): THE ASYNC WINDOW, LOGGED EXPLICITLY RATHER THAN HIDDEN.
+            // L1 has not materialised yet, so levelCount is still 0 and
+            // WatchUntrackedLevels returns early. Levels 2..N will be OPEN BUT
+            // UNTRACKED until L1 registers on a later tick, after which the watcher
+            // sweeps them up. They are NOT lost - they are unmanaged for that window.
+            Log(LOG_WARN, StringFormat("Entry stack: L1 accepted but no position yet (asynchronous fill) and %d more level(s) follow. Levels 2-%d will be OPEN BUT UNTRACKED until L1 registers; the live-sequence watcher adopts them on the next tick (E10 G-4).",
+                                       g_entryStackLevels - 1, g_entryStackLevels));
+         else if(firstTk != 0)
+            RegisterButtonL1(firstTk);
+         continue;
+        }
+      // Levels 2..N. If L1 never registered (async), levelCount is 0 and there is no
+      // sequence to append to - the watcher reconciles on a later tick (G-4/G-5).
+      if(g_state.levelCount == 0)
+         continue;
+      ulong tk = FindUntrackedOurLevel(n);
+      if(tk == 0)
+        {
+         Log(LOG_INFO, StringFormat("Entry stack: L%d accepted but no position yet (asynchronous fill) - the live-sequence watcher will adopt it (E10 G-4).", n));
+         continue;
+        }
+      AdoptUntrackedLevel(tk, n, "Entry stack");
      }
-   Log(LOG_INFO, StringFormat("L1 %s OPENED via button: %.2f lots @ %s (deal %I64u)",
-                              dir > 0 ? "BUY" : "SELL", lot,
-                              DoubleToString(g_trade.ResultPrice(), _Digits), g_trade.ResultDeal()));
-   ulong ticket = FindUntrackedOurL1();
+   if(opened == 0)
+      return;
+   if(g_entryStackLevels > 1)
+      Log(LOG_INFO, StringFormat("Entry stack complete: %d of %d level(s) opened at %.2f lots each (E10 S1/S2).",
+                                 opened, g_entryStackLevels, lot));
+   ulong ticket = firstTk;
    if(ticket == 0)
      {
       // b39 (matrix A-2): on an ASYNCHRONOUS-fill broker the send returns
@@ -4865,7 +5125,8 @@ void ExecuteMarketEntry(const int dir)
       Log(LOG_INFO, "L1 order accepted but no position yet (asynchronous fill) - the flat-state watcher will register it as soon as it appears");
       return;
      }
-   RegisterButtonL1(ticket);
+   if(g_state.levelCount == 0)
+      RegisterButtonL1(ticket);   // b59 path: single entry, L1 not yet registered
   }
 
 void RemovePlacementLine()
@@ -5959,6 +6220,22 @@ bool ValidateInputs()
       Log(LOG_ERROR, "Manual Multiplier list could not be parsed - invalid configuration");
       ok = false;
      }
+   // b60 (E10 STACK-1, F-8/F-9): clamp, do not block. A bad stack size is a typo, not a
+   // dangerous configuration - and clamping toward 1 is always the SAFE direction.
+   g_entryStackLevels = InpEntryStackLevels;
+   if(g_entryStackLevels < 1)
+     {
+      Log(LOG_WARN, StringFormat("Entry Stack Levels %d is below 1 - clamped to 1 (single L1 entry).", InpEntryStackLevels));
+      g_entryStackLevels = 1;
+     }
+   else if(g_entryStackLevels > TRTM_MAX_LEVELS)
+     {
+      Log(LOG_WARN, StringFormat("Entry Stack Levels %d exceeds TRTM_MAX_LEVELS %d - clamped to %d. The array bound is hard; a stack cannot exceed it.",
+                                 InpEntryStackLevels, TRTM_MAX_LEVELS, TRTM_MAX_LEVELS));
+      g_entryStackLevels = TRTM_MAX_LEVELS;
+     }
+   if(g_entryStackLevels > 1)
+      Log(LOG_INFO, StringFormat("Entry Stack ARMED: one BUY/SELL press will open %d levels at the entry lot, all at market (E10 S1/S2).", g_entryStackLevels));
    if(InpRecoveryMultMode == RM_MANUAL && ArraySize(g_manualMult) > 0)
      {
       string mlist = "";
@@ -6322,7 +6599,12 @@ void OnTick()
       CheckSequenceLiveness();  // Stage 2: tracked tickets still alive?
       if(g_state.levelCount > 0)
         {
-         WatchDuplicateTags();  // Stage 2b2: warn on unmanaged duplicate L1 tags
+         PruneUnmanaged();      // b60 (E10 A-13): drop CONFIRMED-closed unmanaged tickets
+                                //   BEFORE the scanner runs, so a reopened ticket id cannot
+                                //   inherit a dead verdict. Uses TicketConfirmedClosed, never
+                                //   a bare absence test (E9-Q2).
+         WatchDuplicateTags();  // Stage 2b2 / b60 E10: warn on duplicate L1 tags, and absorb
+                                //   or permanently tag magic-0 manual trades (MMT-2)
          WatchUntrackedLevels();// b39: adopt our own untracked tagged levels (async
                                 //   fill, or a crash between send and register). Placed
                                 //   BEFORE EnforceExits so a position adopted this tick

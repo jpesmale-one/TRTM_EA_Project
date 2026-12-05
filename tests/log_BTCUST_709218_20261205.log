@@ -1,0 +1,66 @@
+2026.12.05 11:44:22 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUST (raw BTCUST) magic=709218 stateFile=TRTM\state_BTCUST_709218.json
+2026.12.05 11:44:22 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 11:44:22 [TRTM][INFO ] Log cleanup: 6 file(s) older than 14d deleted (oldest kept: 20261205)
+2026.12.05 11:44:22 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 11:44:22 [TRTM][WARN ] StateLoad: schema mismatch or missing (found 4, expected 6) - DISCARDING the state file. Override flags (trail/BE), manual SL ownership and any adopted-L1 record are LOST; the sequence rebuilds from broker positions. On the b41 upgrade this is EXPECTED EXACTLY ONCE - deploy on a FLAT sequence to avoid it.
+2026.12.05 11:44:22 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 11:44:22 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 11:44:22 [TRTM][WARN ] AutoTrading is OFF (toolbar Algo Trading button) - every entry, pending, and exit write will be rejected with 10027 until it is enabled
+2026.12.05 11:44:22 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 11:44:22 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 11:44:25 [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 11:44:25 [TRTM][ERROR] L1 BUY entry FAILED (retcode 10027: auto trading disabled by client) - no retry, re-arm to try again (E7). toolbar Algo Trading is OFF (global) - enable it and confirm again.
+2026.12.05 11:44:40 [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 11:44:41 [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 44560.60 (deal 763343863)
+2026.12.05 11:44:41 [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +0.03 | at SL n/a
+2026.12.05 11:44:41 [TRTM][INFO ] EA L1 REGISTERED: ticket 1136354860 BUY 0.01 lots @ 44560.60. Exits apply next tick.
+2026.12.05 11:44:41 [TRTM][INFO ] Exits applied to ticket 1136354860: TP 44563.60 SL none
+2026.12.05 11:45:00 [TRTM][INFO ] Recovery signal: PERIOD_M15 bar closed 44508.20 vs trigger 44557.60 (worst entry 44560.60 - 300 pts)
+2026.12.05 11:45:00 [TRTM][WARN ] Recovery L2 FORFEITED: spread 1640 pts > max 80 pts. Next qualifying bar close awaited.
+2026.12.05 11:45:04 [TRTM][INFO ] CLOSE ARMED: floating PnL -0.40 - click CONFIRM within 10s to close the whole sequence at market
+2026.12.05 11:45:04 [TRTM][INFO ] Close CONFIRMED by user
+2026.12.05 11:45:04 [TRTM][INFO ] Closing sequence at market: user close button (confirmed)
+2026.12.05 11:45:05 [TRTM][INFO ] Closed L1 ticket 1136354860 @ 44520.80
+2026.12.05 11:45:05 [TRTM][INFO ] Liveness: L1 ticket 1136354860 closed by EA (market close) - removed from sequence
+2026.12.05 11:45:05 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 11:45:50 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 11:45:50 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUST (raw BTCUST) magic=709218 stateFile=TRTM\state_BTCUST_709218.json
+2026.12.05 11:45:50 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 11:45:50 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 11:45:50 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 11:45:50 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 11:45:50 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 11:45:50 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 11:46:46 [TRTM][INFO ] BUY ARMED: 0.01 lots (Fixed 0.01) - click CONFIRM within 10s to execute
+2026.12.05 11:46:47 [TRTM][INFO ] L1 BUY OPENED via button: 0.01 lots @ 44492.40 (deal 763343983)
+2026.12.05 11:46:47 [TRTM][INFO ] Structure: 1 level(s), 0.01 lots | projected at TP +0.03 | at SL n/a
+2026.12.05 11:46:47 [TRTM][INFO ] EA L1 REGISTERED: ticket 1136354979 BUY 0.01 lots @ 44492.40. Exits apply next tick.
+2026.12.05 11:46:49 [TRTM][INFO ] Exits applied to ticket 1136354979: TP 44495.40 SL none
+2026.12.05 11:47:00 [TRTM][WARN ] Mobile pickup: position 1136354984 has our magic but an unparseable level comment '' - adopted as L2 (highest, so it can never become the anchor). Manual review advised.
+2026.12.05 11:47:00 [TRTM][INFO ] Mobile pickup: L2 REGISTERED ticket 1136354984 0.01 lots @ 44464.20
+2026.12.05 11:47:00 [TRTM][INFO ] Structure: 2 level(s), 0.02 lots | projected at TP +0.04 | at SL n/a
+2026.12.05 11:47:00 [TRTM][WARN ] Mobile pickup: absorbed ticket 1136354984 at ITS OWN 0.01 lots; the ladder would have opened 0.02 for L2. Lot ladder is UNCHANGED (baseLot 0.01) - the next EA level still measures from L1 (E10 D2/D4).
+2026.12.05 11:47:00 [TRTM][INFO ] Exits applied to ticket 1136354979: TP 44480.30 SL none
+2026.12.05 11:47:01 [TRTM][INFO ] Exits applied to ticket 1136354984: TP 44480.30 SL none
+2026.12.05 11:47:50 [TRTM][INFO ] Liveness: L2 ticket 1136354984 TP hit @ 44482.80 - removed from sequence
+2026.12.05 11:47:50 [TRTM][INFO ] Liveness: L1 ticket 1136354979 TP hit @ 44482.80 - removed from sequence
+2026.12.05 11:47:50 [TRTM][INFO ] Sequence fully closed - back to FLAT, overrides reset to input defaults, flat marker saved
+2026.12.05 11:48:18 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 11:48:18 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUST (raw BTCUST) magic=709218 stateFile=TRTM\state_BTCUST_709218.json
+2026.12.05 11:48:18 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 11:48:18 [TRTM][WARN ] Entry Stack Levels 0 is below 1 - clamped to 1 (single L1 entry).
+2026.12.05 11:48:18 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 11:48:18 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 11:48:18 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 11:48:18 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 11:48:18 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
+2026.12.05 11:48:54 [TRTM][INFO ] Deinit (reason 5) - state clean (flat)
+2026.12.05 11:48:54 [TRTM][INFO ] === TRTM b60 init === symbol=BTCUST (raw BTCUST) magic=709218 stateFile=TRTM\state_BTCUST_709218.json
+2026.12.05 11:48:54 [TRTM][INFO ] Instance lock acquired (no existing lock)
+2026.12.05 11:48:54 [TRTM][WARN ] Entry Stack Levels 70 exceeds TRTM_MAX_LEVELS 64 - clamped to 64. The array bound is hard; a stack cannot exceed it.
+2026.12.05 11:48:54 [TRTM][INFO ] Entry Stack ARMED: one BUY/SELL press will open 64 levels at the entry lot, all at market (E10 S1/S2).
+2026.12.05 11:48:54 [TRTM][INFO ] State persistence self-test: PASS
+2026.12.05 11:48:54 [TRTM][INFO ] Reconcile complete: FLAT
+2026.12.05 11:48:54 [TRTM][INFO ] Account margin mode: HEDGING
+2026.12.05 11:48:54 [TRTM][INFO ] Broker exit geometry (at init): no fixed stops/freeze level reported (0 pts) - but this broker's stops level is DYNAMIC (XAUUSD.s observed 20-100 pts intraday); TP/SL can still be rejected and are deferred until placeable
+2026.12.05 11:48:54 [TRTM][INFO ] Init complete - b60 (adoption, exits, recovery active)
