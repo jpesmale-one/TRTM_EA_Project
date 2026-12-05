@@ -9889,3 +9889,75 @@ STILL OPEN AFTER b60 (must not be claimed): F-4 F-5 F-6 F-7 F-10 F-11, all of
   G-1/G-2/G-3/G-6/G-7, A-5 through A-14, H-2 H-3 H-5 H-6, and the ENTIRE B/C/D/E
   groups. A-11 - the row the v6 bump exists for - is UNTESTED: the mechanism
   round-trips, but the refusal it enables has never been exercised.
+
+## ===========================================================================
+## LOCKED DECISION E10-D17 (Jeff 2026-12-05): POINTS ARE NOT PORTABLE ACROSS
+## INSTRUMENTS. OPTION A - RETUNE BY HAND PER SYMBOL. NO CODE CHANGE.
+## ===========================================================================
+THE FULL TABLE AND ALL CAVEATS LIVE IN docs/SYMBOL_CONFIG.md. That file is the
+operational reference; this entry is the decision record.
+
+THE PROBLEM, MEASURED FROM THE b60 LOGS (not theorised):
+  300 pts = 0.082% of price on XAUUSD.s, 0.115% on BTCBCH, 0.0067% on BTCUST.
+  The SAME input means something 12x different across those three symbols.
+  Observed spreads: gold 50 pts, BTCBCH 281 pts (5.6x), BTCUST 1640 pts (32.8x).
+  CONSEQUENCE with gold-sized inputs: BOTH BTC symbols had a TARGET NARROWER
+  THAN ONE SPREAD, so a TP that HIT still lost money -
+    BTCBCH TP 250 vs spread 281 = 0.89x -> net -$0.05 at 0.01 lots
+    BTCUST TP 200 vs spread 1640 = 0.12x -> net -$0.14 at 0.01 lots
+  And the recovery engine NEVER RAN on either: MaxSpread 80 forfeited every
+  signal ('spread 281 > max 80', 'spread 1640 > max 80').
+
+DECISION: keep points, retune by hand per symbol, per the table in
+  docs/SYMBOL_CONFIG.md. Ratios preserved from the working gold config:
+    Interval 6x spread | InitialTP 2x interval | MaxSpread 1.6x | MaxDev 0.3x
+
+REJECTED, WITH REASONS:
+  B spread-multiple inputs - self-scaling, but the spread MOVES, so ladder
+    spacing drifts mid-sequence unless a sampling rule is specified. Worse
+    than it looks.
+  C percent-of-price - THE RIGHT PERMANENT ANSWER. Portable, stable, no
+    sampling ambiguity, smaller change than D. *** DEFERRED, NOT REJECTED:
+    revisit if BTC becomes a traded symbol rather than a test instrument. ***
+  D ATR-based - adapts to volatility, the real quantity of interest, but needs
+    an indicator handle, warm-up and a stale-ATR path. Too much machinery for
+    a problem C mostly solves.
+
+THE ONGOING COST OF OPTION A, STATED PLAINLY: a kill-detach reverts inputs to
+  SOURCE DEFAULTS, which are gold-sized. After any hard kill on a BTC chart the
+  values MUST be re-entered before trading. This is the price of not doing C.
+
+## TWO UNIT TRAPS CAUGHT WHILE BUILDING THE TABLE - BOTH NEARLY MISSED.
+1. *** MAX DEVIATION. *** Gold runs 15 pts. The b60 BTCUST log shows a 250-pt
+   FILL SLIP on a close. Left at 15, it would refuse recovery entries for
+   exactly the same reason MaxSpread did - and that failure reads like a
+   recovery-engine bug, not a config error. Scaled to 80 / 500.
+   LESSON: scaling the OBVIOUS geometry inputs and leaving the GUARDS at gold
+   values reproduces the original symptom one layer down.
+2. *** TIER 1 / TIER 3 MIN-PROFIT DO NOT SCALE BY SPREAD. *** They are points
+   PER LOT compared against MONEY, so they scale by mpp:
+     gold mpp ~$1.00/pt/lot | BTCBCH ~$0.17 (5.9x more pts for the same money)
+     | BTCUST ~$0.01 (100x more pts for the same money)
+   A spread-scaled value is WRONG for these two rows. They are OFF in the test
+   config; size them from mpp if the tiers are ever enabled on BTC.
+
+## ALSO RECORDED: THE 1:1 RATIO TRAP (config, not a defect)
+BTCUST was run at InitialTP 300 / Interval 300 - the TARGET exactly as far away
+as the RESCUE. The recovery ladder is a rescue mechanism and should engage while
+the drawdown is still small, which is why gold runs 600/300 (InitialTP = 2x
+interval). At 1:1 the outcome is decided by whichever direction price drifts
+first. Jeff identified this; the arithmetic confirms it.
+
+## A CLAIM I MADE AND THEN WITHDREW - RECORDED SO IT IS NOT RE-ASSERTED.
+I claimed a STACK "inverts the race" between the TP and the next ladder level,
+by comparing the TP's distance FROM THE VWAP against the L4 trigger's distance
+FROM THE VWAP, and calling L4 "nearer" with a 14-pt "head start".
+*** THAT COMPARISON WAS MY ARTIFACT, NOT THE EA'S BEHAVIOUR. *** The two
+distances were never meant to share an origin: the TP is measured from the VWAP
+and the ladder trigger from the WORST SURVIVING ENTRY (:3137-3150), which is the
+sealed D2/D4 design and is correct. Jeff pushed back ("L4 should be measured from
+the last level and the TP on recovery from the VWAP, correct?") and he was right.
+The "head start" is just the arithmetic fact that an average sits inside a spread
+of values. On a single-level sequence the worst entry IS the VWAP, so there is
+nothing a stack changes here. NO matrix row is owed; F-7's ladder-origin check
+(262.039 + 150 = 262.189, exact) already proves the origin survives a stack.
